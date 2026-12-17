@@ -13,14 +13,12 @@
 <helmet>
 <style>
 html body{margin:0;padding:0;background:#101828}
-@keyframes sosHero{0%,38%{transform:translateY(396px) scale(1.8)}100%{transform:none}}
 @keyframes sosIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}
-.sos-hero{animation:sosHero 2s cubic-bezier(.65,0,.35,1) both;transform-origin:50% 50%}
 .sos-in{animation:sosIn .6s ease-out both}
-.sos-d0{animation-delay:1.7s}.sos-d1{animation-delay:1.85s}.sos-d2{animation-delay:2s}.sos-d3{animation-delay:2.1s}.sos-d4{animation-delay:2.2s}
+.sos-d0{animation-delay:.05s}.sos-d1{animation-delay:.12s}.sos-d2{animation-delay:.2s}.sos-d3{animation-delay:.28s}.sos-d4{animation-delay:.34s}
 .sos-live{animation:sosPulse 2s ease-in-out infinite}
-.sos-noanim .sos-hero,.sos-noanim .sos-in{animation:none}
+.sos-noanim .sos-in{animation:none}
 .sos-search:focus-within{border-color:#3ec099}
 .sos-search input::placeholder{color:#98a2b3}
 .sos-chip:hover{border-color:#3ec099;color:#fcfcfd}
@@ -32,153 +30,125 @@ html body{margin:0;padding:0;background:#101828}
 .sos-ins{display:block;width:calc(100% + 20px);text-align:left;font-family:var(--font-sans);background:transparent;border:0;cursor:pointer}
 .sos-close:hover{border-color:#3ec099;color:#fcfcfd}
 .sos-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media (prefers-reduced-motion: reduce){.sos-hero,.sos-in,.sos-live{animation:none}}
+@media (prefers-reduced-motion: reduce){.sos-in,.sos-live{animation:none}}
 </style>
 </helmet>
-<div class="{{ rootCls }}" style="width: 1440px; height: 1080px; box-sizing: border-box; padding: 28px 48px 40px; background: #101828; color: #f2f4f7; font-family: var(--font-sans); display: flex; flex-direction: column; overflow: hidden; position: relative">
+<div class="{{ rootCls }}" style="width: 1440px; height: 900px; box-sizing: border-box; background: #101828; color: #f2f4f7; font-family: var(--font-sans); display: flex; overflow: hidden; position: relative">
 <sc-if value="{{ show }}" hint-placeholder-val="{{ true }}">
 
-<header class="sos-in sos-d0" style="height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px">
-<nav aria-label="Dashboard views" style="display: flex; align-items: center; gap: 2px">
-<button class="sos-nav" onClick="{{ back }}" aria-current="{{ homeCurrent }}" style="height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 12px; margin-right: 10px; border-radius: 8px; border: 1px solid {{ homeBd }}; background: transparent; font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: {{ homeFg }}; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Home</button>
-<span style="font-size: 13px; color: #98a2b3; margin-right: 8px">Views</span>
-<sc-for list="{{ views }}" as="vw" hint-placeholder-count="6">
-<a class="sos-nav" href="Main.dc.html" style="height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; font-size: 14px; color: #d0d5dd; text-decoration: none">{{ vw.label }}</a>
-</sc-for>
-</nav>
-<div style="display: flex; align-items: center; gap: 14px">
-<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #d0d5dd"><span class="sos-live" style="width: 8px; height: 8px; border-radius: 999px; background: #3ec099; display: inline-block"></span>{{ updatedLabel }}</span>
-<span style="font-size: 13px; font-weight: 500; color: #fec84b; border: 1px solid rgba(254,200,75,0.4); border-radius: 999px; padding: 4px 12px">{{ dataChip }}</span>
-<button onClick="{{ replay }}" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(208,213,221,0.16); background: transparent; color: #d0d5dd; font-family: var(--font-sans); font-size: 14px; cursor: pointer">Replay intro</button>
-<a href="Main.dc.html" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 8px; border: 1px solid #3ec099; color: #fcfcfd; font-size: 14px; font-weight: 500; text-decoration: none">Open wall display
-<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3ec099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-</div>
-</header>
-
-<div class="sos-hero" style="margin-top: 40px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
-<button onClick="{{ back }}" aria-label="Seller OS, go to Home" title="Home" style="display: flex; align-items: center; gap: 16px; padding: 0 8px; border: 0; background: transparent; color: inherit; font-family: var(--font-sans); cursor: pointer">
-<svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke-linecap="round">
-<path d="M5 13 C 27 13, 31 30, 55 30" stroke="#84caff" stroke-width="6"></path>
-<path d="M5 47 C 27 47, 31 30, 55 30" stroke="#a6f4c5" stroke-width="6"></path>
-<path d="M5 30 H 55" stroke="#3ec099" stroke-width="7"></path>
-</svg>
-<h1 style="margin: 0; font-size: 56px; line-height: 64px; font-weight: 600; letter-spacing: -0.03em; color: #fcfcfd">Seller OS</h1>
+<aside aria-label="Seller OS navigation" style="width: 248px; flex-shrink: 0; box-sizing: border-box; padding: 28px 16px 24px; background: #0c111d; border-right: 1px solid rgba(208,213,221,0.08); display: flex; flex-direction: column">
+<button onClick="{{ back }}" aria-label="Seller OS, go to Home" style="display: flex; align-items: center; gap: 12px; padding: 4px 10px; border: 0; background: transparent; color: inherit; font-family: var(--font-sans); cursor: pointer; text-align: left">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 60 60" fill="none" stroke-linecap="round"><path d="M5 13 C 27 13, 31 30, 55 30" stroke="#84caff" stroke-width="6"></path><path d="M5 47 C 27 47, 31 30, 55 30" stroke="#a6f4c5" stroke-width="6"></path><path d="M5 30 H 55" stroke="#3ec099" stroke-width="7"></path></svg>
+<span style="display: flex; flex-direction: column"><span style="font-size: 19px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; color: #fcfcfd">Seller OS</span><span style="font-size: 12px; line-height: 16px; color: #98a2b3">Aampere</span></span>
 </button>
-</div>
-<div class="sos-in sos-d0" style="margin-top: 8px; text-align: center; font-size: 17px; line-height: 24px; color: #98a2b3; flex-shrink: 0">Aampere · increase conversion rate, from first visit to payout and back</div>
 
-<div class="sos-in sos-d1" style="margin-top: 32px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 16px">
-<form onSubmit="{{ submit }}" class="sos-search" style="width: 780px; height: 64px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 20px; background: #1d2939; border: 1px solid rgba(208,213,221,0.2); border-radius: 16px; transition: border-color 200ms">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#3ec099"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"></path><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"></path></svg>
+<nav aria-label="Pages" style="margin-top: 32px; display: flex; flex-direction: column; gap: 2px">
+<button class="sos-nav" onClick="{{ back }}" aria-current="page" style="height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: 8px; background: rgba(62,192,153,0.12); font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: #fcfcfd; cursor: pointer; text-align: left">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3ec099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Home</button>
+<div style="margin: 22px 10px 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #667085">Dashboard</div>
+<sc-for list="{{ navViews }}" as="vw" hint-placeholder-count="6">
+<a class="sos-nav" href="{{ vw.href }}" style="height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 8px; font-size: 14px; color: #d0d5dd; text-decoration: none">
+<span class="sos-mono" style="width: 20px; font-size: 12px; color: #667085">{{ vw.code }}</span><span style="flex: 1">{{ vw.name }}</span>
+<sc-if value="{{ vw.alert }}" hint-placeholder-val="{{ false }}"><span aria-label="worth a look" style="width: 6px; height: 6px; border-radius: 999px; background: #fec84b; display: inline-block"></span></sc-if>
+</a>
+</sc-for>
+<a class="sos-nav" href="{{ wallHref }}" style="margin-top: 14px; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 8px; font-size: 14px; color: #d0d5dd; text-decoration: none">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98a2b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>Wall display</a>
+</nav>
+
+<div style="margin-top: auto; padding: 0 10px; display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #d0d5dd"><span class="sos-live" style="width: 8px; height: 8px; border-radius: 999px; background: #3ec099; display: inline-block"></span>{{ updatedLabel }}</span>
+<span style="font-size: 12px; color: #fec84b">{{ dataChip }}</span>
+</div>
+</aside>
+
+<div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 36px 56px 36px; display: flex; flex-direction: column">
+
+<div class="sos-in sos-d0" style="flex-shrink: 0">
+<div style="font-size: 14px; color: #98a2b3">{{ dateLabel }}</div>
+<h1 style="margin: 4px 0 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; color: #fcfcfd">What do you want to know about your sellers?</h1>
+</div>
+
+<div class="sos-in sos-d1" style="margin-top: 20px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px">
+<form onSubmit="{{ submit }}" class="sos-search" style="height: 60px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 20px; background: #1d2939; border: 1px solid rgba(208,213,221,0.2); border-radius: 14px; transition: border-color 200ms">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#3ec099"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"></path><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"></path></svg>
 <label for="sos-q" class="sos-sr">Ask Seller OS a question</label>
-<input id="sos-q" type="text" autocomplete="off" value="{{ q }}" onChange="{{ onType }}" placeholder="Ask anything about your sellers…" style="flex: 1; min-width: 0; height: 100%; background: transparent; border: 0; outline: none; color: #fcfcfd; font-family: var(--font-sans); font-size: 18px">
-<button type="submit" aria-label="Ask" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; border: 0; background: #3ec099; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<input id="sos-q" type="text" autocomplete="off" value="{{ q }}" onChange="{{ onType }}" placeholder="Ask anything about your sellers…" style="flex: 1; min-width: 0; height: 100%; background: transparent; border: 0; outline: none; color: #fcfcfd; font-family: var(--font-sans); font-size: 17px">
+<button type="submit" aria-label="Ask" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; border: 0; background: #3ec099; display: flex; align-items: center; justify-content: center; cursor: pointer">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101828" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
 </form>
-<div style="display: flex; align-items: center; gap: 10px">
-<span style="font-size: 14px; color: #98a2b3">Try</span>
-<sc-for list="{{ chips }}" as="ch" hint-placeholder-count="4">
-<button class="sos-chip" onClick="{{ ch.ask }}" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(208,213,221,0.18); background: transparent; color: #d0d5dd; font-family: var(--font-sans); font-size: 14px; cursor: pointer; transition: border-color 200ms, color 200ms">{{ ch.q }}</button>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{ chips }}" as="ch" hint-placeholder-count="3">
+<button class="sos-chip" onClick="{{ ch.ask }}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(208,213,221,0.16); background: transparent; color: #d0d5dd; font-family: var(--font-sans); font-size: 13px; cursor: pointer; transition: border-color 200ms, color 200ms">{{ ch.q }}</button>
 </sc-for>
 </div>
+</sc-if>
 </div>
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<main style="margin-top: 32px; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px">
+<div class="sos-in sos-d2" style="margin-top: 28px; flex-shrink: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 16px">
+<sc-for list="{{ kms }}" as="km" hint-placeholder-count="2">
+<div style="background: #1d2939; border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 18px">
+<span style="font-size: 36px; line-height: 42px; font-weight: 600; letter-spacing: -0.02em; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ km.value }}</span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: #eaecf0"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{ km.dot }}; display: inline-block"></span>{{ km.label }}<span style="font-size: 13px; font-weight: 400; color: {{ km.dColor }}">{{ km.delta }}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #98a2b3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ km.cap }}</span>
+</span>
+</div>
+</sc-for>
+<button class="sos-close" onClick="{{ openNums }}" aria-haspopup="dialog" style="height: 100%; min-height: 72px; padding: 0 20px; border-radius: 12px; border: 1px solid rgba(208,213,221,0.16); background: transparent; color: #d0d5dd; font-family: var(--font-sans); font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px">All numbers<span aria-hidden="true" style="color: #3ec099">→</span></button>
+</div>
 
-<section aria-labelledby="h-ins" class="sos-in sos-d2" style="background: #1d2939; border-radius: 12px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0">
+<main style="margin-top: 16px; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px">
+
+<section aria-labelledby="h-ins" class="sos-in sos-d3" style="background: #1d2939; border-radius: 12px; padding: 22px 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0">
 <div style="display: flex; align-items: center; gap: 10px">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#3ec099"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"></path></svg>
-<h2 id="h-ins" style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 600; color: #fcfcfd">Top insights</h2>
+<h2 id="h-ins" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: #fcfcfd">Top insights</h2>
+<span style="font-size: 13px; color: #98a2b3">{{ insCount }}</span>
 </div>
-<div style="margin-top: 4px; font-size: 13px; color: #98a2b3">{{ insightsCap }}</div>
-<div style="margin-top: 14px; display: flex; flex-direction: column">
+<div style="margin-top: 10px; display: flex; flex-direction: column">
 <sc-for list="{{ insights }}" as="it" hint-placeholder-count="4">
-<button class="sos-row sos-ins" onClick="{{ it.open }}" aria-haspopup="dialog" style="padding: 14px 10px; margin: 0 -10px; border-top: 1px solid rgba(208,213,221,0.1); border-radius: 6px; color: inherit">
-<div style="display: flex; align-items: center; gap: 8px">
+<button class="sos-row sos-ins" onClick="{{ it.open }}" aria-haspopup="dialog" style="display: flex; align-items: center; gap: 14px; padding: 15px 10px; margin: 0 -10px; border-top: 1px solid rgba(208,213,221,0.08); border-radius: 6px; color: inherit">
 <span class="{{ it.dotCls }}" style="width: 8px; height: 8px; border-radius: 999px; background: {{ it.dot }}; display: inline-block; flex-shrink: 0"></span>
-<span class="sos-mono" style="font-size: 12px; color: #d0d5dd">{{ it.tag }}</span>
-<span style="font-size: 12px; color: #98a2b3">· {{ it.km }}</span>
-<span style="font-size: 11px; font-weight: 600; color: {{ it.sColor }}; border: 1px solid {{ it.sBorder }}; border-radius: 999px; padding: 1px 8px; margin-left: 2px">{{ it.status }}</span>
-<span style="margin-left: auto; font-size: 13px; color: #3ec099">Open →</span>
-</div>
-<div style="margin-top: 6px; font-size: 16px; line-height: 22px; font-weight: 600; color: #fcfcfd">{{ it.title }}</div>
-<div style="margin-top: 4px; font-size: 14px; line-height: 20px; color: #d0d5dd">{{ it.detail }}</div>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 16px; line-height: 22px; font-weight: 500; color: #fcfcfd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ it.title }}</span>
+<span style="font-size: 13px; color: #98a2b3"><span class="sos-mono">{{ it.tag }}</span> · {{ it.status }}</span>
+</span>
+<span aria-hidden="true" class="sos-ext" style="font-size: 18px">›</span>
 </button>
 </sc-for>
 </div>
+<div style="margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #667085">
+<span>{{ insFoot }}</span>
+<a class="sos-row" href="https://app.notion.com/p/7bee0a7210ff4124ba334ebfe425833b" target="_blank" rel="noopener" style="color: #3ec099; text-decoration: none; padding: 4px 6px; border-radius: 6px; white-space: nowrap">All insights ↗</a>
+</div>
 </section>
 
-<section aria-labelledby="h-pri" class="sos-in sos-d3" style="background: #1d2939; border-radius: 12px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0">
+<section aria-labelledby="h-pri" class="sos-in sos-d4" style="background: #1d2939; border-radius: 12px; padding: 22px 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0">
 <div style="display: flex; align-items: center; gap: 10px">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3ec099" stroke-width="2" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10M4 6h.01M4 12h.01M4 18h.01"></path></svg>
-<h2 id="h-pri" style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 600; color: #fcfcfd">Top priorities</h2>
+<h2 id="h-pri" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: #fcfcfd">Top priorities</h2>
+<span style="font-size: 13px; color: #98a2b3">Seller Funnel</span>
+<sc-if value="{{ hasSuggestions }}" hint-placeholder-val="{{ true }}">
+<button class="sos-close" onClick="{{ openFirstSug }}" aria-haspopup="dialog" style="margin-left: auto; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(62,192,153,0.4); background: transparent; color: #d0d5dd; font-family: var(--font-sans); font-size: 12px; cursor: pointer">
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="#3ec099"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"></path></svg>{{ sugLabel }}</button>
+</sc-if>
 </div>
-<div style="margin-top: 4px; font-size: 13px; color: #98a2b3">{{ priCap }}</div>
-<div style="margin-top: 12px; display: flex; flex-direction: column">
+<div style="margin-top: 10px; display: flex; flex-direction: column">
 <sc-for list="{{ priorities }}" as="pr" hint-placeholder-count="4">
-<a class="sos-row" href="{{ pr.url }}" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; padding: 9px 10px; margin: 0 -10px; border-top: 1px solid rgba(208,213,221,0.1); border-radius: 6px; text-decoration: none; color: inherit">
-<span style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 999px; border: 1px solid rgba(208,213,221,0.24); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #fcfcfd">{{ pr.rank }}</span>
+<a class="sos-row" href="{{ pr.url }}" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 14px; padding: 15px 10px; margin: 0 -10px; border-top: 1px solid rgba(208,213,221,0.08); border-radius: 6px; text-decoration: none; color: inherit">
+<span style="width: 30px; flex-shrink: 0; text-align: center; font-size: 12px; font-weight: 600; color: {{ pr.pColor }}; border: 1px solid {{ pr.pBorder }}; border-radius: 6px; padding: 2px 0">{{ pr.prio }}</span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-<span class="sos-clamp" style="font-size: 15px; line-height: 20px; font-weight: 500; color: #fcfcfd">{{ pr.title }}</span>
-<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #98a2b3; white-space: nowrap">
-<span style="color: {{ pr.typeColor }}; font-weight: 500">{{ pr.type }}</span><span>·</span><span class="sos-mono">AA-{{ pr.id }}</span><span>·</span><span>{{ pr.status }}</span>
+<span style="font-size: 16px; line-height: 22px; font-weight: 500; color: #fcfcfd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ pr.title }}</span>
+<span style="font-size: 13px; color: #98a2b3"><span class="sos-mono">AA-{{ pr.id }}</span> · {{ pr.status }}</span>
 </span>
-</span>
-<span style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 52px">
-<span style="font-size: 12px; font-weight: 600; color: {{ pr.pColor }}; border: 1px solid {{ pr.pBorder }}; border-radius: 6px; padding: 2px 7px">{{ pr.prio }}</span>
-<span style="font-size: 11px; color: #98a2b3; font-variant-numeric: tabular-nums; white-space: nowrap">{{ pr.rice }}</span>
-</span>
-<span class="sos-ext" style="flex-shrink: 0; display: flex"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sos-sr">(opens the ticket in Notion in a new tab)</span></span>
+<span class="sos-ext" style="flex-shrink: 0; display: flex"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sos-sr">(opens the ticket in Notion in a new tab)</span></span>
 </a>
 </sc-for>
 </div>
-<div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(208,213,221,0.22); display: flex; align-items: center; gap: 8px">
-<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="#3ec099"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"></path></svg>
-<span style="font-size: 14px; font-weight: 600; color: #fcfcfd">Seller OS suggests</span>
-<span style="font-size: 12px; color: #98a2b3">· priority changes, need your OK</span>
-</div>
-<div style="margin-top: 6px; display: flex; flex-direction: column">
-<sc-for list="{{ suggestions }}" as="sx" hint-placeholder-count="3">
-<button class="sos-row sos-ins" onClick="{{ sx.open }}" aria-haspopup="dialog" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; margin: 0 -10px; border-radius: 6px; color: inherit">
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #fcfcfd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ sx.title }}</span>
-<span style="font-size: 12px; line-height: 16px; color: #98a2b3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span class="sos-mono">AA-{{ sx.id }}</span> · {{ sx.reason }}</span>
-</span>
-<span style="flex-shrink: 0; font-size: 12px; font-weight: 600; color: {{ sx.chipColor }}; border: 1px solid {{ sx.chipBorder }}; border-radius: 6px; padding: 3px 8px; white-space: nowrap">{{ sx.chip }}</span>
-</button>
-</sc-for>
-</div>
-<div style="margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(208,213,221,0.1); display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: #98a2b3">
-<span>{{ ntFoot }}</span>
+<div style="margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #667085">
+<span>{{ priFoot }}</span>
 <a class="sos-row" href="https://app.notion.com/p/681034b768b04fc09f7b441c25b2d689" target="_blank" rel="noopener" style="color: #3ec099; text-decoration: none; padding: 4px 6px; border-radius: 6px; white-space: nowrap">{{ ntAll }}</a>
-</div>
-</section>
-
-<section aria-labelledby="h-num" class="sos-in sos-d4" style="background: #1d2939; border-radius: 12px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0">
-<div style="display: flex; align-items: center; gap: 10px">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3ec099" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
-<h2 id="h-num" style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 600; color: #fcfcfd">Key numbers</h2>
-</div>
-<div style="margin-top: 4px; font-size: 13px; color: #98a2b3">{{ numsCap }}</div>
-<div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
-<sc-for list="{{ kms }}" as="km" hint-placeholder-count="2">
-<div style="background: rgba(16,24,40,0.55); border-radius: 8px; padding: 12px 14px">
-<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #d0d5dd"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{ km.dot }}; display: inline-block"></span>{{ km.label }}</div>
-<div style="margin-top: 4px; display: flex; align-items: baseline; gap: 8px"><span style="font-size: 32px; line-height: 38px; font-weight: 600; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ km.value }}</span><span style="font-size: 13px; color: {{ km.dColor }}">{{ km.delta }}</span></div>
-<div style="font-size: 12px; line-height: 16px; color: #98a2b3">{{ km.cap }}</div>
-</div>
-</sc-for>
-</div>
-<div style="margin-top: 10px; display: flex; flex-direction: column">
-<sc-for list="{{ nums }}" as="n" hint-placeholder-count="9">
-<div style="display: flex; align-items: center; gap: 10px; height: 34px; border-top: 1px solid rgba(208,213,221,0.08); opacity: {{ n.op }}">
-<span class="sos-mono" style="width: 24px; flex-shrink: 0; font-size: 12px; color: #98a2b3">{{ n.code }}</span>
-<span style="flex: 1; min-width: 0; font-size: 14px; color: #d0d5dd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ n.label }}</span>
-<span style="font-size: 16px; font-weight: 600; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ n.value }}</span>
-<span style="width: 74px; text-align: right; font-size: 13px; color: {{ n.dColor }}; font-variant-numeric: tabular-nums">{{ n.delta }}</span>
-</div>
-</sc-for>
 </div>
 </section>
 
@@ -186,7 +156,7 @@ html body{margin:0;padding:0;background:#101828}
 </sc-if>
 
 <sc-if value="{{ isAsked }}" hint-placeholder-val="{{ false }}">
-<main style="margin-top: 32px; flex: 1; min-height: 0; display: grid; grid-template-columns: 2fr 1fr; gap: 24px">
+<main style="margin-top: 24px; flex: 1; min-height: 0; display: grid; grid-template-columns: 2fr 1fr; gap: 24px">
 <section aria-live="polite" style="background: #1d2939; border-radius: 12px; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #98a2b3">
@@ -227,7 +197,7 @@ html body{margin:0;padding:0;background:#101828}
 <aside aria-label="Next steps" style="background: #1d2939; border-radius: 12px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; min-height: 0">
 <sc-if value="{{ ans.hasView }}" hint-placeholder-val="{{ true }}">
 <div style="font-size: 13px; color: #98a2b3">See it on the dashboard</div>
-<a href="Main.dc.html" style="height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 8px; border: 1px solid #3ec099; color: #fcfcfd; font-size: 15px; font-weight: 500; text-decoration: none"><span>Open {{ ans.view }}</span><span aria-hidden="true" style="color: #3ec099">→</span></a>
+<a href="{{ ans.viewHref }}" style="height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 8px; border: 1px solid #3ec099; color: #fcfcfd; font-size: 15px; font-weight: 500; text-decoration: none"><span>Open {{ ans.view }}</span><span aria-hidden="true" style="color: #3ec099">→</span></a>
 </sc-if>
 <div style="margin-top: 8px; font-size: 13px; color: #98a2b3">Ask next</div>
 <sc-for list="{{ followUps }}" as="fu" hint-placeholder-count="3">
@@ -236,6 +206,33 @@ html body{margin:0;padding:0;background:#101828}
 <div style="margin-top: auto; font-size: 13px; line-height: 20px; color: #98a2b3">{{ asideNote }}</div>
 </aside>
 </main>
+</sc-if>
+</div>
+
+<sc-if value="{{ hasNums }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center">
+<button onClick="{{ closeNums }}" aria-label="Close numbers" tabindex="-1" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(16,24,40,0.78); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="sos-num-title" style="position: relative; width: 720px; box-sizing: border-box; background: #1d2939; border: 1px solid rgba(208,213,221,0.16); border-radius: 16px; padding: 28px 32px 24px; box-shadow: 0 24px 64px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px">
+<div>
+<h2 id="sos-num-title" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; color: #fcfcfd">All numbers</h2>
+<div style="margin-top: 4px; font-size: 13px; color: #98a2b3">{{ numsCap }}</div>
+</div>
+<button class="sos-close" onClick="{{ closeNums }}" aria-label="Close" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; border: 1px solid rgba(208,213,221,0.16); background: transparent; color: #d0d5dd; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ nums }}" as="n" hint-placeholder-count="9">
+<a class="sos-row" href="{{ n.href }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px; margin: 0 -10px; border-top: 1px solid rgba(208,213,221,0.08); border-radius: 6px; text-decoration: none; color: inherit; opacity: {{ n.op }}">
+<span class="sos-mono" style="width: 26px; flex-shrink: 0; font-size: 12px; color: #98a2b3">{{ n.code }}</span>
+<span style="flex: 1; min-width: 0; font-size: 15px; color: #d0d5dd">{{ n.label }}</span>
+<span style="font-size: 17px; font-weight: 600; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ n.value }}</span>
+<span style="width: 110px; text-align: right; font-size: 13px; color: {{ n.dColor }}; font-variant-numeric: tabular-nums">{{ n.delta }}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</div>
 </sc-if>
 
 <sc-if value="{{ hasSug }}" hint-placeholder-val="{{ false }}">
@@ -246,7 +243,7 @@ html body{margin:0;padding:0;background:#101828}
 <div>
 <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #98a2b3">
 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="#3ec099"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"></path></svg>Seller OS suggests a priority change
-<span style="font-size: 12px; font-weight: 500; color: #fec84b; border: 1px solid rgba(254,200,75,0.4); border-radius: 999px; padding: 2px 10px; margin-left: 6px">Sample evidence</span>
+<sc-if value="{{ sg.isSample }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 500; color: #fec84b; border: 1px solid rgba(254,200,75,0.4); border-radius: 999px; padding: 2px 10px; margin-left: 6px">Sample evidence</span></sc-if><span style="margin-left: 6px">{{ sg.ofLabel }}</span>
 </div>
 <h2 id="sos-sg-title" style="margin: 8px 0 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; color: #fcfcfd">{{ sg.title }}</h2>
 <div style="margin-top: 4px; font-size: 13px; color: #98a2b3"><span style="color: {{ sg.typeColor }}; font-weight: 500">{{ sg.type }}</span> · <span class="sos-mono">AA-{{ sg.id }}</span> · {{ sg.status }} · {{ sg.rice }} · {{ sg.fromNote }}</div>
@@ -262,7 +259,7 @@ html body{margin:0;padding:0;background:#101828}
 <span style="font-size: 30px; font-weight: 600; color: {{ sg.chipColor }}; border: 1px solid {{ sg.chipColor }}; border-radius: 10px; padding: 6px 16px">{{ sg.to }}</span>
 <span class="sos-sr">Suggested change from {{ sg.from }} to {{ sg.to }}</span>
 </div>
-<div style="font-size: 14px; line-height: 20px; color: #d0d5dd">{{ sg.dirText }}<br><span style="color: #98a2b3">Estimated impact: {{ sg.est }} extra sales a month per person-week</span></div>
+<div style="font-size: 14px; line-height: 20px; color: #d0d5dd">{{ sg.dirText }}<sc-if value="{{ sg.hasEst }}" hint-placeholder-val="{{ true }}"><br><span style="color: #98a2b3">Estimated impact: {{ sg.est }} extra sales a month per person-week</span></sc-if></div>
 </div>
 
 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px">
@@ -284,6 +281,9 @@ html body{margin:0;padding:0;background:#101828}
 <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0">
 <a class="sos-close" href="{{ sg.url }}" target="_blank" rel="noopener" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(208,213,221,0.16); color: #d0d5dd; font-size: 14px; text-decoration: none">Open in Notion
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sos-sr">(new tab)</span></a>
+<sc-if value="{{ sg.hasNext }}" hint-placeholder-val="{{ false }}">
+<button class="sos-close" onClick="{{ nextSug }}" style="height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid rgba(208,213,221,0.16); background: transparent; color: #d0d5dd; font-family: var(--font-sans); font-size: 14px; cursor: pointer">Next →</button>
+</sc-if>
 <sc-if value="{{ sg.open }}" hint-placeholder-val="{{ true }}">
 <button class="sos-close" onClick="{{ keepSug }}" style="height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid rgba(208,213,221,0.16); background: transparent; color: #d0d5dd; font-family: var(--font-sans); font-size: 14px; cursor: pointer">Keep {{ sg.from }}</button>
 <button onClick="{{ confirmSug }}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 0; background: #3ec099; color: #101828; font-family: var(--font-sans); font-size: 14px; font-weight: 600; cursor: pointer">Change to {{ sg.to }} in Notion</button>
@@ -378,7 +378,7 @@ html body{margin:0;padding:0;background:#101828}
 <a class="sos-close" href="{{ md.ticketUrl }}" target="_blank" rel="noopener" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(208,213,221,0.16); color: #d0d5dd; font-size: 14px; text-decoration: none">{{ md.ticketLabel }}
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sos-sr">(opens in Notion in a new tab)</span></a>
 </sc-if>
-<a href="Main.dc.html" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 8px; border: 1px solid #3ec099; color: #fcfcfd; font-size: 14px; font-weight: 500; text-decoration: none">Open {{ md.tag }} on the dashboard<span aria-hidden="true" style="color: #3ec099">→</span></a>
+<a href="{{ md.viewHref }}" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 8px; border: 1px solid #3ec099; color: #fcfcfd; font-size: 14px; font-weight: 500; text-decoration: none">Open {{ md.tag }} on the dashboard<span aria-hidden="true" style="color: #3ec099">→</span></a>
 </div>
 </div>
 </div>
@@ -388,9 +388,14 @@ html body{margin:0;padding:0;background:#101828}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"playIntro":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1080}}'>
+<script type="text/x-dc" data-dc-script data-props='{"playIntro":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":900}}'>
 var MINT = '#3ec099', AMBER = '#fec84b', BLUE = '#84caff', GREY = '#98a2b3';
 var VIEWS = ['Overview', '1 · Arrival', '2a · M1', '2b · M2', '3 · Bring back', '4 · To the sale'];
+var VIEW_IDS = ['overview', 'arrival', 'm1', 'm2', 'back', 'sale'];
+// In the app, links open the wall display on the right tab (/wall?tab=m2); on the design canvas they open the wall artboard.
+function wallLink(id) { var app = typeof globalThis !== 'undefined' && globalThis.__SOS_LIVE; return app ? '/wall' + (id ? '?tab=' + id : '') : 'Main.dc.html'; }
+function viewIdOf(label) { var t = String(label || ''); var i = VIEWS.indexOf(t); if (i >= 0) return VIEW_IDS[i];
+  var c = t.split(' ')[0]; return c === '4' ? 'sale' : c === '2a' ? 'm1' : c === '2b' ? 'm2' : c.charAt(0) === '3' ? 'back' : c.charAt(0) === '1' ? 'arrival' : 'overview'; }
 // Home shows only insights with Status New or Watching in the Insights Repository (sample content for now).
 var STATUS_COLORS = { New: { sColor: '#84caff', sBorder: 'rgba(132,202,255,0.45)' }, Watching: { sColor: '#d6bbfb', sBorder: 'rgba(214,187,251,0.45)' } };
 var INSIGHTS = [
@@ -584,9 +589,9 @@ var FALLBACK = { hasFig: false, hasView: false, fig: [], bullets: [], view: '', 
 var STEPS = ['Querying PostHog · Seller Funnel events', 'Reading Pipedrive · daily snapshot', 'Checking Notion · Work Items'];
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { q: '', mode: 'home', ai: -1, asked: '', show: true, introDone: false, modal: -1, sug: -1, decided: {} }; }
+  constructor(props) { super(props); this.state = { q: '', mode: 'home', ai: -1, asked: '', show: true, introDone: false, modal: -1, sug: -1, nums: false, decided: {} }; }
   componentDidMount() {
-    this.t1 = setTimeout(() => this.setState({ introDone: true }), 2900);
+    this.t1 = setTimeout(() => this.setState({ introDone: true }), 1200);
     this.onKey = (e) => { if (e.key === 'Escape' && (this.state.modal >= 0 || this.state.sug >= 0)) this.setState({ modal: -1, sug: -1 }); };
     document.addEventListener('keydown', this.onKey);
   }
@@ -625,7 +630,7 @@ class Component extends DCLogic {
       hasBreak: d.breakdown.length > 0, breakTitle: d.breakTitle, breakdown: d.breakdown.map(function (b, j) { return { label: b[0], value: fmt(b[1], d.bunit), w: Math.max(2, Math.round(b[1] / bmax * 100)), color: j === 0 ? it.color : 'rgba(62,192,153,0.5)' }; }),
       hasEvidence: !!d.live && !!d.evidence && !d.breakdown.length, evidence: d.evidence || '',
       why: d.why, next: d.next, how: d.how,
-      hasRow: !!d.rowUrl, rowUrl: d.rowUrl || '',
+      hasRow: !!d.rowUrl, rowUrl: d.rowUrl || '', viewHref: wallLink(viewIdOf(it.tag)),
       hasTicket: !!d.ticket, ticketUrl: d.ticket ? d.ticket.url : '', ticketLabel: d.ticket ? 'Ticket #' + d.ticket.id + ' in Notion' : '' };
   }
   sugVals(i, full) {
@@ -643,6 +648,8 @@ class Component extends DCLogic {
       tiles: g.tiles.map(function (t) { return { v: t[0], l: t[1] }; }),
       open: d === '',
       fromNote: INS ? 'from Notion and today\'s insights' : 'from Notion, 17 Dec',
+      isSample: !INS, hasEst: !!g.est, ofLabel: SUGGESTIONS.length > 1 ? '· ' + (i + 1) + ' of ' + SUGGESTIONS.length : '',
+      hasNext: SUGGESTIONS.length > 1, nextSug: function () { self.setState({ sug: (i + 1) % SUGGESTIONS.length }); },
       footnote: d === 'changed' ? (INS ? 'Noted. Seller OS writes priorities only once the app has access control; until then, open AA-' + g.id + ' and set it to ' + g.to + ' there. Nothing was written to Notion.'
           : 'Confirmed. In the live version Seller OS now sets Priority to ' + g.to + ' on AA-' + g.id + ' and adds a comment with this evidence. Mockup: nothing was written to Notion.')
         : d === 'kept' ? 'Kept at ' + g.from + '. Seller OS will not suggest this again unless the signal gets clearly stronger.'
@@ -654,10 +661,10 @@ class Component extends DCLogic {
     if (s.remoteErr && !a) ans = Object.assign({}, FALLBACK, { lead: s.remoteErr === 'limit' ? 'Too many questions right now: the daily or per-minute limit for the search is reached. Try again later.'
       : s.remoteErr === 'off' ? 'Live search is not switched on yet (it needs ANTHROPIC_API_KEY in Vercel). Until then only the suggested questions answer, with sample data.'
       : 'Claude could not answer this one just now. Try again, or rephrase the question.', sources: '' });
-    if (a && (!a.fig || !a.fig.length)) ans = { hasFig: true, hasView: true, view: a.view, lead: a.lead, figTitle: '', bullets: a.bullets, sources: a.sources, fig: [] };
+    if (a && (!a.fig || !a.fig.length)) ans = { hasFig: true, hasView: true, view: a.view, viewHref: wallLink(viewIdOf(a.view)), lead: a.lead, figTitle: '', bullets: a.bullets, sources: a.sources, fig: [] };
     else if (a) {
       var max = Math.max.apply(null, a.fig.map(function (f) { return f[1]; }).concat([0.0001]));
-      ans = { hasFig: true, hasView: true, view: a.view, lead: a.lead, figTitle: a.figTitle, bullets: a.bullets, sources: a.sources,
+      ans = { hasFig: true, hasView: true, view: a.view, viewHref: wallLink(viewIdOf(a.view)), lead: a.lead, figTitle: a.figTitle, bullets: a.bullets, sources: a.sources,
         fig: a.fig.map(function (f, i) { return { label: f[0], value: a.unit ? f[1].toFixed(1) + a.unit : String(f[1]), w: Math.round(f[1] / max * 100), color: i === 0 ? (s.ai === 3 ? BLUE : AMBER) : 'rgba(62,192,153,0.55)' }; }) };
     }
     var mk = function (q) { return { q: q, ask: function () { self.ask(q); } }; };
@@ -674,20 +681,30 @@ class Component extends DCLogic {
       numsCap: LIVE ? (PD ? 'Live · PostHog this week against the 8-week average, Pipedrive daily' : 'Live from PostHog · this week against the 8-week average') : 'This week, against the 8-week average',
       show: s.show, q: s.q, asked: s.asked, ans: ans, steps: STEPS,
       isHome: s.mode === 'home', isAsked: s.mode !== 'home', isThinking: s.mode === 'thinking', isAnswer: s.mode === 'answer',
-      views: VIEWS.map(function (v) { return { label: v }; }),
-      chips: ANSWERS.map(function (x) { return mk(x.q); }),
+      navViews: VIEWS.map(function (v, i) { var c = v.split(' · '); return { href: wallLink(VIEW_IDS[i]), code: c.length > 1 ? c[0] : '', name: c.length > 1 ? c[1] : v,
+        alert: (VIEW_IDS[i] === 'm1' && LIVE && LIVE.alerts && LIVE.alerts.length > 0) || (VIEW_IDS[i] === 'sale' && PD && PD.sin.some(function (r) { return (r.over7 || 0) > 0; })) }; }),
+      wallHref: wallLink(''),
+      dateLabel: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' }),
+      insCount: INS ? INS.items.length + ' new or watching' : '4 new or watching',
+      insFoot: INS ? 'Insights Repository · ' + new Date(INS.asOf).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Sample insights',
+      priFoot: NT ? 'Notion · by priority, then RICE · ' + new Date(NT.asOf).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Notion snapshot 17 Dec · by priority, then RICE',
+      hasSuggestions: SUGGESTIONS.length > 0,
+      sugLabel: SUGGESTIONS.length === 1 ? '1 priority change suggested' : SUGGESTIONS.length + ' priority changes suggested',
+      openFirstSug: function () { self.setState({ sug: 0 }); },
+      hasNums: !!s.nums, openNums: function () { self.setState({ nums: true }); }, closeNums: function () { self.setState({ nums: false }); },
+      chips: ANSWERS.slice(0, 3).map(function (x) { return mk(x.q); }),
       followUps: ANSWERS.filter(function (x, i) { return i !== s.ai; }).slice(0, 3).map(function (x) { return mk(x.q); }),
-      insights: INSIGHTS.map(function (it, i) { return Object.assign({}, it, STATUS_COLORS[it.status], { dot: it.color, dotCls: it.alert ? 'sos-live' : '', open: function () { self.setState({ modal: i }); } }); }),
+      insights: INSIGHTS.slice(0, 4).map(function (it, i) { return Object.assign({}, it, STATUS_COLORS[it.status], { dot: it.color, dotCls: it.alert ? 'sos-live' : '', open: function () { self.setState({ modal: i }); } }); }),
       hasModal: s.modal >= 0, md: self.modalVals(s.modal),
       closeModal: function () { self.setState({ modal: -1 }); },
-      priorities: PRIORITIES.map(function (p, i) { var c = PRIO_COLORS[p.prio], rc = riceOf(p); return Object.assign({}, p, { rice: rc === null ? 'no RICE' : 'RICE ' + rc, rank: i + 1, pColor: c[0], pBorder: c[1], typeColor: p.type === 'Incident' ? '#fda29b' : BLUE }); }),
+      priorities: PRIORITIES.slice(0, 4).map(function (p, i) { var c = PRIO_COLORS[p.prio], rc = riceOf(p); return Object.assign({}, p, { rice: rc === null ? 'no RICE' : 'RICE ' + rc, rank: i + 1, pColor: c[0], pBorder: c[1], typeColor: p.type === 'Incident' ? '#fda29b' : BLUE }); }),
       suggestions: SUGGESTIONS.map(function (g, i) { return self.sugVals(i, false); }),
       hasSug: s.sug >= 0, sg: s.sug >= 0 ? self.sugVals(s.sug, true) : { tiles: [] },
       closeSug: function () { self.setState({ sug: -1 }); },
       keepSug: function () { var d = Object.assign({}, self.state.decided); d[self.state.sug] = 'kept'; self.setState({ decided: d }); },
       confirmSug: function () { var d = Object.assign({}, self.state.decided); d[self.state.sug] = 'changed'; self.setState({ decided: d }); },
       kms: KMS.map(function (k) { return Object.assign({}, k, { dColor: k.up > 0 ? MINT : GREY }); }),
-      nums: NUMS.map(function (n) { return { code: n[0], label: n[1], value: n[2], delta: n[3], dColor: n[4] > 0 ? MINT : n[4] < 0 ? AMBER : GREY, op: n[5] ? 0.55 : 1 }; }),
+      nums: NUMS.map(function (n) { return { code: n[0], label: n[1], value: n[2], delta: n[3], dColor: n[4] > 0 ? MINT : n[4] < 0 ? AMBER : GREY, op: n[5] ? 0.55 : 1, href: wallLink(viewIdOf(n[0])) }; }),
       onType: function (e) { self.setState({ q: e.target.value }); },
       submit: function (e) { if (e && e.preventDefault) e.preventDefault(); var t = (self.state.q || '').trim(); if (t) self.ask(t); },
       back: function () { clearTimeout(self.t2); self.setState({ mode: 'home', q: '', ai: -1, remote: null, remoteErr: '', modal: -1, sug: -1 }); },

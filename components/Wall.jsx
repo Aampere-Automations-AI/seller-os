@@ -383,6 +383,12 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { idx: 0, prog: 0, paused: false, split: { arrival: 0, m1: 0, m2: 0 } }; }
   secsFor(i) { return TABS[i].id === 'overview' ? (this.props.overviewSeconds ?? 30) : (this.props.rotateSeconds ?? 15); }
   componentDidMount() {
+    // Deep link from Home: /wall?tab=m2 opens that tab and pins it (rotation paused).
+    try {
+      var want = new URLSearchParams(window.location.search).get('tab');
+      var at = TABS.findIndex(function (t) { return t.id === want; });
+      if (at >= 0) this.setState({ idx: at, prog: 0, paused: true });
+    } catch (e) { /* design canvas: no URL */ }
     this.timer = setInterval(() => {
       if (this.state.paused) return;
       var p = this.state.prog + 100 / (this.secsFor(this.state.idx) * 1000 / 200);

@@ -98,11 +98,12 @@ How it is built:
 
 ## Dashboard structure (concept)
 
-**Home (the entry page, laptop):** the first thing you see when Seller OS opens. A big "Seller OS" wordmark animates smaller and up to the top. Below it sits a chat-style search bar ("Ask anything about your sellers…") with suggested questions; a question is answered by Claude with read-only access to PostHog, Pipedrive and Notion, and each answer links to the matching dashboard view. Under the search bar are three equal columns:
-- **Top insights:** only insights with Status New or Watching in the Notion Insights Repository (Acting and Dismissed are hidden), each tagged with its status, branch and key metric. Opening one shows a detail modal: the headline number and its change, a 9-week trend (current week dashed), a breakdown, why Claude flagged it, a suggested next step, how it is measured, the related Notion ticket and a link to the dashboard view.
-- **Top priorities:** open Seller Funnel feature requests and incidents exactly as Notion Work Items has them (title, ID, status, priority), ordered by Notion priority, then RICE, then most recently updated. RICE is computed by Seller OS from the ticket's own Reach, Impact, Confidence and Effort fields (Reach × Impact × Confidence ÷ Effort, 1–5 scales), because Notion's RICE Score formula result can't be read through the connector. Tickets with any of the four fields empty show "no RICE". Seller OS does not re-rank or rescore them. Every ticket links straight to its Notion page. Below the list, **Seller OS suggests** priority changes (raise or lower) based on recent PostHog and Pipedrive data, each with its evidence. A suggestion is only written to Notion after the PM confirms it (see `docs/PRIORITIZATION.md`).
-- **Key numbers:** Key Metric 1 and 2, plus one headline number per branch (1a–4), this week against the 8-week average.
-A top bar has a Home tab (back to the search and the three columns from an answer) and links to every dashboard view and to the wall display. Clicking the Seller OS logo also goes back to Home.
+**Home (the entry page, laptop, 1440×900):** kept deliberately simple; details open on click.
+- **Left nav:** Seller OS logo (back to Home), Home, the six dashboard views (each opens the wall display pinned on that tab, `/wall?tab=m2`; an amber dot marks a view worth a look), Wall display, and at the bottom the data status (updated time, what is still sample).
+- **Main area:** a short heading, the search bar ("Ask anything about your sellers…") with three suggested questions, then Key Metric 1 and Key Metric 2 as two compact cards with an **All numbers** button (a modal with every branch number, each linking to its view).
+- **Two cards below:** **Top insights** (4 New or Watching rows from the Insights Repository, one line each plus branch and status; a click opens the detail modal) and **Top priorities** (the top 4 open Seller Funnel tickets from Notion with priority, ID and status; a click opens the ticket in Notion). Priority suggestions sit behind a small "priority change suggested" pill on the priorities card and open one by one in a modal.
+- A question replaces the cards with the answer and an "Ask next" panel; Home in the nav, the logo or "Back to home" returns.
+- Ordering rules stay as before: priorities by Notion priority, then RICE (Reach × Impact × Confidence ÷ Effort from the ticket's own 1–5 fields; "no RICE" when one is empty), then most recently updated. Seller OS does not re-rank them, and writes a suggested priority only after the PM confirms (see `docs/PRIORITIZATION.md`).
 
 **Wall display:** the tabs follow the growth-lever mind map one to one. Key Metric 1 and Key Metric 2 sit as pills in the header on every tab.
 
@@ -112,7 +113,7 @@ A top bar has a Home tab (back to the search and the three columns from an answe
 - **3 · Bring back:** 3a SIF (count, share back near their planned date, histogram of planned sell dates) and 3b Abandoned (24-hour pool → 7-day pool, and a cohort mosaic of returns at 30 days, 90 days, 6 months and 12 months).
 - **4 · To the sale:** weekly bars for each Pipedrive stage, with the Seller Info Needed waiting time broken down by its four stages.
 - **Spotlight panel (all tabs but Overview):** the key metric the tab serves, one big number, an AI insight, a weekly trend line (current week dashed) and what it is tracked with.
-- **Navigation:** a Home button before the tabs and the Seller OS logo in the header both go back to the Home page (`/`). Home is a link, not a tab, so it never joins the rotation.
+- **Navigation:** a Home button before the tabs and the Seller OS logo in the header both go back to the Home page (`/`). Home is a link, not a tab, so it never joins the rotation. `/wall?tab=<overview|arrival|m1|m2|back|sale>` opens a tab pinned, with rotation paused.
 - **Behaviour:** tabs rotate automatically (Overview 30 s, others 15 s). Tabs with something worth a look carry a pulsing amber dot, and the problem step or segment pulses gently. Rotation can be paused, and a tab can be pinned by clicking it. The split chips (channel, device, browser, campaign) can be clicked on a laptop.
 - **Look:** Aampere Design System (the organisation default), dark gray-900 background, mint `#3ec099` as the single brand accent, Inter. Per the brand rules, mint is never placed on Off-Black.
 

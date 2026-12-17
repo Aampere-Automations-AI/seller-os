@@ -6,7 +6,7 @@ const loadHome = () => import('@/components/Home');
 
 export default function HomeClient() {
   return (
-    <Fit width={1440} height={1080}>
+    <Fit width={1440} height={900}>
       <LiveData load={loadHome}>{(HomeView) => <HomeView />}</LiveData>
     </Fit>
   );
