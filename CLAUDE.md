@@ -5,7 +5,7 @@ Seller OS is Aampere's seller journey dashboard: one always-on view of how selle
 **Goal:** increase conversion rate across all sellers, wherever they come from and however they come back. That is the single growth lever Seller OS serves. The scope reaches well past the two Seller Funnel forms (M1, M2): acquisition channels, retention, Sales Ops and every other point where we interact with sellers are all in.
 
 Owner: Alex Bansleben (Product Manager, Seller Funnel).
-Status: v0 app on sample data. Next.js app in this repo (`Aampere-Automations-AI/seller-os`), deployed with Vercel. No live data source is wired up yet.
+Status: PostHog numbers are live (step 1 of 4). Pipedrive, Notion, insight logging and the search bar are still sample. Next.js app in this repo (`Aampere-Automations-AI/seller-os`), deployed with Vercel.
 
 Read these before working on anything here:
 
@@ -29,9 +29,16 @@ Read these before working on anything here:
 - Next.js (App Router, plain JavaScript). Routes: `/` (Home) and `/wall` (wall display). See `README.md` for layout and commands.
 - `components/Home.jsx` and `components/Wall.jsx` are generated from `design/Home.dc.html` and `design/Main.dc.html` by `npm run gen` (`scripts/dc_to_jsx.py`). Edit the design file and regenerate, or edit the component directly and stop regenerating it. Say which in the PR.
 - Before opening a PR: `npm run build` must pass, and check both routes in a browser.
-- Workflow: branch, pull request, check the Vercel preview, merge to `main` to ship. Never push straight to `main` unless asked.
+- Workflow: branch, pull request, merge to `main` to ship. Alex has approved Claude merging its own pull requests once `npm run build` passes and both routes were checked in a browser. Never push straight to `main`.
 - Commit author email: `alex.bansleben@gmail.com`.
 - Credentials only as Vercel environment variables (see `.env.example` and the table in `README.md`). Never commit secrets. Snapshots from the daily jobs are stored in Vercel Blob.
+
+## Live data
+
+- `/api/data` (`app/api/data/route.js`) builds one snapshot from the PostHog Endpoints (`lib/posthog.js`, `lib/snapshot.js`). No personal data leaves the server: only counts, rates and labels.
+- The screens read it as `globalThis.__SOS_LIVE` (loaded by `components/LiveData.js` before the screen). The design files fall back to their sample constants when it is absent, so the Claude Design canvas still shows sample data.
+- Without `POSTHOG_PERSONAL_API_KEY` the app runs on sample data. For local work with real numbers, set `SOS_FIXTURES_DIR` to a folder of saved endpoint results (`<endpoint name>.json` with `columns` and `results`).
+- Queries live in `posthog/*.sql`. Change the SQL there and in PostHog together, then bump the pinned version in `lib/posthog.js`.
 
 ## Data sources
 
@@ -50,7 +57,7 @@ Read these before working on anything here:
 
 | Source | Refresh |
 | --- | --- |
-| PostHog | Near-live (exact interval to set) |
+| PostHog | Endpoints refresh every 1 hour (funnel, form steps) or 6 hours (cohorts, SIF dates); the app caches `/api/data` for 15 minutes; the wall screen reloads every 30 minutes |
 | Pipedrive | Once a day, joined by `listingId` (under 1,000 records) |
 | Notion Work Items | Once a day |
 | Insight logging to Notion | Once a day, after the syncs above |
