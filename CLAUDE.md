@@ -31,7 +31,7 @@ Read these before working on anything here:
 - Before opening a PR: `npm run build` must pass, and check both routes in a browser.
 - Workflow: branch, pull request, check the Vercel preview, merge to `main` to ship. Never push straight to `main` unless asked.
 - Commit author email: `alex.bansleben@gmail.com`.
-- Credentials only as Vercel environment variables (see `.env.example`). Never commit secrets.
+- Credentials only as Vercel environment variables (see `.env.example` and the table in `README.md`). Never commit secrets. Snapshots from the daily jobs are stored in Vercel Blob.
 
 ## Data sources
 
@@ -119,4 +119,4 @@ Credentials: the connectors above only work inside Claude chats. The deployed ap
 - The ProductOS agents (Delivery, Mein Auto, Dealer Platform, Market Research, Competitor, Funnel Analyst) may still file into the Insights Repository every Monday: pause or keep.
 - The 2027 company roadmap and its growth levers, once shared.
 - Home page AI search: which Claude API setup runs it (model, read-only access, cost limits) and where answers are logged.
-- Deployment: Vercel project import and access control (Alex), and who creates the API credentials in `.env.example`.
+- Deployment: Vercel project import and access control (Alex). Credentials to create: PostHog personal API key, Pipedrive API token (dedicated user?), Notion integration "Seller OS" shared with both databases, Anthropic API key, CRON_SECRET, and a Vercel Blob store.
