@@ -8,7 +8,7 @@ Every number on the dashboard has an entry here. Change a definition here first,
 
 | Metric | Definition | Tracked in | Data needed | Status |
 | --- | --- | --- | --- | --- |
-| Key Metric 1 | Share of sellers with `valuation_shown` in a week who reach a sale within 14 days | PostHog, Pipedrive | `valuation_shown` date; the deal's sale date, matched by `listingId` | Confirmed, but "sale" is pending the Pipedrive view |
+| Key Metric 1 | Share of sellers with `valuation_shown` in a week whose deal is won within 14 days of their valuation | PostHog, Pipedrive | Valuation time; the deal's `won_time`, matched by Listing ID | Live (step 2). "Sale" = deal status won (proposed, to confirm). A week shows once 14 days have passed for its last valuation and at least 95% of its M2 listings were matched |
 | Key Metric 2 | Share of the 7-day pool who come back as the same PostHog person within 12 months (early signals at 30 days, 90 days and 6 months). "Come back" = re-enter the funnel after day 7: `country_view`, `valuation_shown` or `car_ownership_view` | PostHog | Person ID; funnel events after day 7 | Confirmed. The 12-month figure is measurable from April 2027 (PostHog data starts April 2026); until then the dashboard shows the 90-day signal |
 
 ## Overview river stages
@@ -19,10 +19,10 @@ Every number on the dashboard has an entry here. Change a definition here first,
 | SF Visits | Unique persons with `country_view` | PostHog | Confirmed |
 | Valuation shown | Unique persons with `valuation_shown` | PostHog | Confirmed |
 | M2 completed | Unique persons with `full_conversion` | PostHog | Confirmed |
-| Seller Info Needed | Deals entering 4 Pipedrive stages (likely Reg Doc missing, Servieheft missing, Bilder missing, Seller contacted) | Pipedrive | Proposed |
-| Auktion finished · bids | Deals entering the Pipedrive stage "Auktion finished - bids" | Pipedrive | Confirmed |
-| Offer accepted | To come from a Pipedrive view | Pipedrive | Pending |
-| Contract signed | To come from a Pipedrive view | Pipedrive | Pending |
+| In preparation · SIN | Deals of the cohort that reached the Preparation pipeline (22), or any later stage. Seller Info Needed is 4 of its stages: 358 reg doc missing, 378 serviceheft missing, 379 photos missing, 380 individual contacted | Pipedrive | Proposed |
+| Auktion finished · bids | Deals of the cohort seen in a Closing (18) stage with bids: 198, 199, 312, 357, 248, 291, 292, or won | Pipedrive | Proposed |
+| Offer accepted | Deals seen at 248 "mündliche Einigung", 291/292 "Vertrag erstellen", or won | Pipedrive | Proposed |
+| Sold (won) | Deals with status won (`won_time`). Shown in place of "Contract signed" | Pipedrive | Proposed |
 | Paid out | To come from a Pipedrive view | Pipedrive | Pending |
 
 The river follows one cohort: sellers whose `valuation_shown` falls in a given week, followed for 7 days after.
@@ -112,11 +112,11 @@ SIF sellers are kept apart from the 7-day pool. Pipedrive marks them with stage 
 
 | Metric | Tracked in | Data needed | Status |
 | --- | --- | --- | --- |
-| Seller Info Needed | Pipedrive | Deals entering the 4 Seller Info Needed stages, matched daily by `listingId` from `full_conversion` (under 1,000 records a day) | Proposed |
-| Auktion finished · bids | Pipedrive | Stage "Auktion finished - bids" and the date it was entered | Confirmed |
-| Offer, contract, payout | Pipedrive | Pipedrive view to come | Pending |
-| Sold within 14 days (Key Metric 1) | PostHog, Pipedrive | `valuation_shown` date plus the deal's sale date, by `listingId` | Pending (sale definition) |
-| Time in stage | Pipedrive | Stage change dates per deal | Proposed |
+| In Seller Info Needed now | Pipedrive | Open deals per Seller Info Needed stage, from Pipedrive's deal summary (counts only, no records read) | Live |
+| Stages reached, by valuation week | Pipedrive | M2 listings matched daily to their deal by Listing ID, then re-read when they change. A stage counts once the deal is seen there (daily), so a stage passed within one day can be missed | Live |
+| Payout | Pipedrive | Candidate: After Sales 186 "C-Geldeingang festgestellt" | Pending |
+| Sold within 14 days (Key Metric 1) | PostHog, Pipedrive | Valuation time plus the deal's `won_time`, by Listing ID | Live, sale = won (proposed) |
+| Time in stage | Pipedrive | Median days since `stage_change_time`, for followed deals sitting in each Seller Info Needed stage now | Live |
 
 ## How the numbers are computed
 
@@ -128,6 +128,7 @@ Live numbers come from four PostHog Endpoints (saved, materialized HogQL queries
 | `seller_os_form_steps` | Last 7 days: persons per M1 and M2 step, by device, browser, campaign type and channel; arrival path splits on `country_view` | 1 hour |
 | `seller_os_valuation_cohorts` | Weekly cohorts by first `valuation_shown`: M2 within 24 hours and 7 days, SIF, 7-day pool, returns at 30/90/182/365 days, SIF returns | 6 hours |
 | `seller_os_sif_planned_dates` | SIF sellers by planned sell month, next 12 months | 6 hours |
+| `seller_os_listing_conversions` | M2-completed listing IDs with M2 and valuation time, last 63 days. Server-side only, for the Pipedrive join; never shown | 6 hours |
 
 All queries exclude the test-account cohort (106614), the office IP host and dev, staging and localhost hosts.
 

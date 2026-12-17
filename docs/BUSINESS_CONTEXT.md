@@ -76,6 +76,9 @@ Rates are always shown next to a count (for example, paid-out sellers per week),
 
 Newest first. Add a line for every decision.
 
+- 2026-12-17: Daily Pipedrive join and Notion sync built (step 2): one Vercel Cron job at 04:30 UTC, snapshots in a private Vercel Blob store. The join follows M2 listings only (only they can reach a sale), reads at most 900 records a run and backfills 63 days over the first few runs.
+- 2026-12-17: Proposed until Alex confirms: a sale is a won deal (`won_time`), so Key Metric 1 = valuations whose deal is won within 14 days. "Contract signed" shows as "Sold (won)"; payout stays pending.
+
 - 2026-12-17: PostHog data is live on both screens through four PostHog Endpoints (`posthog/*.sql`). Pipedrive stages, Notion items and insights stay labelled as sample until their steps ship.
 - 2026-12-17: "Came back" (Key Metric 2) means re-entering the funnel (`country_view`, `valuation_shown`, `car_ownership_view`) after day 7, not any page view: page views counted reminder-email clicks and link scanners and made ~95% look returned. SIF sellers are kept out of the 7-day pool.
 - 2026-12-17: Key Metric 2's 12-month figure is measurable from April 2027, because PostHog data starts April 2026. Until then the dashboard shows the 90-day signal, labelled as such.

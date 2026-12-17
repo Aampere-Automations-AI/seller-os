@@ -64,7 +64,8 @@ Add these in Vercel, never in the repo and never in a chat. Values that are not 
 | `NOTION_*_DATABASE_ID`, `NOTION_*_DATA_SOURCE_ID` | prefilled | Already in `.env.example` |
 | `ANTHROPIC_API_KEY` | `sk-ant-...` | console.anthropic.com → API keys, in Aampere's organization. Set a monthly spend limit on that workspace. |
 | `CRON_SECRET` | random, 32+ characters | Run `openssl rand -hex 32` or use a password generator |
-| `BLOB_READ_WRITE_TOKEN` | set automatically | Vercel → Storage → Create a Blob store → connect it to this project |
+| `BLOB_READ_WRITE_TOKEN` | set automatically | Vercel → Storage → Create a Blob store (access: **private**) → connect it to this project |
+| `PIPEDRIVE_DAILY_RECORD_BUDGET` | optional, default `900` | Records the daily Pipedrive join may read per run (capped at 950) |
 
 After that:
 
@@ -77,4 +78,4 @@ A Claude session with this repo attached makes the change on a branch, runs `npm
 
 ## Next steps
 
-See "Open items" in `CLAUDE.md`. In short: server-side data fetching (PostHog, Pipedrive daily sync, Notion daily sync), the daily insight logging job (Vercel Cron), the Claude-powered search bar, and access control.
+See "Open items" in `CLAUDE.md`. In short: the daily insight logging job, the Claude-powered search bar, and access control. PostHog data and the daily Pipedrive and Notion syncs are built (see "Daily jobs" in `CLAUDE.md`).
