@@ -76,6 +76,8 @@ Rates are always shown next to a count (for example, paid-out sellers per week),
 
 Newest first. Add a line for every decision.
 
+- 2026-12-17: Live data runs on the app's own credentials as Vercel environment variables (PostHog personal API key, Pipedrive API token, Notion integration "Seller OS", Anthropic API key, cron secret), with daily snapshots stored in Vercel Blob.
+
 - 2026-12-17: Seller OS moves into the private GitHub repo Aampere-Automations-AI/seller-os as a Next.js app (Home at `/`, wall display at `/wall`, still on sample data), deployed with Vercel. Changes go through pull requests with Vercel previews.
 
 - 2026-12-17: Connections verified (PostHog, Pipedrive, Notion, GitHub). Pipedrive stages for Seller Info Needed, bids and SIF confirmed by ID. The PostHog → Pipedrive join uses the listing ID in the `full_conversion` page URL until dev adds a `listingId` property. Insights Repository got the properties needed for daily, duplicate-free insight logging.

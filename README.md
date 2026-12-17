@@ -47,7 +47,24 @@ One-time setup:
 
 1. In Vercel, **Add New → Project → Import** `Aampere-Automations-AI/seller-os`. Framework preset: Next.js. No build settings to change.
 2. **Settings → Deployment Protection**: turn on Vercel Authentication (or password protection) so only Aampere people can open it. The wall screen needs a signed-in browser or a protection bypass link.
-3. **Settings → Environment Variables**: add the keys from `.env.example` once the live data work starts. Nothing needs them yet.
+3. **Settings → Environment Variables**: add the keys below, for Production and Preview.
+
+### Environment variables
+
+Add these in Vercel, never in the repo and never in a chat. Values that are not secret are already filled in `.env.example`.
+
+| Variable | Value | Where to get it |
+| --- | --- | --- |
+| `POSTHOG_HOST` | `https://eu.posthog.com` | Fixed |
+| `POSTHOG_PROJECT_ID` | `160477` | Fixed ("Website + Funnel") |
+| `POSTHOG_PERSONAL_API_KEY` | `phx_...` | PostHog → Settings → Personal API keys → Create. Scope it to the project "Website + Funnel" only, with read access for Query, Endpoint and Insight. Nothing else. |
+| `PIPEDRIVE_COMPANY_DOMAIN` | the `xyz` in `xyz.pipedrive.com` | Your Pipedrive URL |
+| `PIPEDRIVE_API_TOKEN` | token | Pipedrive → profile → Personal preferences → API. The token has all the rights of its user, so ideally use a dedicated user and check with Lukas or Marco (API quota). Seller OS only reads. |
+| `NOTION_TOKEN` | `ntn_...` | notion.so/profile/integrations → New integration "Seller OS" (internal, Aampere workspace). Capabilities: Read content, Update content, Insert content, Insert comments; no user information. Then open **Aampere Work Items** and **💡 Insights Repository** → ••• → Connections → add "Seller OS". |
+| `NOTION_*_DATABASE_ID`, `NOTION_*_DATA_SOURCE_ID` | prefilled | Already in `.env.example` |
+| `ANTHROPIC_API_KEY` | `sk-ant-...` | console.anthropic.com → API keys, in Aampere's organization. Set a monthly spend limit on that workspace. |
+| `CRON_SECRET` | random, 32+ characters | Run `openssl rand -hex 32` or use a password generator |
+| `BLOB_READ_WRITE_TOKEN` | set automatically | Vercel → Storage → Create a Blob store → connect it to this project |
 
 After that:
 
