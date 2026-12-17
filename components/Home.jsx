@@ -308,7 +308,8 @@ class Component extends DCLogic {
       nums: NUMS.map(function (n) { return { code: n[0], label: n[1], value: n[2], delta: n[3], dColor: n[4] > 0 ? MINT : n[4] < 0 ? AMBER : GREY, op: n[5] ? 0.55 : 1 }; }),
       onType: function (e) { self.setState({ q: e.target.value }); },
       submit: function (e) { if (e && e.preventDefault) e.preventDefault(); var t = (self.state.q || '').trim(); if (t) self.ask(t); },
-      back: function () { clearTimeout(self.t2); self.setState({ mode: 'home', q: '', ai: -1 }); },
+      back: function () { clearTimeout(self.t2); self.setState({ mode: 'home', q: '', ai: -1, remote: null, remoteErr: '', modal: -1, sug: -1 }); },
+      homeCurrent: s.mode === 'home' ? 'page' : 'false', homeBd: s.mode === 'home' ? 'rgba(62,192,153,0.5)' : 'rgba(208,213,221,0.16)', homeFg: s.mode === 'home' ? '#fcfcfd' : '#d0d5dd',
       replay: function () {
         clearTimeout(self.t1); clearTimeout(self.t2);
         self.setState({ show: false, introDone: false, mode: 'home', ai: -1, q: '', modal: -1, sug: -1 });
@@ -331,6 +332,18 @@ export default function HomeView(props) {
 <header className={"sos-in sos-d0"} style={{ height: "44px", flexShrink: "0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px" }}>
 {" "}
 <nav aria-label={"Dashboard views"} style={{ display: "flex", alignItems: "center", gap: "2px" }}>
+{" "}
+<button className={"sos-nav"} onClick={v?.back} aria-current={v?.homeCurrent} style={{ height: "44px", display: "flex", alignItems: "center", gap: "6px", padding: "0 12px", marginRight: "10px", borderRadius: "8px", border: `1px solid ${v?.homeBd}`, background: "transparent", fontFamily: "var(--font-sans)", fontSize: "14px", fontWeight: "500", color: v?.homeFg, cursor: "pointer" }}>
+<svg aria-hidden={"true"} width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+<path d={"M3 11l9-7 9 7"}>
+</path>
+<path d={"M5 10v10h14V10"}>
+</path>
+<path d={"M10 20v-6h4v6"}>
+</path>
+</svg>
+{"Home"}
+</button>
 {" "}
 <span style={{ fontSize: "13px", color: "#98a2b3", marginRight: "8px" }}>
 {"Views"}
@@ -374,7 +387,9 @@ export default function HomeView(props) {
 {" "}
 </header>
 {" "}
-<div className={"sos-hero"} style={{ marginTop: "40px", height: "64px", flexShrink: "0", display: "flex", alignItems: "center", justifyContent: "center", gap: "16px" }}>
+<div className={"sos-hero"} style={{ marginTop: "40px", height: "64px", flexShrink: "0", display: "flex", alignItems: "center", justifyContent: "center" }}>
+{" "}
+<button onClick={v?.back} aria-label={"Seller OS, go to Home"} title={"Home"} style={{ display: "flex", alignItems: "center", gap: "16px", padding: "0 8px", border: "0", background: "transparent", color: "inherit", fontFamily: "var(--font-sans)", cursor: "pointer" }}>
 {" "}
 <svg aria-hidden={"true"} width={"60"} height={"60"} viewBox={"0 0 60 60"} fill={"none"} strokeLinecap={"round"}>
 {" "}
@@ -392,6 +407,8 @@ export default function HomeView(props) {
 <h1 style={{ margin: "0", fontSize: "56px", lineHeight: "64px", fontWeight: "600", letterSpacing: "-0.03em", color: "#fcfcfd" }}>
 {"Seller OS"}
 </h1>
+{" "}
+</button>
 {" "}
 </div>
 {" "}

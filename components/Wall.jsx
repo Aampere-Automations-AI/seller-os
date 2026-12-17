@@ -511,9 +511,17 @@ export default function WallView(props) {
 {" "}
 <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", height: "60px", flexShrink: "0" }}>
 {" "}
-<div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+<a href={"/"} aria-label={"Seller OS, go to Home"} title={"Back to Home"} style={{ display: "flex", flexDirection: "column", gap: "2px", textDecoration: "none", color: "inherit" }}>
 {" "}
-<h1 style={{ margin: "0", fontSize: "32px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd" }}>
+<h1 style={{ margin: "0", fontSize: "32px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd", display: "flex", alignItems: "center", gap: "12px" }}>
+<svg aria-hidden={"true"} width={"34"} height={"34"} viewBox={"0 0 60 60"} fill={"none"} strokeLinecap={"round"}>
+<path d={"M5 13 C 27 13, 31 30, 55 30"} stroke={"#84caff"} strokeWidth={"6"}>
+</path>
+<path d={"M5 47 C 27 47, 31 30, 55 30"} stroke={"#a6f4c5"} strokeWidth={"6"}>
+</path>
+<path d={"M5 30 H 55"} stroke={"#3ec099"} strokeWidth={"7"}>
+</path>
+</svg>
 {"Seller OS"}
 </h1>
 {" "}
@@ -521,7 +529,7 @@ export default function WallView(props) {
 {"Aampere \u00b7 increase conversion rate, from first visit to payout and back"}
 </div>
 {" "}
-</div>
+</a>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
 {" "}
@@ -573,6 +581,18 @@ export default function WallView(props) {
 <nav aria-label={"Views"} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", height: "48px", flexShrink: "0" }}>
 {" "}
 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+{" "}
+<a href={"/"} style={{ height: "48px", display: "flex", alignItems: "center", gap: "8px", padding: "0 18px", marginRight: "8px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", color: "#d0d5dd", fontSize: "17px", fontWeight: "500", textDecoration: "none" }}>
+<svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+<path d={"M3 11l9-7 9 7"}>
+</path>
+<path d={"M5 10v10h14V10"}>
+</path>
+<path d={"M10 20v-6h4v6"}>
+</path>
+</svg>
+{"Home"}
+</a>
 {" "}
 {(v?.tabs || []).map((tab, tab__i) => (<React.Fragment key={tab__i}>
 {" "}

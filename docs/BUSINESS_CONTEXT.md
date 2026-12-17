@@ -76,6 +76,8 @@ Rates are always shown next to a count (for example, paid-out sellers per week),
 
 Newest first. Add a line for every decision.
 
+- 2026-12-17: Home navigation: a Home button and a clickable logo on the wall display, and a Home tab on the Home page to get back from an answer.
+
 - 2026-12-17: Search bar built (step 4): Claude answers from the dashboard's own snapshot (no personal data, read-only), max 200 questions a day by default; question texts are not stored.
 
 - 2026-12-17: Insight logging built (step 3): rule-based insights written daily to the Insights Repository by fingerprint, max 5 new a day; a Dismissed insight reopens only once 25% worse than when it was dismissed. Home Top insights now reads New and Watching rows from Notion.

@@ -40,6 +40,7 @@ html body{margin:0;padding:0;background:#101828}
 
 <header class="sos-in sos-d0" style="height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px">
 <nav aria-label="Dashboard views" style="display: flex; align-items: center; gap: 2px">
+<button class="sos-nav" onClick="{{ back }}" aria-current="{{ homeCurrent }}" style="height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 12px; margin-right: 10px; border-radius: 8px; border: 1px solid {{ homeBd }}; background: transparent; font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: {{ homeFg }}; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Home</button>
 <span style="font-size: 13px; color: #98a2b3; margin-right: 8px">Views</span>
 <sc-for list="{{ views }}" as="vw" hint-placeholder-count="6">
 <a class="sos-nav" href="Main.dc.html" style="height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; font-size: 14px; color: #d0d5dd; text-decoration: none">{{ vw.label }}</a>
@@ -54,13 +55,15 @@ html body{margin:0;padding:0;background:#101828}
 </div>
 </header>
 
-<div class="sos-hero" style="margin-top: 40px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 16px">
+<div class="sos-hero" style="margin-top: 40px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+<button onClick="{{ back }}" aria-label="Seller OS, go to Home" title="Home" style="display: flex; align-items: center; gap: 16px; padding: 0 8px; border: 0; background: transparent; color: inherit; font-family: var(--font-sans); cursor: pointer">
 <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke-linecap="round">
 <path d="M5 13 C 27 13, 31 30, 55 30" stroke="#84caff" stroke-width="6"></path>
 <path d="M5 47 C 27 47, 31 30, 55 30" stroke="#a6f4c5" stroke-width="6"></path>
 <path d="M5 30 H 55" stroke="#3ec099" stroke-width="7"></path>
 </svg>
 <h1 style="margin: 0; font-size: 56px; line-height: 64px; font-weight: 600; letter-spacing: -0.03em; color: #fcfcfd">Seller OS</h1>
+</button>
 </div>
 <div class="sos-in sos-d0" style="margin-top: 8px; text-align: center; font-size: 17px; line-height: 24px; color: #98a2b3; flex-shrink: 0">Aampere · increase conversion rate, from first visit to payout and back</div>
 
@@ -687,7 +690,8 @@ class Component extends DCLogic {
       nums: NUMS.map(function (n) { return { code: n[0], label: n[1], value: n[2], delta: n[3], dColor: n[4] > 0 ? MINT : n[4] < 0 ? AMBER : GREY, op: n[5] ? 0.55 : 1 }; }),
       onType: function (e) { self.setState({ q: e.target.value }); },
       submit: function (e) { if (e && e.preventDefault) e.preventDefault(); var t = (self.state.q || '').trim(); if (t) self.ask(t); },
-      back: function () { clearTimeout(self.t2); self.setState({ mode: 'home', q: '', ai: -1 }); },
+      back: function () { clearTimeout(self.t2); self.setState({ mode: 'home', q: '', ai: -1, remote: null, remoteErr: '', modal: -1, sug: -1 }); },
+      homeCurrent: s.mode === 'home' ? 'page' : 'false', homeBd: s.mode === 'home' ? 'rgba(62,192,153,0.5)' : 'rgba(208,213,221,0.16)', homeFg: s.mode === 'home' ? '#fcfcfd' : '#d0d5dd',
       replay: function () {
         clearTimeout(self.t1); clearTimeout(self.t2);
         self.setState({ show: false, introDone: false, mode: 'home', ai: -1, q: '', modal: -1, sug: -1 });
