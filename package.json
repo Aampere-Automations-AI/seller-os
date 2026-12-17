@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "gen": "python3 scripts/dc_to_jsx.py design/Home.dc.html components/Home.jsx HomeView Main.dc.html=/wall && python3 scripts/dc_to_jsx.py design/Main.dc.html components/Wall.jsx WallView"
+    "gen": "python3 scripts/dc_to_jsx.py design/Home.dc.html components/Home.jsx HomeView Main.dc.html=/wall && python3 scripts/dc_to_jsx.py design/Main.dc.html components/Wall.jsx WallView Home.dc.html=/"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",
