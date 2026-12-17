@@ -213,7 +213,16 @@ class Component extends DCLogic {
     var low = (text || '').toLowerCase(), idx = -1;
     ANSWERS.forEach(function (a, i) { if (idx < 0 && (a.q.toLowerCase() === low || a.keys.some(function (k) { return low.indexOf(k) >= 0; }))) idx = i; });
     clearTimeout(this.t2);
-    this.setState({ mode: 'thinking', asked: text, ai: idx, q: '' });
+    this.setState({ mode: 'thinking', asked: text, ai: idx, q: '', remote: null, remoteErr: '' });
+    var self = this;
+    // In the app: Claude answers from the live snapshot (/api/ask). On the design canvas, or if that fails, the sample answers show.
+    if (LIVE_ALL && typeof fetch !== 'undefined') {
+      fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: text }) })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (a) { if (self.state.asked === text) self.setState({ mode: 'answer', remote: a }); })
+        .catch(function (e) { if (self.state.asked === text) self.setState({ mode: 'answer', remoteErr: e === 429 ? 'limit' : e === 503 ? 'off' : 'error' }); });
+      return;
+    }
     this.t2 = setTimeout(() => this.setState({ mode: 'answer' }), 1600);
   }
   modalVals(i) {
@@ -259,17 +268,23 @@ class Component extends DCLogic {
   }
   renderVals() {
     var self = this, s = this.state, intro = this.props.playIntro ?? true;
-    var a = s.ai >= 0 ? ANSWERS[s.ai] : null, ans = FALLBACK;
-    if (a) {
-      var max = Math.max.apply(null, a.fig.map(function (f) { return f[1]; }));
+    var a = s.remote ? s.remote : s.ai >= 0 ? ANSWERS[s.ai] : null, ans = FALLBACK;
+    if (s.remoteErr && !a) ans = Object.assign({}, FALLBACK, { lead: s.remoteErr === 'limit' ? 'Too many questions right now: the daily or per-minute limit for the search is reached. Try again later.'
+      : s.remoteErr === 'off' ? 'Live search is not switched on yet (it needs ANTHROPIC_API_KEY in Vercel). Until then only the suggested questions answer, with sample data.'
+      : 'Claude could not answer this one just now. Try again, or rephrase the question.', sources: '' });
+    if (a && (!a.fig || !a.fig.length)) ans = { hasFig: true, hasView: true, view: a.view, lead: a.lead, figTitle: '', bullets: a.bullets, sources: a.sources, fig: [] };
+    else if (a) {
+      var max = Math.max.apply(null, a.fig.map(function (f) { return f[1]; }).concat([0.0001]));
       ans = { hasFig: true, hasView: true, view: a.view, lead: a.lead, figTitle: a.figTitle, bullets: a.bullets, sources: a.sources,
         fig: a.fig.map(function (f, i) { return { label: f[0], value: a.unit ? f[1].toFixed(1) + a.unit : String(f[1]), w: Math.round(f[1] / max * 100), color: i === 0 ? (s.ai === 3 ? BLUE : AMBER) : 'rgba(62,192,153,0.55)' }; }) };
     }
     var mk = function (q) { return { q: q, ask: function () { self.ask(q); } }; };
     return {
       rootCls: intro && !s.introDone ? '' : 'sos-noanim',
+      ansLabel: s.remote ? 'Claude · answer from live Seller OS data' : 'Claude · answer from sample data',
+      asideNote: LIVE_ALL ? 'Claude answers from the same numbers as the dashboard (PostHog, the daily Pipedrive join, Notion), read-only. Check important numbers on the dashboard view.' : 'In the live version this runs Claude with read-only access to PostHog, Pipedrive and Notion, and answers any question, not only these.',
       updatedLabel: LIVE ? 'Updated ' + new Date(LIVE.asOf).toLocaleTimeString('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }) : 'Updated 22:06',
-      dataChip: LIVE && PD && NT && INS ? 'Search: sample' : LIVE && PD && NT ? 'Insights: sample' : LIVE ? 'Partly sample' : 'Sample data',
+      dataChip: LIVE && PD && NT && INS ? 'Payout: definition pending' : LIVE && PD && NT ? 'Insights: sample' : LIVE ? 'Partly sample' : 'Sample data',
       insightsCap: INS ? 'New and watching, from the Insights Repository · ' + new Date(INS.asOf).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : LIVE ? 'Sample until daily insight logging is live' : 'New and watching insights from the Insights Repository',
       ntFoot: NT && INS ? 'Suggestions from today\'s insights · need your OK' : NT ? 'Seller OS suggestions: sample until insight logging' : 'Notion snapshot 17 Dec, 15:50 · syncs daily',
       ntAll: NT ? 'All ' + NT.items.length + ' open tickets ↗' : 'All 40 open tickets ↗',
@@ -746,7 +761,7 @@ export default function HomeView(props) {
 <path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
 </path>
 </svg>
-{"Claude \u00b7 answer from sample data"}
+{v?.ansLabel}
 </span>
 {" "}
 <button onClick={v?.back} style={{ height: "44px", padding: "0 14px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
@@ -867,7 +882,7 @@ export default function HomeView(props) {
 </React.Fragment>))}
 {" "}
 <div style={{ marginTop: "auto", fontSize: "13px", lineHeight: "20px", color: "#98a2b3" }}>
-{"In the live version this runs Claude with read-only access to PostHog, Pipedrive and Notion, and answers any question, not only these."}
+{v?.asideNote}
 </div>
 {" "}
 </aside>
