@@ -5,7 +5,7 @@ Seller OS is Aampere's seller journey dashboard: one always-on view of how selle
 **Goal:** increase conversion rate across all sellers, wherever they come from and however they come back. That is the single growth lever Seller OS serves. The scope reaches well past the two Seller Funnel forms (M1, M2): acquisition channels, retention, Sales Ops and every other point where we interact with sellers are all in.
 
 Owner: Alex Bansleben (Product Manager, Seller Funnel).
-Status: PostHog numbers are live (step 1 of 4). The daily Pipedrive join, Notion Work Items sync (step 2) and insight logging (step 3) are built, and go live once their credentials are in Vercel. The search bar is still sample (step 4). Next.js app in this repo (`Aampere-Automations-AI/seller-os`), deployed with Vercel.
+Status: all four build steps are done. PostHog numbers are live; the daily Pipedrive join and Notion sync, insight logging and the Claude search bar go live once their credentials are in Vercel. Until then each part shows labelled sample data. Next.js app in this repo (`Aampere-Automations-AI/seller-os`), deployed with Vercel.
 
 Read these before working on anything here:
 
@@ -40,6 +40,13 @@ Read these before working on anything here:
 - Without `POSTHOG_PERSONAL_API_KEY` the app runs on sample data. For local work with real numbers, set `SOS_FIXTURES_DIR` to a folder of saved endpoint results (`<endpoint name>.json` with `columns` and `results`).
 - Queries live in `posthog/*.sql`. Change the SQL there and in PostHog together, then bump the pinned version in `lib/posthog.js`.
 
+## Search bar (`/api/ask`)
+
+- The Home search sends the question to `/api/ask`, which calls the Claude API (`ANTHROPIC_MODEL`, default `claude-sonnet-5-5`) with the same snapshot the screens read: aggregates, ticket fields and insight texts, no personal data. Read-only: it cannot change anything.
+- Claude answers through a fixed tool schema (lead, a small figure, bullets, the dashboard view, sources) and is told to answer only from that data and to say when the data can't answer.
+- Limits: 300 characters a question, 8 questions a minute per visitor (per server instance), `SOS_ASK_DAILY_LIMIT` a day (default 200, counted in the Blob store). Question texts are not stored, only the daily count.
+- Without `ANTHROPIC_API_KEY` the route returns 503 and the page falls back to the sample answers, labelled as such.
+
 ## Daily jobs
 
 - `vercel.json` schedules `/api/cron/daily` at 04:30 UTC. Vercel calls it with `Authorization: Bearer <CRON_SECRET>`; anything else gets 401.
@@ -55,7 +62,7 @@ Read these before working on anything here:
 | Pipedrive | Deals and their stages after the forms: Seller Info Needed, auction, offer, contract, payout | Joined to PostHog by `listingId` |
 | Email tool (to confirm) | Retention email opens and clicks | Planned move of seller comms to Braze in 2027 |
 | Notion: Aampere Work Items | Feature requests and incidents (views "All Feature Requests (Table)" and "Incidents"; a third view to come) | `collection://867a712c-bbd7-4b58-ac74-ba810928ddbd`; Seller Funnel scope = `Product Area` contains "Seller Funnel". Used for prioritization, see `docs/PRIORITIZATION.md`. Synced once a day |
-| Notion: 💡 Insights Repository | Where Seller OS writes its insights, once a day, without duplicates (planned, see "Insight logging" below) | `collection://c812ca02-35b4-47e0-b87f-b258ac5708f7`, under Product / ProductOS. Cleared on 2026-12-17. Status: New, Acting, Watching, Dismissed |
+| Notion: 💡 Insights Repository | Where Seller OS writes its insights, once a day, without duplicates (see "Insight logging" below) | `collection://c812ca02-35b4-47e0-b87f-b258ac5708f7`, under Product / ProductOS. Cleared on 2026-12-17. Status: New, Acting, Watching, Dismissed |
 | WhatsApp tool (to confirm) | Conversations started from advertorial campaigns | Needs a campaign tag passed on to Pipedrive |
 
 **The join:** the `listingId` on the PostHog `full_conversion` event is matched to the Pipedrive deal once a day. This is under 1,000 records a day, so it fits the quota.
@@ -139,5 +146,5 @@ Credentials: the connectors above only work inside Claude chats. The deployed ap
 - The ProductOS agents (Delivery, Mein Auto, Dealer Platform, Market Research, Competitor, Funnel Analyst) may still file into the Insights Repository every Monday: pause or keep. Their New and Watching rows show on Home too, below Seller OS's own.
 - Access control on the app, so that confirming a priority suggestion can write to Notion.
 - The 2027 company roadmap and its growth levers, once shared.
-- Home page AI search: which Claude API setup runs it (model, read-only access, cost limits) and where answers are logged.
+- Search bar: set a monthly spend limit on the Anthropic workspace; decide whether answers should be logged somewhere (today only a daily count is kept).
 - Deployment: Vercel project import and access control (Alex). Credentials to create: PostHog personal API key, Pipedrive API token (dedicated user?), Notion integration "Seller OS" shared with both databases, Anthropic API key, CRON_SECRET, and a Vercel Blob store.

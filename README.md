@@ -65,6 +65,8 @@ Add these in Vercel, never in the repo and never in a chat. Values that are not 
 | `ANTHROPIC_API_KEY` | `sk-ant-...` | console.anthropic.com → API keys, in Aampere's organization. Set a monthly spend limit on that workspace. |
 | `CRON_SECRET` | random, 32+ characters | Run `openssl rand -hex 32` or use a password generator |
 | `BLOB_READ_WRITE_TOKEN` | set automatically | Vercel → Storage → Create a Blob store (access: **private**) → connect it to this project |
+| `ANTHROPIC_MODEL` | optional, default `claude-sonnet-5-5` | Model for the Home search bar |
+| `SOS_ASK_DAILY_LIMIT` | optional, default `200` | Search questions answered per day |
 | `PIPEDRIVE_DAILY_RECORD_BUDGET` | optional, default `900` | Records the daily Pipedrive join may read per run (capped at 950) |
 
 After that:
@@ -78,4 +80,4 @@ A Claude session with this repo attached makes the change on a branch, runs `npm
 
 ## Next steps
 
-See "Open items" in `CLAUDE.md`. In short: the daily insight logging job, the Claude-powered search bar, and access control. PostHog data and the daily Pipedrive and Notion syncs are built (see "Daily jobs" in `CLAUDE.md`).
+See "Open items" in `CLAUDE.md`. In short: access control, then confirmed priority writes to Notion. Everything else is built: PostHog data, the daily Pipedrive and Notion syncs, insight logging and the search bar (see `CLAUDE.md`).
