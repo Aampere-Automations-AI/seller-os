@@ -125,6 +125,30 @@ if (LIVE) {
     ['4', 'Offer, contract, payout', '—', 'pending', 0, true]
   ];
 }
+// Daily Pipedrive join and Notion Work Items sync. Absent until their first daily run.
+var PD = LIVE_ALL && LIVE_ALL.pipedrive ? LIVE_ALL.pipedrive : null;
+var NT = LIVE_ALL && LIVE_ALL.notion ? LIVE_ALL.notion : null;
+if (PD) {
+  var K1 = PD.km1, k1d = K1 ? ptsDelta(K1.rate, K1.avg, true) : ['', 0];
+  KMS[0] = { label: 'Key Metric 1', dot: MINT, value: K1 ? fmtP(K1.rate) : '–', delta: K1 ? (K1.avg != null ? k1d[0] : 'week of ' + K1.week) : '', up: k1d[1],
+    cap: K1 ? 'Valuations sold within 14 days · week of ' + K1.week : 'Sale within 14 days · Pipedrive backfill running' };
+  var ripe = PD.weeks.filter(function (w) { return w.complete14 && w.inWindow && w.coverage >= 0.95; });
+  var tot = function (k) { return ripe.reduce(function (a, w) { return a + w[k]; }, 0); };
+  var r4 = tot('prep') ? tot('bids') / tot('prep') * 100 : null, r5 = tot('bids') ? tot('won') / tot('bids') * 100 : null;
+  var row4 = ['4', 'Preparation → bids', fmtP(r4), ripe.length ? ripe.length + ' weeks' : 'filling', 0, r4 == null];
+  var row5 = ['4', 'Bids → sold (won)', fmtP(r5), r5 == null ? 'filling' : 'excl. payout', 0, r5 == null];
+  NUMS = NUMS.map(function (n) { return n[1] === 'Seller Info Needed → bids' ? row4 : n[1] === 'Offer, contract, payout' ? row5 : n; });
+}
+if (NT) {
+  // Exactly as Notion has them: priority, then RICE from the ticket's own fields, then most recently edited.
+  PRIORITIES = NT.items.map(function (t) {
+    var pr = (t.priority || 'P9').slice(0, 2);
+    return { id: t.id, type: t.type === 'Incident' ? 'Incident' : 'Feature request', title: t.title, status: t.status || 'No status', prio: PRIO_RANK[pr] != null ? pr : 'P9',
+      r: t.r, i: t.i, c: t.c, e: t.e, edited: t.edited, url: t.url };
+  });
+  PRIORITIES.sort(function (x, y) { return (PRIO_RANK[x.prio] - PRIO_RANK[y.prio]) || ((riceOf(y) || -1) - (riceOf(x) || -1)) || (x.edited < y.edited ? 1 : -1); });
+  PRIORITIES = PRIORITIES.slice(0, 4);
+}
 var ANSWERS = [
   { q: 'What should I fix first for Key Metric 1?', keys: ['fix', 'first', 'key metric 1', 'leak', 'priorit'], view: '2b · M2',
     lead: 'Fix the exterior photos step in M2. It is the biggest single leak in the journey: 36% of sellers who reach it stop there.',
@@ -219,9 +243,12 @@ class Component extends DCLogic {
     return {
       rootCls: intro && !s.introDone ? '' : 'sos-noanim',
       updatedLabel: LIVE ? 'Updated ' + new Date(LIVE.asOf).toLocaleTimeString('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }) : 'Updated 22:06',
-      dataChip: LIVE ? 'Partly sample' : 'Sample data',
+      dataChip: LIVE && PD && NT ? 'Insights: sample' : LIVE ? 'Partly sample' : 'Sample data',
       insightsCap: LIVE ? 'Sample until daily insight logging is live' : 'New and watching insights from the Insights Repository',
-      numsCap: LIVE ? 'Live from PostHog · this week against the 8-week average' : 'This week, against the 8-week average',
+      ntFoot: NT ? 'Seller OS suggestions: sample until insight logging' : 'Notion snapshot 17 Dec, 15:50 · syncs daily',
+      ntAll: NT ? 'All ' + NT.items.length + ' open tickets ↗' : 'All 40 open tickets ↗',
+      priCap: NT ? 'Straight from Notion Work Items, synced ' + new Date(NT.asOf).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · by priority, then RICE' : 'Straight from Notion Work Items: by Notion priority, then RICE',
+      numsCap: LIVE ? (PD ? 'Live · PostHog this week against the 8-week average, Pipedrive daily' : 'Live from PostHog · this week against the 8-week average') : 'This week, against the 8-week average',
       show: s.show, q: s.q, asked: s.asked, ans: ans, steps: STEPS,
       isHome: s.mode === 'home', isAsked: s.mode !== 'home', isThinking: s.mode === 'thinking', isAnswer: s.mode === 'answer',
       views: VIEWS.map(function (v) { return { label: v }; }),
@@ -461,7 +488,7 @@ export default function HomeView(props) {
 </div>
 {" "}
 <div style={{ marginTop: "4px", fontSize: "13px", color: "#98a2b3" }}>
-{"Straight from Notion Work Items: by Notion priority, then RICE"}
+{v?.priCap}
 </div>
 {" "}
 <div style={{ marginTop: "12px", display: "flex", flexDirection: "column" }}>
@@ -584,11 +611,11 @@ export default function HomeView(props) {
 <div style={{ marginTop: "auto", paddingTop: "10px", borderTop: "1px solid rgba(208,213,221,0.1)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", fontSize: "12px", color: "#98a2b3" }}>
 {" "}
 <span>
-{"Notion snapshot 17 Dec, 15:50 \u00b7 syncs daily"}
+{v?.ntFoot}
 </span>
 {" "}
 <a className={"sos-row"} href={"https://app.notion.com/p/681034b768b04fc09f7b441c25b2d689"} target={"_blank"} rel={"noopener"} style={{ color: "#3ec099", textDecoration: "none", padding: "4px 6px", borderRadius: "6px", whiteSpace: "nowrap" }}>
-{"All 40 open tickets \u2197"}
+{v?.ntAll}
 </a>
 {" "}
 </div>
