@@ -1,0 +1,63 @@
+# Seller OS
+
+Aampere's seller journey dashboard: one view of how sellers arrive, move through the Seller Funnel, get to a sale and come back. The single goal is **increase conversion rate**, measured by two key metrics (see `docs/BUSINESS_CONTEXT.md`).
+
+**Status:** v0. Both screens are live as a Next.js app on **sample data**. No data source is wired up yet.
+
+| Route | Screen | Size |
+| --- | --- | --- |
+| `/` | Home: search bar, Top insights, Top priorities, Key numbers | 1440×1080, scaled to fit |
+| `/wall` | Wall display: rotating tabs (Overview river, 1 Arrival, 2a M1, 2b M2, 3 Bring back, 4 To the sale) | 1920×1080, scaled to fit |
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build, same as Vercel
+```
+
+Node 20 or newer.
+
+## How the code is organised
+
+```
+app/                 Next.js App Router pages (/ and /wall)
+components/Home.jsx  Home screen       (generated from design/Home.dc.html)
+components/Wall.jsx  Wall display      (generated from design/Main.dc.html)
+components/Fit.js    Scales a fixed-size screen to the window
+lib/dc.js            Tiny runtime for the design files' logic classes
+design/              Source designs from the Claude Design canvas
+scripts/dc_to_jsx.py Converts a design file into a React component
+docs/                Business context, metric dictionary, prioritization
+public/fonts/        Inter (Aampere Design System)
+.env.example         Every credential the live version will need
+```
+
+### Changing a screen
+
+Two ways, pick one per change:
+
+1. **Edit the design, then regenerate** (keeps the canvas and the app in sync): update `design/*.dc.html` (or copy it back from the canvas), then run `npm run gen`.
+2. **Edit `components/*.jsx` directly** for code-only changes. Note that the next `npm run gen` overwrites the file, so either port the change back to the design file or stop regenerating that screen.
+
+## Deploy on Vercel
+
+One-time setup:
+
+1. In Vercel, **Add New → Project → Import** `Aampere-Automations-AI/seller-os`. Framework preset: Next.js. No build settings to change.
+2. **Settings → Deployment Protection**: turn on Vercel Authentication (or password protection) so only Aampere people can open it. The wall screen needs a signed-in browser or a protection bypass link.
+3. **Settings → Environment Variables**: add the keys from `.env.example` once the live data work starts. Nothing needs them yet.
+
+After that:
+
+- Every push to `main` deploys to production.
+- Every pull request gets its own preview URL.
+
+### Working from Claude
+
+A Claude session with this repo attached makes the change on a branch, runs `npm run build`, and opens a pull request. Check the Vercel preview link on the PR, then merge to ship. Commit author email for this repo: `alex.bansleben@gmail.com`.
+
+## Next steps
+
+See "Open items" in `CLAUDE.md`. In short: server-side data fetching (PostHog, Pipedrive daily sync, Notion daily sync), the daily insight logging job (Vercel Cron), the Claude-powered search bar, and access control.

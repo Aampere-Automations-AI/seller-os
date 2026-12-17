@@ -1,0 +1,122 @@
+# Seller OS
+
+Seller OS is Aampere's seller journey dashboard: one always-on view of how sellers arrive, move through the Seller Funnel, get to a sale, and come back. It is meant to run on an office wall screen and on laptops, and to be shared across Marketing, Product, Sales Ops and Dealer Partnerships.
+
+**Goal:** increase conversion rate across all sellers, wherever they come from and however they come back. That is the single growth lever Seller OS serves. The scope reaches well past the two Seller Funnel forms (M1, M2): acquisition channels, retention, Sales Ops and every other point where we interact with sellers are all in.
+
+Owner: Alex Bansleben (Product Manager, Seller Funnel).
+Status: v0 app on sample data. Next.js app in this repo (`Aampere-Automations-AI/seller-os`), deployed with Vercel. No live data source is wired up yet.
+
+Read these before working on anything here:
+
+- `docs/BUSINESS_CONTEXT.md`: why this exists, the growth lever, the key metrics, who it is for.
+- `docs/METRICS.md`: the metric dictionary. Every number on the dashboard must have an entry there.
+- `docs/PRIORITIZATION.md`: how feature requests and incidents from Notion are prioritized with Seller OS data (draft).
+
+## Rules
+
+1. **Keep the docs current.** Any key change (a metric definition, a data source, a stage, a decision, the dashboard's structure) must be written into the matching markdown file in the same change. Code and docs never drift apart. Add a line to the decision log in `docs/BUSINESS_CONTEXT.md` for every decision.
+2. **Everything ladders up to the key metrics.** A project, view or chart only belongs here if it shows a measurable improvement in Key Metric 1, Key Metric 2, or both. If it cannot be tied to one of them, it does not go on the dashboard.
+3. **Definitions live in one place.** Never redefine a metric in code or in a chart label. Use the name and definition from `docs/METRICS.md`, and update that file first if a definition changes.
+4. **Pipedrive API quota.** Aampere has a limited daily Pipedrive API quota. Any job or query that would read or update more than 1,000 Pipedrive records (deals, activities, notes, persons, and so on) must be flagged first and checked with Lukas or Marco. The planned daily join stays under 1,000 records a day.
+5. **Prefer cached snapshots over live polling.** The wall screen refreshes all day. The PostHog side can be near-live; the Pipedrive side runs on cached daily (or webhook-driven) snapshots, never a poll on every refresh.
+6. **No personal data on screen.** The wall display is visible to anyone walking past. Show aggregates only: no names, emails, phone numbers, plates, VINs or exact individual offer prices.
+7. **Sample data is labelled.** Until a number comes from a live source, the screen shows a "Sample data" marker.
+8. **Never change a Notion priority without the PM's OK.** Seller OS may suggest raising or lowering a ticket's priority, but writes the Priority field only after an explicit confirmation, and then changes nothing else on the ticket except adding a comment with the evidence.
+
+## Codebase
+
+- Next.js (App Router, plain JavaScript). Routes: `/` (Home) and `/wall` (wall display). See `README.md` for layout and commands.
+- `components/Home.jsx` and `components/Wall.jsx` are generated from `design/Home.dc.html` and `design/Main.dc.html` by `npm run gen` (`scripts/dc_to_jsx.py`). Edit the design file and regenerate, or edit the component directly and stop regenerating it. Say which in the PR.
+- Before opening a PR: `npm run build` must pass, and check both routes in a browser.
+- Workflow: branch, pull request, check the Vercel preview, merge to `main` to ship. Never push straight to `main` unless asked.
+- Commit author email: `alex.bansleben@gmail.com`.
+- Credentials only as Vercel environment variables (see `.env.example`). Never commit secrets.
+
+## Data sources
+
+| Source | What it holds | Notes |
+| --- | --- | --- |
+| PostHog | Website and Seller Funnel events: landing pages, M1, M2, valuation, remind-later | Project "Website + Funnel", ID 160477, EU cloud, timezone Europe/Berlin |
+| Pipedrive | Deals and their stages after the forms: Seller Info Needed, auction, offer, contract, payout | Joined to PostHog by `listingId` |
+| Email tool (to confirm) | Retention email opens and clicks | Planned move of seller comms to Braze in 2027 |
+| Notion: Aampere Work Items | Feature requests and incidents (views "All Feature Requests (Table)" and "Incidents"; a third view to come) | `collection://867a712c-bbd7-4b58-ac74-ba810928ddbd`; Seller Funnel scope = `Product Area` contains "Seller Funnel". Used for prioritization, see `docs/PRIORITIZATION.md`. Synced once a day |
+| Notion: 💡 Insights Repository | Where Seller OS writes its insights, once a day, without duplicates (planned, see "Insight logging" below) | `collection://c812ca02-35b4-47e0-b87f-b258ac5708f7`, under Product / ProductOS. Cleared on 2026-12-17. Status: New, Acting, Watching, Dismissed |
+| WhatsApp tool (to confirm) | Conversations started from advertorial campaigns | Needs a campaign tag passed on to Pipedrive |
+
+**The join:** the `listingId` on the PostHog `full_conversion` event is matched to the Pipedrive deal once a day. This is under 1,000 records a day, so it fits the quota.
+
+## Refresh schedule
+
+| Source | Refresh |
+| --- | --- |
+| PostHog | Near-live (exact interval to set) |
+| Pipedrive | Once a day, joined by `listingId` (under 1,000 records) |
+| Notion Work Items | Once a day |
+| Insight logging to Notion | Once a day, after the syncs above |
+
+## Insight logging (planned, not built yet)
+
+Once a day, Seller OS writes the insights it found into the Notion Insights Repository, and never files the same insight twice.
+
+1. **Every insight has a fingerprint.** A stable key that says what the insight is about, not what the number is today: branch, step or stage, metric and segment, e.g. `2b|exterior_photos|loss|device=mobile`. It is stored on the Notion row.
+2. **Look before writing.** Each run reads the existing Seller OS rows (filtered to `Generated By = Seller OS`, so the read stays small) and matches candidates by fingerprint.
+3. **No match:** create a new row with Status New.
+4. **Match, still open (New, Acting, Watching):** update the same row: latest evidence, last seen date, times seen. The status and PM Notes are never changed by Seller OS.
+5. **Match, Dismissed:** leave it alone. Only if it has got clearly worse since it was dismissed (threshold to set) does Seller OS reopen it as New, with a note saying why.
+6. **No longer detected:** Seller OS adds a "no longer detected since <date>" note after 14 days and does not change the status.
+7. **Cap:** at most 5 new insights a day, highest impact on the key metrics first, so the table never floods.
+
+Needs these Insights Repository changes first: a `Fingerprint` text property, `Last Seen` date, `Times Seen` number, `Seller OS` as a `Generated By` option, `Branch` and `Key Metric` properties, and a relation to Aampere Work Items.
+
+## Dashboard structure (concept)
+
+**Home (the entry page, laptop):** the first thing you see when Seller OS opens. A big "Seller OS" wordmark animates smaller and up to the top. Below it sits a chat-style search bar ("Ask anything about your sellers…") with suggested questions; a question is answered by Claude with read-only access to PostHog, Pipedrive and Notion, and each answer links to the matching dashboard view. Under the search bar are three equal columns:
+- **Top insights:** only insights with Status New or Watching in the Notion Insights Repository (Acting and Dismissed are hidden), each tagged with its status, branch and key metric. Opening one shows a detail modal: the headline number and its change, a 9-week trend (current week dashed), a breakdown, why Claude flagged it, a suggested next step, how it is measured, the related Notion ticket and a link to the dashboard view.
+- **Top priorities:** open Seller Funnel feature requests and incidents exactly as Notion Work Items has them (title, ID, status, priority), ordered by Notion priority, then RICE, then most recently updated. RICE is computed by Seller OS from the ticket's own Reach, Impact, Confidence and Effort fields (Reach × Impact × Confidence ÷ Effort, 1–5 scales), because Notion's RICE Score formula result can't be read through the connector. Tickets with any of the four fields empty show "no RICE". Seller OS does not re-rank or rescore them. Every ticket links straight to its Notion page. Below the list, **Seller OS suggests** priority changes (raise or lower) based on recent PostHog and Pipedrive data, each with its evidence. A suggestion is only written to Notion after the PM confirms it (see `docs/PRIORITIZATION.md`).
+- **Key numbers:** Key Metric 1 and 2, plus one headline number per branch (1a–4), this week against the 8-week average.
+A top bar links to every dashboard view and to the wall display.
+
+**Wall display:** the tabs follow the growth-lever mind map one to one. Key Metric 1 and Key Metric 2 sit as pills in the header on every tab.
+
+- **Overview:** a left-to-right river (Sankey) of all sellers, no splits. LP Visits → SF Visits → Valuation shown → M2 completed → Seller Info Needed → Auktion finished · bids → Offer accepted → Contract signed → Paid out (the last three dimmed until their Pipedrive view is defined). Two arrival tributaries (Advertorial → WhatsApp, Direct and referral) join at SF Visits. Drop-offs peel away as labelled streams. Valuation-only sellers split into two pools with their own return streams: Sell-In-Future (SIF) and Abandoned (24-hour pool → 7-day pool). It follows one weekly cohort by `valuation_shown` week, for 7 days after. The side panel shows both key metrics, the rule, an AI insight and the biggest leak.
+- **1 · Arrival:** one lane per arrival path (1a landing page → Seller Funnel, 1b advertorial → WhatsApp, 1c direct and referral), each with its step chain and 9 weekly bars. Split by channel, device or browser.
+- **2a · M1 and 2b · M2:** every form step as a row with sellers reaching it, a bar split by device, browser or campaign, the share lost there and the loss per segment. The worst step is highlighted.
+- **3 · Bring back:** 3a SIF (count, share back near their planned date, histogram of planned sell dates) and 3b Abandoned (24-hour pool → 7-day pool, and a cohort mosaic of returns at 30 days, 90 days, 6 months and 12 months).
+- **4 · To the sale:** weekly bars for each Pipedrive stage, with the Seller Info Needed waiting time broken down by its four stages.
+- **Spotlight panel (all tabs but Overview):** the key metric the tab serves, one big number, an AI insight, a weekly trend line (current week dashed) and what it is tracked with.
+- **Behaviour:** tabs rotate automatically (Overview 30 s, others 15 s). Tabs with something worth a look carry a pulsing amber dot, and the problem step or segment pulses gently. Rotation can be paused, and a tab can be pinned by clicking it. The split chips (channel, device, browser, campaign) can be clicked on a laptop.
+- **Look:** Aampere Design System (the organisation default), dark gray-900 background, mint `#3ec099` as the single brand accent, Inter. Per the brand rules, mint is never placed on Off-Black.
+
+## Working artifacts
+
+- Design canvas (wall display and Home entry page): https://claude.ai/artifact/RWsjCqCGwYAGVsgzt4QV1z
+- Code: https://github.com/Aampere-Automations-AI/seller-os
+- Seller OS whiteboard (question tree and growth-lever mind map): https://claude.ai/artifact/JJnQ3AU2SRikpgS3R36SWh
+
+## Verified connections (2026-12-17)
+
+| Source | Status | What was checked |
+| --- | --- | --- |
+| PostHog (project 160477) | Connected | All Seller OS events exist and fired in the last 30 days: `$pageview`, `country_view`, M1 and M2 step events, `valuation_shown`, `full_conversion`, `valuation_remind_later`, `step_view`, `$exception`, `submit_error`, `vin_lookup_failed`, `contact_information_failed`, `referral_signup`. `valuation_shown` carries `listingId` and `utm_*`. |
+| PostHog → Pipedrive join | Works, with a caveat | `full_conversion` has no `listingId` property. The listing ID is the `id` query parameter of its `page_location` (`/continue/auction_ready?id=<listingId>`), and it matches the Pipedrive deal field "Listing ID" (`a0da0d7e07b8d466c2c98bb1e108ab3364ba194f`). Better: ask dev to add `listingId` to `full_conversion`. |
+| Pipedrive | Connected | Seller Info Needed = Preparation Pipeline (22) stages 358 reg doc missing, 378 serviceheft missing, 379 photos missing, 380 individual contacted. Bids = Closing Pipeline (18) stage 199 "Auction finished - bids". UTMs reach deals (`utm_*`, `first_touch_utm_*`). SIF = Verkäufer Pipeline (5) stage 221 "Sell in Future" plus the "Verkaufszeitpunkt" date field. Leads Pipeline (34) has stages "Advertorials" (375) and "Classifieds" (374). |
+| Notion Work Items | Connected | Reach, Impact, Confidence, Effort, Priority, Status readable. The RICE Score formula result is not. |
+| Notion Insights Repository | Connected, schema ready | Status: New, Acting, Watching, Dismissed. Added for Seller OS: Fingerprint, Last Seen, Times Seen, Branch, Key Metric, Work Item (one-way relation), and "Seller OS" in Generated By. |
+| GitHub (Aampere-Automations-AI) | Connected, push access | No Seller OS repo yet. |
+| Vercel | Not connected | No connector in this workspace. Set up once in the Vercel dashboard by importing the GitHub repo. |
+| WhatsApp click tracking | Missing | No WhatsApp click event in PostHog yet. |
+
+Credentials: the connectors above only work inside Claude chats. The deployed app needs its own server-side credentials as Vercel environment variables (PostHog personal API key, Pipedrive API token, Notion integration token, Anthropic API key).
+
+## Open items
+
+- Offer accepted, contract signed and payout: which Pipedrive stages. Candidates: Closing 312 "Waiting for seller (Offer sent)", 291/292 "Vertrag erstellen", After Sales 185 "A-Vertrag signed", 186 "C-Geldeingang festgestellt".
+- Seller Info Needed: whether deals that never needed seller info count as passing that stage.
+- Classifieds (Leads Pipeline 374) looks like a fourth arrival path (listing-sourced leads): add it as 1d?
+- WhatsApp: which tool runs the conversations, and add a click event on the WhatsApp button.
+- Which tool sends the retention emails today.
+- The ProductOS agents (Delivery, Mein Auto, Dealer Platform, Market Research, Competitor, Funnel Analyst) may still file into the Insights Repository every Monday: pause or keep.
+- The 2027 company roadmap and its growth levers, once shared.
+- Home page AI search: which Claude API setup runs it (model, read-only access, cost limits) and where answers are logged.
+- Deployment: Vercel project import and access control (Alex), and who creates the API credentials in `.env.example`.
