@@ -139,6 +139,27 @@ if (PD) {
   var row5 = ['4', 'Bids → sold (won)', fmtP(r5), r5 == null ? 'filling' : 'excl. payout', 0, r5 == null];
   NUMS = NUMS.map(function (n) { return n[1] === 'Seller Info Needed → bids' ? row4 : n[1] === 'Offer, contract, payout' ? row5 : n; });
 }
+// Top insights: New and Watching rows from the Insights Repository, written by the daily job.
+var INS = LIVE_ALL && LIVE_ALL.insights ? LIVE_ALL.insights : null;
+var BRANCH_TAG = { '1a': '1a · Landing page', '1b': '1b · WhatsApp', '1c': '1c · Direct', '2a': '2a · M1', '2b': '2b · M2', '3a': '3a · SIF', '3b': '3b · Bring back', '4': '4 · To the sale' };
+if (INS && INS.items.length) {
+  var firstSentence = function (t) { var m = String(t || '').split('\n')[0].match(/^.*?[.!?](\s|$)/); var x = m ? m[0].trim() : String(t || ''); return x.length > 130 ? x.slice(0, 127) + '…' : x; };
+  var top = INS.items.slice(0, 4);
+  INSIGHTS = top.map(function (r) {
+    var km2 = r.km.indexOf('KM2') >= 0, km1 = r.km.indexOf('KM1') >= 0;
+    return { tag: BRANCH_TAG[r.branch] || (r.generatedBy || 'Insight'), km: km1 && km2 ? 'Key Metrics 1 and 2' : km2 ? 'Key Metric 2' : 'Key Metric 1',
+      status: r.status, alert: r.priority === 'High', color: r.priority === 'High' ? AMBER : km2 && !km1 ? BLUE : MINT, title: r.title, detail: firstSentence(r.details) };
+  });
+  DETAILS = top.map(function (r) {
+    var p = r.payload || {};
+    return { live: true, big: p.big || '', bigCap: p.bigCap || (r.generatedBy ? 'Filed by ' + r.generatedBy : ''), change: p.change || (r.live ? '' : 'Not detected in today\'s run'), bad: !!p.bad,
+      trendTitle: p.trendTitle || '', unit: p.unit || '', trend: (p.trend || []).map(function (x) { return x == null ? 0 : x; }), trendLabels: p.trendLabels || null,
+      breakTitle: p.breakTitle || '', bunit: p.bunit || '', breakdown: p.breakdown || [],
+      why: r.details, next: r.recommendation || '–', how: p.how || ('Filed by ' + (r.generatedBy || 'an agent') + ' in the Insights Repository'),
+      evidence: r.evidence, rowUrl: r.url, ticket: p.ticket ? { id: p.ticket.id, url: p.ticket.url } : null };
+  });
+}
+if (INS) SUGGESTIONS = INS.suggestions || [];
 if (NT) {
   // Exactly as Notion has them: priority, then RICE from the ticket's own fields, then most recently edited.
   PRIORITIES = NT.items.map(function (t) {
@@ -199,18 +220,21 @@ class Component extends DCLogic {
     if (i < 0) return { trend: [], breakdown: [] };
     var it = INSIGHTS[i], d = DETAILS[i];
     var fmt = function (v, u) { return u ? (v % 1 ? v.toFixed(1) : String(v)) + u : v.toLocaleString('en-US'); };
-    var lo = Math.min.apply(null, d.trend), hi = Math.max.apply(null, d.trend), base = 0;
+    var n = d.trend.length, hi = Math.max.apply(null, d.trend.concat([0.0001])), step = n ? Math.min(68, Math.floor(604 / n)) : 68;
+    var weekly = !d.trendLabels, labels = d.trendLabels || (LIVE && LIVE.weeks ? LIVE.weeks : WEEKS);
     var trend = d.trend.map(function (v, j) {
-      var h = Math.max(6, Math.round((v - base) / (hi - base) * 84)), x = j * 68, now = j === d.trend.length - 1;
-      return { x: x, cx: x + 26, y: 110 - h, h: h, ty: 104 - h, v: fmt(v, d.unit), w: now ? 'this wk' : WEEKS[j],
+      var h = Math.max(6, Math.round(v / hi * 84)), x = j * step, now = weekly && j === n - 1;
+      return { x: x, cx: x + 26, y: 110 - h, h: h, ty: 104 - h, v: fmt(v, d.unit), w: now ? 'this wk' : labels[j] || '',
         fill: now ? 'rgba(208,213,221,0.04)' : it.color, stroke: now ? it.color : 'none', dash: now ? '4 3' : '0' };
     });
-    var bmax = Math.max.apply(null, d.breakdown.map(function (b) { return b[1]; }));
-    return { status: it.status, sColor: STATUS_COLORS[it.status].sColor, sBorder: STATUS_COLORS[it.status].sBorder, tag: it.tag, km: it.km, title: it.title, color: it.color, dotCls: it.alert ? 'sos-live' : '',
-      big: d.big, bigCap: d.bigCap, change: d.change, chgColor: d.bad ? AMBER : MINT,
-      trendTitle: d.trendTitle + ' · the current week is dashed', trendAria: d.trendTitle + ', last 9 weeks, from ' + fmt(d.trend[0], d.unit) + ' to ' + fmt(d.trend[8], d.unit), trend: trend,
-      breakTitle: d.breakTitle, breakdown: d.breakdown.map(function (b, j) { return { label: b[0], value: fmt(b[1], d.bunit), w: Math.max(2, Math.round(b[1] / bmax * 100)), color: j === 0 ? it.color : 'rgba(62,192,153,0.5)' }; }),
+    var bmax = Math.max.apply(null, d.breakdown.map(function (b) { return b[1]; }).concat([0.0001]));
+    return { status: it.status, sColor: (STATUS_COLORS[it.status] || STATUS_COLORS.New).sColor, sBorder: (STATUS_COLORS[it.status] || STATUS_COLORS.New).sBorder, tag: it.tag, km: it.km, title: it.title, color: it.color, dotCls: it.alert ? 'sos-live' : '',
+      isSample: !d.live, big: d.big, bigCap: d.bigCap, change: d.change, chgColor: d.bad ? AMBER : MINT,
+      hasTrend: n >= 2, trendTitle: d.trendTitle + (weekly ? ' · the current week is dashed' : ''), trendAria: n ? d.trendTitle + ', from ' + fmt(d.trend[0], d.unit) + ' to ' + fmt(d.trend[n - 1], d.unit) : '', trend: trend,
+      hasBreak: d.breakdown.length > 0, breakTitle: d.breakTitle, breakdown: d.breakdown.map(function (b, j) { return { label: b[0], value: fmt(b[1], d.bunit), w: Math.max(2, Math.round(b[1] / bmax * 100)), color: j === 0 ? it.color : 'rgba(62,192,153,0.5)' }; }),
+      hasEvidence: !!d.live && !!d.evidence && !d.breakdown.length, evidence: d.evidence || '',
       why: d.why, next: d.next, how: d.how,
+      hasRow: !!d.rowUrl, rowUrl: d.rowUrl || '',
       hasTicket: !!d.ticket, ticketUrl: d.ticket ? d.ticket.url : '', ticketLabel: d.ticket ? 'Ticket #' + d.ticket.id + ' in Notion' : '' };
   }
   sugVals(i, full) {
@@ -227,7 +251,9 @@ class Component extends DCLogic {
       chipColor: col, dirText: g.dir > 0 ? 'Seller OS suggests raising the priority.' : 'Seller OS suggests lowering the priority.',
       tiles: g.tiles.map(function (t) { return { v: t[0], l: t[1] }; }),
       open: d === '',
-      footnote: d === 'changed' ? 'Confirmed. In the live version Seller OS now sets Priority to ' + g.to + ' on AA-' + g.id + ' and adds a comment with this evidence. Mockup: nothing was written to Notion.'
+      fromNote: INS ? 'from Notion and today\'s insights' : 'from Notion, 17 Dec',
+      footnote: d === 'changed' ? (INS ? 'Noted. Seller OS writes priorities only once the app has access control; until then, open AA-' + g.id + ' and set it to ' + g.to + ' there. Nothing was written to Notion.'
+          : 'Confirmed. In the live version Seller OS now sets Priority to ' + g.to + ' on AA-' + g.id + ' and adds a comment with this evidence. Mockup: nothing was written to Notion.')
         : d === 'kept' ? 'Kept at ' + g.from + '. Seller OS will not suggest this again unless the signal gets clearly stronger.'
         : 'Nothing changes in Notion until you confirm. Then only the Priority field is changed, and Seller OS adds a comment with this evidence.' });
   }
@@ -243,9 +269,9 @@ class Component extends DCLogic {
     return {
       rootCls: intro && !s.introDone ? '' : 'sos-noanim',
       updatedLabel: LIVE ? 'Updated ' + new Date(LIVE.asOf).toLocaleTimeString('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }) : 'Updated 22:06',
-      dataChip: LIVE && PD && NT ? 'Insights: sample' : LIVE ? 'Partly sample' : 'Sample data',
-      insightsCap: LIVE ? 'Sample until daily insight logging is live' : 'New and watching insights from the Insights Repository',
-      ntFoot: NT ? 'Seller OS suggestions: sample until insight logging' : 'Notion snapshot 17 Dec, 15:50 · syncs daily',
+      dataChip: LIVE && PD && NT && INS ? 'Search: sample' : LIVE && PD && NT ? 'Insights: sample' : LIVE ? 'Partly sample' : 'Sample data',
+      insightsCap: INS ? 'New and watching, from the Insights Repository · ' + new Date(INS.asOf).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : LIVE ? 'Sample until daily insight logging is live' : 'New and watching insights from the Insights Repository',
+      ntFoot: NT && INS ? 'Suggestions from today\'s insights · need your OK' : NT ? 'Seller OS suggestions: sample until insight logging' : 'Notion snapshot 17 Dec, 15:50 · syncs daily',
       ntAll: NT ? 'All ' + NT.items.length + ' open tickets ↗' : 'All 40 open tickets ↗',
       priCap: NT ? 'Straight from Notion Work Items, synced ' + new Date(NT.asOf).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · by priority, then RICE' : 'Straight from Notion Work Items: by Notion priority, then RICE',
       numsCap: LIVE ? (PD ? 'Live · PostHog this week against the 8-week average, Pipedrive daily' : 'Live from PostHog · this week against the 8-week average') : 'This week, against the 8-week average',
@@ -893,7 +919,8 @@ export default function HomeView(props) {
 {v?.sg?.status}
 {" \u00b7 "}
 {v?.sg?.rice}
-{" \u00b7 from Notion, 17 Dec"}
+{" \u00b7 "}
+{v?.sg?.fromNote}
 </div>
 {" "}
 </div>
@@ -1052,9 +1079,11 @@ export default function HomeView(props) {
 {v?.md?.status}
 </span>
 {" "}
+{v?.md?.isSample ? (<>
 <span style={{ fontSize: "12px", fontWeight: "500", color: "#fec84b", border: "1px solid rgba(254,200,75,0.4)", borderRadius: "999px", padding: "2px 10px", marginLeft: "6px" }}>
 {"Sample data"}
 </span>
+</>) : null}
 {" "}
 </div>
 {" "}
@@ -1094,6 +1123,8 @@ export default function HomeView(props) {
 {" "}
 <div>
 {" "}
+{v?.md?.hasTrend ? (<>
+{" "}
 <div style={{ fontSize: "13px", color: "#98a2b3" }}>
 {v?.md?.trendTitle}
 </div>
@@ -1120,6 +1151,8 @@ export default function HomeView(props) {
 {" "}
 </svg>
 {" "}
+</>) : null}
+{" "}
 </div>
 {" "}
 </div>
@@ -1127,6 +1160,8 @@ export default function HomeView(props) {
 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", paddingTop: "20px", borderTop: "1px solid rgba(208,213,221,0.1)" }}>
 {" "}
 <div>
+{" "}
+{v?.md?.hasBreak ? (<>
 {" "}
 <div style={{ fontSize: "13px", color: "#98a2b3" }}>
 {v?.md?.breakTitle}
@@ -1156,6 +1191,20 @@ export default function HomeView(props) {
 </React.Fragment>))}
 {" "}
 </div>
+{" "}
+</>) : null}
+{" "}
+{v?.md?.hasEvidence ? (<>
+{" "}
+<div style={{ fontSize: "13px", color: "#98a2b3" }}>
+{"Evidence"}
+</div>
+{" "}
+<p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "21px", color: "#d0d5dd" }}>
+{v?.md?.evidence}
+</p>
+{" "}
+</>) : null}
 {" "}
 </div>
 {" "}
@@ -1208,6 +1257,17 @@ export default function HomeView(props) {
 </div>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: "0" }}>
+{" "}
+{v?.md?.hasRow ? (<>
+{" "}
+<a className={"sos-close"} href={v?.md?.rowUrl} target={"_blank"} rel={"noopener"} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 14px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", color: "#d0d5dd", fontSize: "14px", textDecoration: "none" }}>
+{"Insight in Notion"}
+<span className={"sos-sr"}>
+{"(opens in a new tab)"}
+</span>
+</a>
+{" "}
+</>) : null}
 {" "}
 {v?.md?.hasTicket ? (<>
 {" "}

@@ -76,6 +76,9 @@ Rates are always shown next to a count (for example, paid-out sellers per week),
 
 Newest first. Add a line for every decision.
 
+- 2026-12-17: Insight logging built (step 3): rule-based insights written daily to the Insights Repository by fingerprint, max 5 new a day; a Dismissed insight reopens only once 25% worse than when it was dismissed. Home Top insights now reads New and Watching rows from Notion.
+- 2026-12-17: Priority suggestions v1: only raises, from insights seen on two runs that match a low-ranked ticket. Confirming does not write to Notion until the app has access control.
+
 - 2026-12-17: Daily Pipedrive join and Notion sync built (step 2): one Vercel Cron job at 04:30 UTC, snapshots in a private Vercel Blob store. The join follows M2 listings only (only they can reach a sale), reads at most 900 records a run and backfills 63 days over the first few runs.
 - 2026-12-17: Proposed until Alex confirms: a sale is a won deal (`won_time`), so Key Metric 1 = valuations whose deal is won within 14 days. "Contract signed" shows as "Sold (won)"; payout stays pending.
 

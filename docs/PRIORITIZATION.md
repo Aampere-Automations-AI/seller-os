@@ -67,3 +67,13 @@ Separately, Seller OS suggests priority changes:
 6. **Show at most three suggestions at a time**, biggest expected impact on the key metrics first.
 
 Open: the band thresholds, the "clearly stronger" threshold for re-suggesting, and which tickets have no journey step mapped yet (they cannot be scored).
+
+### What is built (v1, 2026-12-17)
+
+The full scoring model above needs the new Notion properties first. Until then the daily job uses a simpler rule (`suggestPriorities` in `lib/insights.js`):
+
+- A ticket is linked to an insight when its title matches the insight's step (for example "photo" for the M2 photo steps, "registration date" for that M1 step, "seller info" or "reg doc" for Seller Info Needed).
+- A High-priority insight suggests P1, a Medium one P2. Seller OS only suggests raises, and only when the ticket currently sits lower.
+- The insight must have been detected on at least two daily runs (step 3 above).
+- At most three suggestions, biggest insight first.
+- **Confirm does not write to Notion yet.** Writing the Priority field needs access control on the app, so nobody passing by can change Notion. Until then, confirming shows which ticket and priority to set by hand. Once access control is in, confirm sets Priority and adds a comment with the evidence, as in step 5.
