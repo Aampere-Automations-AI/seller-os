@@ -1,13 +1,13 @@
 'use client';
-import dynamic from 'next/dynamic';
 import Fit from '@/components/Fit';
+import LiveData from '@/components/LiveData';
 
-const HomeView = dynamic(() => import('@/components/Home'), { ssr: false });
+const loadHome = () => import('@/components/Home');
 
 export default function HomeClient() {
   return (
     <Fit width={1440} height={1080}>
-      <HomeView />
+      <LiveData load={loadHome}>{(HomeView) => <HomeView />}</LiveData>
     </Fit>
   );
 }

@@ -76,6 +76,12 @@ Rates are always shown next to a count (for example, paid-out sellers per week),
 
 Newest first. Add a line for every decision.
 
+- 2026-12-17: PostHog data is live on both screens through four PostHog Endpoints (`posthog/*.sql`). Pipedrive stages, Notion items and insights stay labelled as sample until their steps ship.
+- 2026-12-17: "Came back" (Key Metric 2) means re-entering the funnel (`country_view`, `valuation_shown`, `car_ownership_view`) after day 7, not any page view: page views counted reminder-email clicks and link scanners and made ~95% look returned. SIF sellers are kept out of the 7-day pool.
+- 2026-12-17: Key Metric 2's 12-month figure is measurable from April 2027, because PostHog data starts April 2026. Until then the dashboard shows the 90-day signal, labelled as such.
+- 2026-12-17: Campaign splits group `utm_campaign` by type (Google Ads, Meta ads, Email, Other, No campaign), because raw values are mostly unreadable Google Ads IDs. Form step order follows the real data, not the old design.
+- 2026-12-17: Claude may merge its own Seller OS pull requests once the build passes and both screens were checked (approved by Alex).
+
 - 2026-12-17: Live data runs on the app's own credentials as Vercel environment variables (PostHog personal API key, Pipedrive API token, Notion integration "Seller OS", Anthropic API key, cron secret), with daily snapshots stored in Vercel Blob.
 
 - 2026-12-17: Seller OS moves into the private GitHub repo Aampere-Automations-AI/seller-os as a Next.js app (Home at `/`, wall display at `/wall`, still on sample data), deployed with Vercel. Changes go through pull requests with Vercel previews.

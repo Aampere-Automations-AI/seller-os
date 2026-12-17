@@ -95,6 +95,36 @@ var NUMS = [
   ['4', 'Seller Info Needed → bids', '47%', '−1.5 pts', -1],
   ['4', 'Offer, contract, payout', '—', 'pending', 0, true]
 ];
+// Live data: the app fetches /api/data before loading this screen. On the design canvas it is absent and sample data shows.
+var LIVE_ALL = (typeof globalThis !== 'undefined' && globalThis.__SOS_LIVE) || null;
+var LIVE = LIVE_ALL && LIVE_ALL.posthog ? LIVE_ALL.posthog : null;
+function fmtN(n) { return n == null ? '–' : Math.round(n).toLocaleString('en-US'); }
+function fmtP(x) { return x == null ? '–' : x.toFixed(1) + '%'; }
+function ptsDelta(now, avg, higherIsBetter) {
+  if (now == null || avg == null) return ['', 0];
+  var dlt = Math.round((now - avg) * 10) / 10, good = higherIsBetter ? dlt > 0.5 : dlt < -0.5, bad = higherIsBetter ? dlt < -0.5 : dlt > 0.5;
+  return [(dlt > 0 ? '+' : dlt < 0 ? '−' : '±') + Math.abs(dlt).toFixed(1) + ' pts', good ? 1 : bad ? -1 : 0];
+}
+if (LIVE) {
+  var TW = LIVE.thisWeek, RET = LIVE.retention, ALERT = LIVE.alerts && LIVE.alerts[0];
+  var d1a = ptsDelta(TW.lpRate, TW.lpRateAvg, true), d2a = ptsDelta(TW.m1Rate, TW.m1RateAvg, true), d2b = ptsDelta(TW.m2Rate, TW.m2RateAvg, true);
+  var pace = TW.sfDrPace;
+  KMS = [
+    { label: 'Key Metric 1', dot: MINT, value: '–', delta: '', up: 0, cap: 'Sale within 14 days · needs the Pipedrive sync' },
+    { label: 'Key Metric 2', dot: '#2e90fa', value: fmtP(RET.back90.rate), delta: '90-day signal', up: 0, cap: '12-month figure measurable from ' + RET.firstFullYear }
+  ];
+  NUMS = [
+    ['1a', 'Landing page → Seller Funnel', fmtP(TW.lpRate), d1a[0], d1a[1]],
+    ['1b', 'WhatsApp → funnel start', '–', 'not tagged', 0, true],
+    ['1c', 'Direct SF visits', fmtN(TW.sfDr), pace == null ? '' : (pace > 0 ? '+' : '−') + Math.abs(Math.round(pace)) + '% pace', pace > 10 ? 1 : pace < -10 ? -1 : 0],
+    ['2a', 'M1 conversion', fmtP(TW.m1Rate), ALERT ? 'tracking?' : d2a[0], ALERT ? -1 : d2a[1]],
+    ['2b', 'M2 conversion', fmtP(TW.m2Rate), d2b[0], d2b[1]],
+    ['3a', 'SIF back near planned date', fmtP(RET.sifBack.rate), 'all cohorts', 0],
+    ['3b', '7-day pool back within 90 days', fmtP(RET.back90.rate), 'all cohorts', 0],
+    ['4', 'Seller Info Needed → bids', '–', 'Pipedrive sync', 0, true],
+    ['4', 'Offer, contract, payout', '—', 'pending', 0, true]
+  ];
+}
 var ANSWERS = [
   { q: 'What should I fix first for Key Metric 1?', keys: ['fix', 'first', 'key metric 1', 'leak', 'priorit'], view: '2b · M2',
     lead: 'Fix the exterior photos step in M2. It is the biggest single leak in the journey: 36% of sellers who reach it stop there.',
@@ -188,6 +218,10 @@ class Component extends DCLogic {
     var mk = function (q) { return { q: q, ask: function () { self.ask(q); } }; };
     return {
       rootCls: intro && !s.introDone ? '' : 'sos-noanim',
+      updatedLabel: LIVE ? 'Updated ' + new Date(LIVE.asOf).toLocaleTimeString('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }) : 'Updated 22:06',
+      dataChip: LIVE ? 'Partly sample' : 'Sample data',
+      insightsCap: LIVE ? 'Sample until daily insight logging is live' : 'New and watching insights from the Insights Repository',
+      numsCap: LIVE ? 'Live from PostHog · this week against the 8-week average' : 'This week, against the 8-week average',
       show: s.show, q: s.q, asked: s.asked, ans: ans, steps: STEPS,
       isHome: s.mode === 'home', isAsked: s.mode !== 'home', isThinking: s.mode === 'thinking', isAnswer: s.mode === 'answer',
       views: VIEWS.map(function (v) { return { label: v }; }),
@@ -249,11 +283,11 @@ export default function HomeView(props) {
 <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "#d0d5dd" }}>
 <span className={"sos-live"} style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#3ec099", display: "inline-block" }}>
 </span>
-{"Updated 22:06"}
+{v?.updatedLabel}
 </span>
 {" "}
 <span style={{ fontSize: "13px", fontWeight: "500", color: "#fec84b", border: "1px solid rgba(254,200,75,0.4)", borderRadius: "999px", padding: "4px 12px" }}>
-{"Sample data"}
+{v?.dataChip}
 </span>
 {" "}
 <button onClick={v?.replay} style={{ height: "44px", padding: "0 14px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
@@ -362,7 +396,7 @@ export default function HomeView(props) {
 </div>
 {" "}
 <div style={{ marginTop: "4px", fontSize: "13px", color: "#98a2b3" }}>
-{"New and watching insights from the Insights Repository"}
+{v?.insightsCap}
 </div>
 {" "}
 <div style={{ marginTop: "14px", display: "flex", flexDirection: "column" }}>
@@ -577,7 +611,7 @@ export default function HomeView(props) {
 </div>
 {" "}
 <div style={{ marginTop: "4px", fontSize: "13px", color: "#98a2b3" }}>
-{"This week, against the 8-week average"}
+{v?.numsCap}
 </div>
 {" "}
 <div style={{ marginTop: "14px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>

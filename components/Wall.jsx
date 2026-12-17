@@ -8,7 +8,20 @@ const CSS = "html body{margin:0;padding:0;background:#101828}\na{color:#d0d5dd}a
 const DEFAULTS = {"rotateSeconds": 15, "overviewSeconds": 30, "pulse": true};
 
 var C = { mint: '#3ec099', lmint: '#a3e1ce', blue: '#2e90fa', lblue: '#84caff', orange: '#ef6820', gray: '#98a2b3', good: '#6ce9a6', bad: '#fda29b', flat: '#d0d5dd', amber: '#fec84b' };
-var PROG = 0.43; // share of the current week that has passed (Wed evening)
+// Live data: the app fetches /api/data before loading this screen. On the design canvas it is absent and sample data shows.
+var LIVE_ALL = (typeof globalThis !== 'undefined' && globalThis.__SOS_LIVE) || null;
+var LIVE = LIVE_ALL && LIVE_ALL.posthog ? LIVE_ALL.posthog : null;
+var LIVE_COLORS = [C.mint, C.lmint, C.orange, C.gray, C.lblue];
+var OV_INSIGHT = '', OV_LEAK = '';
+function fmtN(n) { return n == null ? '–' : Math.round(n).toLocaleString('en-US'); }
+function fmtP(x) { return x == null ? '–' : x.toFixed(1) + '%'; }
+function paceLast(a) { return a.map(function (v, i) { return i === a.length - 1 ? v / PROG : v; }); }
+function berlinTime(iso, withDay) {
+  var o = { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hour12: false };
+  if (withDay) { o.weekday = 'short'; o.day = 'numeric'; o.month = 'short'; }
+  return new Date(iso).toLocaleString('en-GB', o).replace(',', ' ·').replace(/^(\w+) (\d+) (\w+) ·/, '$1 $2 $3 ·');
+}
+var PROG = LIVE ? LIVE.prog : 0.43; // share of the current week that has passed
 var FACT = [0.90, 0.94, 0.91, 0.97, 1.00, 1.02, 0.98, 1.04, 1.03]; // 9 weeks ≈ 60 days; the last one is this week at current pace
 var SPLITS = {
   channel: { title: 'channel', segs: [['Paid search', 'Paid', C.mint], ['SEO', 'SEO', C.lmint], ['Meta', 'Meta', C.orange], ['Other', 'Other', C.gray]] },
@@ -23,6 +36,7 @@ var RY0 = 110, RNW = 10, RK = 300 / Math.sqrt(19800), RPEND = 6;
 var RX = [50, 240, 370, 500, 630, 760, 890, 1020, 1150], REND = 1180;
 var RN = [['LP Visits', 19800], ['SF Visits', 4900], ['Valuation shown', 1450], ['M2 completed', 660], ['Seller Info Needed', 640], ['Auktion finished · bids', 300], ['Offer accepted', 160], ['Contract signed', 120], ['Paid out', 64]];
 var RIN = { lp: 3900, dr: 700, wa: 300 }; // how the 4,900 SF Visits arrived
+var RD_START = 0;
 var RD = [
   { from: 0, label: 'Left the landing page', n: 15900, ex: 140, lane: 470, lx: 4, ly: 568 },
   { from: 1, label: 'Left before a valuation', ex: 330, lane: 420, lx: 262, ly: 470 },
@@ -32,6 +46,15 @@ var RD = [
   { from: 6, label: 'Changed their mind', ex: 990, lane: 330 },
   { from: 7, label: 'Payout still pending', ex: 1120, lane: 290 }
 ];
+if (LIVE) {
+  var LR = LIVE.river, m2b = Math.max(1, LR.m2);
+  // Pipedrive stages are not synced yet: keep their shape (proportional placeholders), hide their numbers.
+  RN = [['LP Visits', LR.lp], ['SF Visits', LR.sf], ['Valuation shown', LR.valued], ['M2 completed', LR.m2], ['Seller Info Needed', Math.round(m2b * 0.95)],
+    ['Auktion finished · bids', Math.round(m2b * 0.5)], ['Offer accepted', Math.round(m2b * 0.3)], ['Contract signed', Math.round(m2b * 0.22)], ['Paid out', Math.round(m2b * 0.14)]];
+  RIN = { lp: Math.max(LR.rin.lp, 1), dr: LR.rin.dr, wa: LR.rin.wa };
+  RPEND = 4; RK = 300 / Math.sqrt(Math.max(LR.lp, 1));
+  RD[0].n = Math.max(0, LR.lp - LR.rin.lp);
+}
 function rt(n) { return Math.max(8, Math.round(RK * Math.sqrt(n))); }
 function bandP(x1, ya1, yb1, x2, ya2, yb2) {
   var dx = x2 - x1, h1 = dx * 0.6, h2 = dx * 0.5;
@@ -63,16 +86,22 @@ function riverVals() {
     var np = i === 0 ? 3 : 2;
     for (var p = 0; p < np; p++) particles.push({ d: lineP(sx, (ya + yb) / 2, dp.ex, dp.lane), dur: 9, delay: -(p * 9 / np).toFixed(1), size: 4, color: dp.alert ? C.amber : 'rgba(208,213,221,0.75)' });
     var n = dp.n != null ? dp.n : RN[i][1] - RN[i + 1][1];
-    labels.push({ x: dp.lx != null ? dp.lx : dp.ex + 8, y: dp.ly != null ? dp.ly : dp.lane - 20, label: dp.label, n: n.toLocaleString('en-US'),
+    labels.push({ x: dp.lx != null ? dp.lx : dp.ex + 8, y: dp.ly != null ? dp.ly : dp.lane - 20, label: dp.label, n: LIVE && pend ? '–' : n.toLocaleString('en-US'),
       color: dp.alert ? C.amber : '#98a2b3', numColor: dp.alert ? C.amber : pend ? '#98a2b3' : '#d0d5dd' });
   });
   // sellers who skip M2: Sell-In-Future (120) and abandoned (670), each into its own pool
-  var vx = RX[2] + RNW, vy = RY0 + SEGT[2], vb = RY0 + T[2], sifT = Math.max(3, Math.round((vb - vy) * 120 / 790));
+  var sifShare = LIVE ? LIVE.river.sif / Math.max(1, LIVE.river.sif + LIVE.river.pool7) : 120 / 790;
+  var vx = RX[2] + RNW, vy = RY0 + SEGT[2], vb = RY0 + T[2], sifT = Math.max(3, Math.round((vb - vy) * sifShare));
   var pools = [
-    { ya: vb - sifT, yb: vb, ex: 470, lane: 600, x: 430, w: 190, level: 0.45, ret: 'M 560 520 C 560 420 420 360 373 194', retLabel: '↑ 40 back near their date', retX: 480,
-      tx: 442, tw: 170, titleY: 624, title: 'Sell-In-Future · 120', l2: 'Planned dates mostly Jan–Mar', l3: '' },
-    { ya: vy, yb: vb - sifT, ex: 690, lane: 580, x: 650, w: 310, level: 0.62, ret: 'M 720 520 C 720 380 430 340 377 194', retLabel: '↑ 210 back within 90 days', retX: 662,
-      tx: 662, tw: 290, titleY: 600, title: 'Abandoned · 670', l2: '24-hour pool 770 → 7-day pool 670', l3: '6,840 in the pool over 12 months' }
+    { ya: vb - sifT, yb: vb, ex: 470, lane: 600, x: 430, w: 190, level: 0.45, ret: 'M 560 520 C 560 420 420 360 373 194',
+      retLabel: LIVE ? '↑ ' + fmtP(LIVE.retention.sifBack.rate) + ' back near their date' : '↑ 40 back near their date', retX: 480,
+      tx: 442, tw: 170, titleY: 624, title: 'Sell-In-Future · ' + (LIVE ? fmtN(LIVE.river.sif) : '120'),
+      l2: LIVE ? 'Planned dates mostly ' + LIVE.sifDates.slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3).map(function (x) { return x[0]; }).join(', ') : 'Planned dates mostly Jan–Mar', l3: '' },
+    { ya: vy, yb: vb - sifT, ex: 690, lane: 580, x: 650, w: 310, level: 0.62, ret: 'M 720 520 C 720 380 430 340 377 194',
+      retLabel: LIVE ? '↑ ' + fmtP(LIVE.retention.back90.rate) + ' back within 90 days' : '↑ 210 back within 90 days', retX: 662,
+      tx: 662, tw: 290, titleY: 600, title: 'Abandoned · ' + (LIVE ? fmtN(LIVE.river.pool7) : '670'),
+      l2: LIVE ? '24-hour pool ' + fmtN(LIVE.river.pool24) + ' → 7-day pool ' + fmtN(LIVE.river.pool7) : '24-hour pool 770 → 7-day pool 670',
+      l3: LIVE ? fmtN(LIVE.river.poolSinceStart) + ' in the pool since ' + LIVE.river.firstCohort : '6,840 in the pool over 12 months' }
   ];
   pools.forEach(function (pl) {
     var d = pl.yb - pl.ya;
@@ -96,8 +125,8 @@ function riverVals() {
     rRiver: river, rBands: bands, rDropLabels: labels, rPools: pools, rTribs: tribs, particles: particles,
     rNodes: RN.map(function (n, i) {
       var lx = Math.min(Math.max(RX[i] + 5 - 62, 0), 1276 - 124), pend = i >= RPEND;
-      return { x: RX[i], h: T[i], label: n[0], nLabel: n[1].toLocaleString('en-US'), lx: i === 0 ? 0 : lx,
-        numColor: pend ? '#98a2b3' : '#fcfcfd', note: pend ? 'definition pending' : '',
+      return { x: RX[i], h: T[i], label: n[0], nLabel: LIVE && pend ? '–' : n[1].toLocaleString('en-US'), lx: i === 0 ? 0 : lx,
+        numColor: pend ? '#98a2b3' : '#fcfcfd', note: pend ? (LIVE && i < 6 ? 'Pipedrive sync pending' : 'definition pending') : '',
         align: i === 0 ? 'flex-start' : 'center', talign: i === 0 ? 'left' : 'center' };
     })
   };
@@ -128,6 +157,16 @@ var LANES = [
     shares: { channel: [0, 0, 0, 1], device: [.52, .45, .03], browser: [.50, .36, .06, .08] } }
 ];
 
+if (LIVE) {
+  var TW = LIVE.thisWeek, WK = LIVE.weekly;
+  LANES[0].steps = [[fmtN(TW.lpVisits), 'LP Visits'], [fmtN(TW.sfLp), 'Started the funnel', fmtP(TW.lpRate)]];
+  LANES[0].series = paceLast(WK.sfLp); LANES[0].base = TW.sfLp; LANES[0].shares = LIVE.lanes.lp;
+  LANES[1].steps = [['–', 'Advertorial visits', '', 'not tagged yet', true], ['–', 'WhatsApp clicks', '', 'event to add', true], ['–', 'Conversations', '', 'tool to confirm', true], [fmtN(TW.sfWa), 'Started the funnel (utm_source=whatsapp)']];
+  LANES[1].series = paceLast(WK.sfWa); LANES[1].base = TW.sfWa; LANES[1].shares = LIVE.lanes.wa;
+  LANES[2].steps = [[fmtN(TW.sfDr), 'Direct SF visits'], [fmtN(TW.refSignups), 'Referral signups', null, '', false, true], [fmtN(TW.refSales), 'Referral sales', null, '', false, true]];
+  LANES[2].series = paceLast(WK.sfDr); LANES[2].base = TW.sfDr; LANES[2].shares = LIVE.lanes.dr;
+}
+
 // ---------- 2a · M1 and 2b · M2 ----------
 var STEPDEFS = {
   m1: { title: '2a · M1', cap: 'sellers reaching each step, last 7 days', window: 2, tag: 'M1 CR starts',
@@ -140,7 +179,36 @@ var STEPDEFS = {
       ['Photo instructions', 'photo_upload_instructions_view', 1424], ['Exterior photos', 'exterior_photos_view', 1250], ['Interior photos', 'interior_photos_view', 800],
       ['Equipment', 'equipments_view', 765], ['Vehicle defects', 'vehicle_defects_view', 725], ['Confirmation', 'confirmation_view', 690], ['M2 completed', 'full_conversion', 660]] }
 };
+if (LIVE) {
+  ['m1', 'm2'].forEach(function (k) {
+    STEPDEFS[k].live = true; STEPDEFS[k].segs = LIVE[k].segs; STEPDEFS[k].window = LIVE[k].window;
+    STEPDEFS[k].note += ' · 0% where some sellers skip a step';
+    STEPDEFS[k].rows = LIVE[k].rows.map(function (r) { return [r.label, r.event, r.n, r.seg]; });
+  });
+}
+function stepRowsLive(def, split, pulse) {
+  var names = def.segs[split] || [], max = Math.max(1, def.rows[0][2]), worst = -1, worstLoss = 0, rows = [];
+  var lossOf = function (a, b) { return a > 0 ? Math.max(0, (a - b) / a) : 0; };
+  def.rows.forEach(function (r, i) { var nx = def.rows[i + 1]; if (nx && i >= def.window) { var l = lossOf(r[2], nx[2]); if (l > worstLoss) { worstLoss = l; worst = i; } } });
+  def.rows.forEach(function (r, i) {
+    var nx = def.rows[i + 1], loss = nx ? lossOf(r[2], nx[2]) : 0, seg = (r[3] && r[3][split]) || [], tot = seg.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var segLoss = nx ? names.map(function (nm, j) { return lossOf(seg[j] || 0, ((nx[3] && nx[3][split]) || [])[j] || 0); }) : [];
+    var hi = segLoss.length ? Math.max.apply(null, segLoss) : 0;
+    rows.push({ name: r[0], event: r[1], nLabel: r[2].toLocaleString('en-US'), w: (r[2] / max * 100).toFixed(1),
+      segs: names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, pct: ((seg[j] || 0) / tot * 100).toFixed(1) }; }),
+      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#d0d5dd', cls: i === worst && pulse ? 'sos-soft' : '',
+      nameColor: i < def.window ? '#98a2b3' : '#eaecf0', tag: i === def.window ? def.tag : '',
+      segLoss: nx ? names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, name: nm.replace('Samsung Internet', 'Samsung'), v: Math.round(segLoss[j] * 100) + '%', weight: segLoss[j] === hi ? 700 : 400 }; }) : [] });
+  });
+  return rows;
+}
+function worstStep(def) {
+  var best = null;
+  def.rows.forEach(function (r, i) { var nx = def.rows[i + 1]; if (nx && i >= def.window && r[2] > 0) { var l = Math.max(0, (r[2] - nx[2]) / r[2]); if (!best || l > best.loss) best = { name: r[0], next: nx[0], loss: l, i: i }; } });
+  return best;
+}
 function stepRows(def, split, pulse) {
+  if (def.live) return stepRowsLive(def, split, pulse);
   var S = SPLITS[split], sh = S.base.slice(), max = def.rows[0][2], worst = -1, worstLoss = 0, rows = [];
   def.rows.forEach(function (r, i) { var nx = def.rows[i + 1]; if (nx) { var l = (r[2] - nx[2]) / r[2]; if (l > worstLoss) { worstLoss = l; worst = i; } } });
   def.rows.forEach(function (r, i) {
@@ -166,6 +234,14 @@ var SIF_STATS = [
   { n: '–', label: 'SIF sellers who sold', note: 'sale definition pending', color: '#98a2b3' }
 ];
 var SIF_HIST = [['Jan', 22], ['Feb', 18], ['Mar', 25], ['Apr', 14], ['May', 9], ['Jun', 11], ['Jul', 6], ['Aug', 4], ['Sep', 5], ['Oct', 2], ['Nov', 1], ['Dec', 3]];
+if (LIVE) {
+  SIF_STATS = [
+    { n: fmtN(LIVE.thisWeek.remindLater), label: 'SIF sellers this week', note: 'remind me later, so far this week', color: '#fcfcfd' },
+    { n: fmtP(LIVE.retention.sifBack.rate), label: 'back near their planned date', note: 'within 30 days of it · Key Metric 2 signal', color: C.lblue },
+    { n: '–', label: 'SIF sellers who sold', note: 'needs the Pipedrive sync', color: '#98a2b3' }
+  ];
+  SIF_HIST = LIVE.sifDates;
+}
 var MOS_LABELS = ['Dec 2025', 'Jan 2026', 'Feb 2026', 'Mar 2026', 'Apr 2026', 'May 2026', 'Jun 2026', 'Jul 2026', 'Aug 2026', 'Sep 2026', 'Oct 2026', 'Nov 2026'];
 var MOS_COLS = [
   [3.6, 3.9, 3.4, 4.1, 3.8, 4.4, 4.0, 4.6, 4.2, 4.9, 4.5, 4.8],
@@ -173,11 +249,17 @@ var MOS_COLS = [
   [16.1, 16.8, 15.4, 17.2, 16.5, 17.9, 17.0],
   [22.4]
 ];
+var MOS_MAX = 25;
+if (LIVE) {
+  MOS_LABELS = LIVE.mosaic.map(function (m) { return m.label; });
+  MOS_COLS = [0, 1, 2, 3].map(function (c) { return LIVE.mosaic.map(function (m) { return m.cells[c] == null ? undefined : m.cells[c]; }); });
+  MOS_MAX = Math.max(5, Math.max.apply(null, LIVE.mosaic.map(function (m) { return Math.max.apply(null, m.cells.map(function (x) { return x || 0; })); })));
+}
 var MOSAIC = MOS_LABELS.map(function (lb, i) {
   return { label: lb, cells: MOS_COLS.map(function (col) {
     var v = col[i];
     return v == null ? { v: '', bg: 'transparent', border: '1px dashed rgba(208,213,221,0.22)' }
-      : { v: v.toFixed(1) + '%', bg: 'rgba(46,144,250,' + (0.12 + v / 25 * 0.7).toFixed(2) + ')', border: '0 solid transparent' };
+      : { v: v.toFixed(1) + '%', bg: 'rgba(46,144,250,' + (0.12 + v / MOS_MAX * 0.7).toFixed(2) + ')', border: '0 solid transparent' };
   }) };
 });
 
@@ -224,6 +306,34 @@ var PANELS = {
     data: 'Pipedrive stages, joined daily by listingID from full_conversion (under 1,000 records a day)' }
 };
 
+if (LIVE) {
+  var TW2 = LIVE.thisWeek, WK2 = LIVE.weekly, RET = LIVE.retention, ALERT = LIVE.alerts && LIVE.alerts[0];
+  var lpShare = TW2.sf ? Math.round(TW2.sfLp / TW2.sf * 100) : 0;
+  PANELS.arrival.big = fmtN(TW2.sf); PANELS.arrival.cap = 'sellers started the Seller Funnel this week so far (SF Visits)';
+  PANELS.arrival.insight = 'Landing pages bring ' + lpShare + '% of this week\'s funnel starts. ' + fmtP(TW2.lpRate) + ' of landing-page visitors start the funnel, against ' + fmtP(TW2.lpRateAvg) + ' over the last 8 weeks. WhatsApp starts are not tagged yet, so that lane stays empty.';
+  PANELS.arrival.spark = WK2.sfPaced;
+  var w1 = worstStep(STEPDEFS.m1), w2 = worstStep(STEPDEFS.m2);
+  PANELS.m1.big = fmtP(TW2.m1Rate); PANELS.m1.spark = WK2.m1Rate.map(function (x) { return x || 0; });
+  PANELS.m1.insight = ALERT ? ALERT.text : (w1 ? w1.name + ' is the biggest M1 loss in the last 7 days: ' + Math.round(w1.loss * 100) + '% of sellers who reach it do not get to ' + w1.next.toLowerCase() + '. M1 CR is ' + fmtP(TW2.m1Rate) + ' this week, against ' + fmtP(TW2.m1RateAvg) + ' on average.' : PANELS.m1.insight);
+  if (ALERT) PANELS.m1.alert = true;
+  PANELS.m2.big = fmtP(TW2.m2Rate); PANELS.m2.spark = WK2.m2Rate.map(function (x) { return x || 0; });
+  PANELS.m2.insight = w2 ? w2.name + ' is the biggest M2 loss in the last 7 days: ' + Math.round(w2.loss * 100) + '% of sellers who reach it do not get to ' + w2.next.toLowerCase() + '. M2 CR is ' + fmtP(TW2.m2Rate) + ' this week, against ' + fmtP(TW2.m2RateAvg) + ' on average.' : PANELS.m2.insight;
+  PANELS.back.big = fmtP(RET.back90.rate);
+  PANELS.back.cap = 'of the 7-day pool back within 90 days · Key Metric 2 (12 months) measurable from ' + RET.firstFullYear;
+  PANELS.back.insight = fmtP(RET.back30.rate) + ' of abandoned sellers come back within 30 days and ' + fmtP(RET.back90.rate) + ' within 90 days. Sell-In-Future sellers who named a date come back near it ' + fmtP(RET.sifBack.rate) + ' of the time. Returns on another device only count once the seller is identified again, so these are floors.';
+  PANELS.back.spark = LIVE.mosaic.map(function (m) { return m.cells[1] != null ? m.cells[1] : m.cells[0]; }).filter(function (x) { return x != null; });
+  if (PANELS.back.spark.length < 2) PANELS.back.spark = [0, 0];
+  PANELS.back.sparkCap = 'Back within 90 days (30 days for recent months), by cohort month';
+  PANELS.sale.cap = 'Key Metric 1 · sample until the daily Pipedrive sync';
+  TABS[2].alert = !!ALERT;
+  var LRv = LIVE.river, noVal = LRv.sf > 0 ? Math.round((1 - LRv.valued / LRv.sf) * 10) : 0;
+  var skipped = LRv.sif + LRv.pool7, sifOf = skipped > 0 ? Math.round(skipped / Math.max(1, LRv.sif)) : 0;
+  var worstAll = [w1, w2].filter(Boolean).sort(function (a, b) { return b.loss - a.loss; })[0];
+  OV_INSIGHT = (ALERT ? 'Tracking alert: valuation_shown is under-firing this week, so valuation counts read low. ' : '') +
+    'In the ' + LRv.label + ' cohort, ' + noVal + ' in 10 sellers who started the funnel left before a valuation, and ' + fmtN(LRv.m2) + ' of ' + fmtN(LRv.valued) + ' valued sellers finished M2 within 7 days. ' +
+    (sifOf ? 'Of those who skipped M2, 1 in ' + sifOf + ' planned a later sale rather than abandoning.' : '');
+  OV_LEAK = worstAll ? worstAll.name + ' · ' + Math.round(worstAll.loss * 100) + '% lost' : 'Left before a valuation · ' + fmtN(LRv.sf - LRv.valued);
+}
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { idx: 0, prog: 0, paused: false, split: { arrival: 0, m1: 0, m2: 0 } }; }
   secsFor(i) { return TABS[i].id === 'overview' ? (this.props.overviewSeconds ?? 30) : (this.props.rotateSeconds ?? 15); }
@@ -251,7 +361,23 @@ class Component extends DCLogic {
       nextLabel: this.state.paused ? 'Rotation paused on ' + tab.tab : 'Next: ' + next.tab + ' in ' + left + ' s',
       pauseLabel: this.state.paused ? 'Resume' : 'Pause',
       togglePause: function () { self.setState({ paused: !self.state.paused }); },
-      alert: !!tab.alert, bigColor: tab.alert ? C.amber : '#fcfcfd'
+      alert: !!tab.alert, bigColor: tab.alert ? C.amber : '#fcfcfd',
+      km1Pill: LIVE ? '–' : '4.4%', km2Pill: LIVE ? fmtP(LIVE.retention.back90.rate) + ' · 90d' : '22%',
+      updatedLabel: LIVE ? '· updated ' + berlinTime(LIVE.asOf) : '· updated 22:06',
+      dataChip: LIVE ? 'Pipedrive part: sample' : 'Sample data',
+      nowLabel: LIVE ? berlinTime(new Date().toISOString(), true) : 'Wed 16 Dec · 22:06',
+      pool24Label: LIVE ? '24-hour pool · no M2 within a day' : '24-hour pool · Pipedrive',
+      pool24: LIVE ? fmtN(LIVE.river.pool24) : '770', pool7: LIVE ? fmtN(LIVE.river.pool7) : '670',
+      poolMid: LIVE ? fmtN(LIVE.river.m2 - LIVE.river.m2_24h) + ' finished M2 by day 7' + (LIVE.river.sif ? ', ' + fmtN(LIVE.river.sif) + ' chose SIF' : '') : '100 finished M2 by day 7',
+      sifHistTitle: LIVE ? 'Planned sell dates, next 12 months' : 'Planned sell dates, 2027',
+      ovKm1: LIVE ? '–' : '4.4%', ovKm1d: LIVE ? 'needs the Pipedrive sync' : '+0.3 pts',
+      ovKm1Cap: 'sellers who saw a valuation and sold within 14 days',
+      ovKm2: LIVE ? fmtP(LIVE.retention.back90.rate) : '22%', ovKm2d: LIVE ? '90-day signal' : '90 days: 11%',
+      ovKm2Cap: LIVE ? 'of the 7-day pool back within 90 days; the 12-month figure is measurable from ' + LIVE.retention.firstFullYear : 'of the 7-day pool back within 12 months',
+      ovInsight: LIVE ? OV_INSIGHT : '7 in 10 sellers who start the form leave before they see a price. After the forms, Seller Info Needed is the biggest leak: 340 sellers from this cohort are still waiting there. Of those who skip M2, 1 in 7 planned a later sale rather than abandoning.',
+      ovLeak: LIVE ? OV_LEAK : 'Stuck in Seller Info Needed · 340',
+      riverCap: 'All sellers · valuations ' + (LIVE ? LIVE.river.label : '30 Nov – 6 Dec') + ', followed for 7 days',
+      riverNote: LIVE ? 'Dimmed: Pipedrive stages, sample shape until the daily sync · square-root scale' : 'Dimmed: definitions pending · band widths on a square-root scale'
     });
     if (tab.splits) {
       var si = this.state.split[id] || 0, sk = tab.splits[si], S = SPLITS[sk];
@@ -265,22 +391,24 @@ class Component extends DCLogic {
       var colors = S.segs.map(function (g) { return g[2]; });
       if (id === 'arrival') {
         v.lanes = LANES.map(function (ln) {
-          return { code: ln.code, name: ln.name, desc: ln.desc, cap: 'Into the funnel per week, ' + ln.base.toLocaleString('en-US') + ' this week',
+          return { code: ln.code, name: ln.name, desc: ln.desc, cap: 'Into the funnel per week, ' + ln.base.toLocaleString('en-US') + (LIVE ? ' this week so far' : ' this week'),
             steps: ln.steps.map(function (s, j) {
               return { n: s[0], label: s[1], rate: s[2] || '', hasArrow: j > 0 && !s[5], hasGap: !!s[5], note: s[3] || '', op: s[4] ? 0.5 : 1 };
             }),
-            weeks: weekBars(ln.fac.map(function (f) { return ln.base * f; }), ln.shares[sk], colors, pulse) };
+            weeks: weekBars(ln.series || ln.fac.map(function (f) { return ln.base * f; }), ln.shares[sk], colors, pulse) };
         });
       } else {
         var def = STEPDEFS[id];
         v.stepsTitle = def.title; v.stepsCap = def.cap; v.stepsNote = def.note;
         v.barHead = 'Sellers, by ' + S.title; v.lossHead = 'Lost here, by ' + S.title;
         v.stepRows = stepRows(def, sk, pulse);
+        if (def.live) v.legend = (def.segs[sk] || []).map(function (n, j) { return { name: n, color: LIVE_COLORS[j] || C.gray }; });
       }
     }
     if (id === 'back') {
       v.sifStats = SIF_STATS;
-      v.sifHist = SIF_HIST.map(function (h) { return { m: h[0], n: h[1], h: Math.round(h[1] / 25 * 220) }; });
+      var sifMax = Math.max.apply(null, SIF_HIST.map(function (h) { return h[1]; }).concat([1]));
+      v.sifHist = SIF_HIST.map(function (h) { return { m: h[0], n: h[1], h: Math.round(h[1] / sifMax * 220) }; });
       v.mosaic = MOSAIC;
     }
     if (id === 'sale') {
@@ -339,7 +467,7 @@ export default function WallView(props) {
 </span>
 {"Key Metric 1"}
 <span style={{ fontWeight: "600", color: "#fcfcfd" }}>
-{"4.4%"}
+{v?.km1Pill}
 </span>
 </span>
 {" "}
@@ -348,7 +476,7 @@ export default function WallView(props) {
 </span>
 {"Key Metric 2"}
 <span style={{ fontWeight: "600", color: "#fcfcfd" }}>
-{"22%"}
+{v?.km2Pill}
 </span>
 </span>
 {" "}
@@ -362,17 +490,17 @@ export default function WallView(props) {
 </span>
 {" "}
 <span style={{ color: "#98a2b3" }}>
-{"\u00b7 updated 22:06"}
+{v?.updatedLabel}
 </span>
 {" "}
 </div>
 {" "}
 <span style={{ fontSize: "13px", fontWeight: "500", color: "#fec84b", border: "1px solid rgba(254,200,75,0.4)", borderRadius: "999px", padding: "4px 12px" }}>
-{"Sample data"}
+{v?.dataChip}
 </span>
 {" "}
 <div style={{ fontSize: "20px", fontWeight: "500", color: "#eaecf0", fontVariantNumeric: "tabular-nums" }}>
-{"Wed 16 Dec \u00b7 22:06"}
+{v?.nowLabel}
 </div>
 {" "}
 </div>
@@ -566,11 +694,11 @@ export default function WallView(props) {
 <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "24px", paddingTop: "12px", borderTop: "1px solid rgba(208,213,221,0.10)", fontSize: "13px", color: "#98a2b3" }}>
 {" "}
 <span style={{ fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-{"All sellers \u00b7 valuations 30 Nov \u2013 6 Dec, followed for 7 days"}
+{v?.riverCap}
 </span>
 {" "}
 <span style={{ marginLeft: "auto" }}>
-{"Dimmed: definitions pending \u00b7 band widths on a square-root scale"}
+{v?.riverNote}
 </span>
 {" "}
 </div>
@@ -936,7 +1064,7 @@ export default function WallView(props) {
 <div style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "10px", paddingTop: "18px", borderTop: "1px solid rgba(208,213,221,0.10)" }}>
 {" "}
 <span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3" }}>
-{"Planned sell dates, 2027"}
+{v?.sifHistTitle}
 </span>
 {" "}
 <div style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "flex-end", gap: "8px" }}>
@@ -996,11 +1124,11 @@ export default function WallView(props) {
 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
 {" "}
 <span style={{ fontSize: "13px", color: "#98a2b3" }}>
-{"24-hour pool \u00b7 Pipedrive"}
+{v?.pool24Label}
 </span>
 {" "}
 <span style={{ fontSize: "32px", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
-{"770"}
+{v?.pool24}
 </span>
 {" "}
 <span style={{ fontSize: "12px", color: "#98a2b3" }}>
@@ -1011,7 +1139,7 @@ export default function WallView(props) {
 {" "}
 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2px", padding: "0 8px" }}>
 <span style={{ fontSize: "13px", color: "#6ce9a6", whiteSpace: "nowrap" }}>
-{"100 finished M2 by day 7"}
+{v?.poolMid}
 </span>
 <span aria-hidden={"true"} style={{ fontSize: "22px", color: "#98a2b3" }}>
 {"\u2192"}
@@ -1025,7 +1153,7 @@ export default function WallView(props) {
 </span>
 {" "}
 <span style={{ fontSize: "32px", fontWeight: "600", letterSpacing: "-0.02em", color: "#84caff", fontVariantNumeric: "tabular-nums" }}>
-{"670"}
+{v?.pool7}
 </span>
 {" "}
 <span style={{ fontSize: "12px", color: "#98a2b3" }}>
@@ -1233,10 +1361,10 @@ export default function WallView(props) {
 {" "}
 <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
 <span style={{ fontSize: "52px", lineHeight: "1.1", fontWeight: "600", letterSpacing: "-0.02em", color: "#3ec099" }}>
-{"4.4%"}
+{v?.ovKm1}
 </span>
 <span style={{ fontSize: "14px", fontWeight: "600", color: "#6ce9a6" }}>
-{"+0.3 pts"}
+{v?.ovKm1d}
 </span>
 </div>
 {" "}
@@ -1244,7 +1372,8 @@ export default function WallView(props) {
 <span style={{ fontWeight: "600", color: "#fcfcfd" }}>
 {"Key Metric 1"}
 </span>
-{" \u00b7 sellers who saw a valuation and sold within 14 days"}
+{" \u00b7 "}
+{v?.ovKm1Cap}
 </div>
 {" "}
 </div>
@@ -1253,10 +1382,10 @@ export default function WallView(props) {
 {" "}
 <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
 <span style={{ fontSize: "52px", lineHeight: "1.1", fontWeight: "600", letterSpacing: "-0.02em", color: "#84caff" }}>
-{"22%"}
+{v?.ovKm2}
 </span>
 <span style={{ fontSize: "14px", fontWeight: "600", color: "#98a2b3" }}>
-{"90 days: 11%"}
+{v?.ovKm2d}
 </span>
 </div>
 {" "}
@@ -1264,7 +1393,8 @@ export default function WallView(props) {
 <span style={{ fontWeight: "600", color: "#fcfcfd" }}>
 {"Key Metric 2"}
 </span>
-{" \u00b7 of the 7-day pool back within 12 months"}
+{" \u00b7 "}
+{v?.ovKm2Cap}
 </div>
 {" "}
 </div>
@@ -1286,7 +1416,7 @@ export default function WallView(props) {
 </div>
 {" "}
 <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.45", color: "#eaecf0" }}>
-{"7 in 10 sellers who start the form leave before they see a price. After the forms, Seller Info Needed is the biggest leak: 340 sellers from this cohort are still waiting there. Of those who skip M2, 1 in 7 planned a later sale rather than abandoning."}
+{v?.ovInsight}
 </p>
 {" "}
 <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "10px", paddingTop: "16px", borderTop: "1px solid rgba(208,213,221,0.10)", fontSize: "16px", color: "#d0d5dd" }}>
@@ -1298,7 +1428,7 @@ export default function WallView(props) {
 {"Biggest leak:"}
 </span>
 <span style={{ fontWeight: "600", color: "#fec84b" }}>
-{"Stuck in Seller Info Needed \u00b7 340"}
+{v?.ovLeak}
 </span>
 {" "}
 </div>
