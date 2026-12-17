@@ -4,11 +4,16 @@
 import React from 'react';
 import { DCLogic, useDC } from '../lib/dc';
 
-const CSS = "html body{margin:0;padding:0;background:#101828}\n@keyframes sosHero{0%,38%{transform:translateY(396px) scale(1.8)}100%{transform:none}}\n@keyframes sosIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n.sos-hero{animation:sosHero 2s cubic-bezier(.65,0,.35,1) both;transform-origin:50% 50%}\n.sos-in{animation:sosIn .6s ease-out both}\n.sos-d0{animation-delay:1.7s}.sos-d1{animation-delay:1.85s}.sos-d2{animation-delay:2s}.sos-d3{animation-delay:2.1s}.sos-d4{animation-delay:2.2s}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-noanim .sos-hero,.sos-noanim .sos-in{animation:none}\n.sos-search:focus-within{border-color:#3ec099}\n.sos-search input::placeholder{color:#98a2b3}\n.sos-chip:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-row:hover{background:rgba(208,213,221,0.06)}\n.sos-nav:hover{color:#fcfcfd;background:rgba(208,213,221,0.08)}\n.sos-mono{font-family:var(--font-mono)}\n.sos-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n.sos-ext{color:#98a2b3}.sos-row:hover .sos-ext{color:#3ec099}\n.sos-ins{display:block;width:calc(100% + 20px);text-align:left;font-family:var(--font-sans);background:transparent;border:0;cursor:pointer}\n.sos-close:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n@media (prefers-reduced-motion: reduce){.sos-hero,.sos-in,.sos-live{animation:none}}";
+const CSS = "html body{margin:0;padding:0;background:#101828}\n@keyframes sosIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n.sos-in{animation:sosIn .6s ease-out both}\n.sos-d0{animation-delay:.05s}.sos-d1{animation-delay:.12s}.sos-d2{animation-delay:.2s}.sos-d3{animation-delay:.28s}.sos-d4{animation-delay:.34s}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-noanim .sos-in{animation:none}\n.sos-search:focus-within{border-color:#3ec099}\n.sos-search input::placeholder{color:#98a2b3}\n.sos-chip:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-row:hover{background:rgba(208,213,221,0.06)}\n.sos-nav:hover{color:#fcfcfd;background:rgba(208,213,221,0.08)}\n.sos-mono{font-family:var(--font-mono)}\n.sos-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n.sos-ext{color:#98a2b3}.sos-row:hover .sos-ext{color:#3ec099}\n.sos-ins{display:block;width:calc(100% + 20px);text-align:left;font-family:var(--font-sans);background:transparent;border:0;cursor:pointer}\n.sos-close:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n@media (prefers-reduced-motion: reduce){.sos-in,.sos-live{animation:none}}";
 const DEFAULTS = {"playIntro": true};
 
 var MINT = '#3ec099', AMBER = '#fec84b', BLUE = '#84caff', GREY = '#98a2b3';
 var VIEWS = ['Overview', '1 · Arrival', '2a · M1', '2b · M2', '3 · Bring back', '4 · To the sale'];
+var VIEW_IDS = ['overview', 'arrival', 'm1', 'm2', 'back', 'sale'];
+// In the app, links open the wall display on the right tab (/wall?tab=m2); on the design canvas they open the wall artboard.
+function wallLink(id) { var app = typeof globalThis !== 'undefined' && globalThis.__SOS_LIVE; return app ? '/wall' + (id ? '?tab=' + id : '') : 'Main.dc.html'; }
+function viewIdOf(label) { var t = String(label || ''); var i = VIEWS.indexOf(t); if (i >= 0) return VIEW_IDS[i];
+  var c = t.split(' ')[0]; return c === '4' ? 'sale' : c === '2a' ? 'm1' : c === '2b' ? 'm2' : c.charAt(0) === '3' ? 'back' : c.charAt(0) === '1' ? 'arrival' : 'overview'; }
 // Home shows only insights with Status New or Watching in the Insights Repository (sample content for now).
 var STATUS_COLORS = { New: { sColor: '#84caff', sBorder: 'rgba(132,202,255,0.45)' }, Watching: { sColor: '#d6bbfb', sBorder: 'rgba(214,187,251,0.45)' } };
 var INSIGHTS = [
@@ -202,9 +207,9 @@ var FALLBACK = { hasFig: false, hasView: false, fig: [], bullets: [], view: '', 
 var STEPS = ['Querying PostHog · Seller Funnel events', 'Reading Pipedrive · daily snapshot', 'Checking Notion · Work Items'];
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { q: '', mode: 'home', ai: -1, asked: '', show: true, introDone: false, modal: -1, sug: -1, decided: {} }; }
+  constructor(props) { super(props); this.state = { q: '', mode: 'home', ai: -1, asked: '', show: true, introDone: false, modal: -1, sug: -1, nums: false, decided: {} }; }
   componentDidMount() {
-    this.t1 = setTimeout(() => this.setState({ introDone: true }), 2900);
+    this.t1 = setTimeout(() => this.setState({ introDone: true }), 1200);
     this.onKey = (e) => { if (e.key === 'Escape' && (this.state.modal >= 0 || this.state.sug >= 0)) this.setState({ modal: -1, sug: -1 }); };
     document.addEventListener('keydown', this.onKey);
   }
@@ -243,7 +248,7 @@ class Component extends DCLogic {
       hasBreak: d.breakdown.length > 0, breakTitle: d.breakTitle, breakdown: d.breakdown.map(function (b, j) { return { label: b[0], value: fmt(b[1], d.bunit), w: Math.max(2, Math.round(b[1] / bmax * 100)), color: j === 0 ? it.color : 'rgba(62,192,153,0.5)' }; }),
       hasEvidence: !!d.live && !!d.evidence && !d.breakdown.length, evidence: d.evidence || '',
       why: d.why, next: d.next, how: d.how,
-      hasRow: !!d.rowUrl, rowUrl: d.rowUrl || '',
+      hasRow: !!d.rowUrl, rowUrl: d.rowUrl || '', viewHref: wallLink(viewIdOf(it.tag)),
       hasTicket: !!d.ticket, ticketUrl: d.ticket ? d.ticket.url : '', ticketLabel: d.ticket ? 'Ticket #' + d.ticket.id + ' in Notion' : '' };
   }
   sugVals(i, full) {
@@ -261,6 +266,8 @@ class Component extends DCLogic {
       tiles: g.tiles.map(function (t) { return { v: t[0], l: t[1] }; }),
       open: d === '',
       fromNote: INS ? 'from Notion and today\'s insights' : 'from Notion, 17 Dec',
+      isSample: !INS, hasEst: !!g.est, ofLabel: SUGGESTIONS.length > 1 ? '· ' + (i + 1) + ' of ' + SUGGESTIONS.length : '',
+      hasNext: SUGGESTIONS.length > 1, nextSug: function () { self.setState({ sug: (i + 1) % SUGGESTIONS.length }); },
       footnote: d === 'changed' ? (INS ? 'Noted. Seller OS writes priorities only once the app has access control; until then, open AA-' + g.id + ' and set it to ' + g.to + ' there. Nothing was written to Notion.'
           : 'Confirmed. In the live version Seller OS now sets Priority to ' + g.to + ' on AA-' + g.id + ' and adds a comment with this evidence. Mockup: nothing was written to Notion.')
         : d === 'kept' ? 'Kept at ' + g.from + '. Seller OS will not suggest this again unless the signal gets clearly stronger.'
@@ -272,10 +279,10 @@ class Component extends DCLogic {
     if (s.remoteErr && !a) ans = Object.assign({}, FALLBACK, { lead: s.remoteErr === 'limit' ? 'Too many questions right now: the daily or per-minute limit for the search is reached. Try again later.'
       : s.remoteErr === 'off' ? 'Live search is not switched on yet (it needs ANTHROPIC_API_KEY in Vercel). Until then only the suggested questions answer, with sample data.'
       : 'Claude could not answer this one just now. Try again, or rephrase the question.', sources: '' });
-    if (a && (!a.fig || !a.fig.length)) ans = { hasFig: true, hasView: true, view: a.view, lead: a.lead, figTitle: '', bullets: a.bullets, sources: a.sources, fig: [] };
+    if (a && (!a.fig || !a.fig.length)) ans = { hasFig: true, hasView: true, view: a.view, viewHref: wallLink(viewIdOf(a.view)), lead: a.lead, figTitle: '', bullets: a.bullets, sources: a.sources, fig: [] };
     else if (a) {
       var max = Math.max.apply(null, a.fig.map(function (f) { return f[1]; }).concat([0.0001]));
-      ans = { hasFig: true, hasView: true, view: a.view, lead: a.lead, figTitle: a.figTitle, bullets: a.bullets, sources: a.sources,
+      ans = { hasFig: true, hasView: true, view: a.view, viewHref: wallLink(viewIdOf(a.view)), lead: a.lead, figTitle: a.figTitle, bullets: a.bullets, sources: a.sources,
         fig: a.fig.map(function (f, i) { return { label: f[0], value: a.unit ? f[1].toFixed(1) + a.unit : String(f[1]), w: Math.round(f[1] / max * 100), color: i === 0 ? (s.ai === 3 ? BLUE : AMBER) : 'rgba(62,192,153,0.55)' }; }) };
     }
     var mk = function (q) { return { q: q, ask: function () { self.ask(q); } }; };
@@ -292,20 +299,30 @@ class Component extends DCLogic {
       numsCap: LIVE ? (PD ? 'Live · PostHog this week against the 8-week average, Pipedrive daily' : 'Live from PostHog · this week against the 8-week average') : 'This week, against the 8-week average',
       show: s.show, q: s.q, asked: s.asked, ans: ans, steps: STEPS,
       isHome: s.mode === 'home', isAsked: s.mode !== 'home', isThinking: s.mode === 'thinking', isAnswer: s.mode === 'answer',
-      views: VIEWS.map(function (v) { return { label: v }; }),
-      chips: ANSWERS.map(function (x) { return mk(x.q); }),
+      navViews: VIEWS.map(function (v, i) { var c = v.split(' · '); return { href: wallLink(VIEW_IDS[i]), code: c.length > 1 ? c[0] : '', name: c.length > 1 ? c[1] : v,
+        alert: (VIEW_IDS[i] === 'm1' && LIVE && LIVE.alerts && LIVE.alerts.length > 0) || (VIEW_IDS[i] === 'sale' && PD && PD.sin.some(function (r) { return (r.over7 || 0) > 0; })) }; }),
+      wallHref: wallLink(''),
+      dateLabel: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' }),
+      insCount: INS ? INS.items.length + ' new or watching' : '4 new or watching',
+      insFoot: INS ? 'Insights Repository · ' + new Date(INS.asOf).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Sample insights',
+      priFoot: NT ? 'Notion · by priority, then RICE · ' + new Date(NT.asOf).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Notion snapshot 17 Dec · by priority, then RICE',
+      hasSuggestions: SUGGESTIONS.length > 0,
+      sugLabel: SUGGESTIONS.length === 1 ? '1 priority change suggested' : SUGGESTIONS.length + ' priority changes suggested',
+      openFirstSug: function () { self.setState({ sug: 0 }); },
+      hasNums: !!s.nums, openNums: function () { self.setState({ nums: true }); }, closeNums: function () { self.setState({ nums: false }); },
+      chips: ANSWERS.slice(0, 3).map(function (x) { return mk(x.q); }),
       followUps: ANSWERS.filter(function (x, i) { return i !== s.ai; }).slice(0, 3).map(function (x) { return mk(x.q); }),
-      insights: INSIGHTS.map(function (it, i) { return Object.assign({}, it, STATUS_COLORS[it.status], { dot: it.color, dotCls: it.alert ? 'sos-live' : '', open: function () { self.setState({ modal: i }); } }); }),
+      insights: INSIGHTS.slice(0, 4).map(function (it, i) { return Object.assign({}, it, STATUS_COLORS[it.status], { dot: it.color, dotCls: it.alert ? 'sos-live' : '', open: function () { self.setState({ modal: i }); } }); }),
       hasModal: s.modal >= 0, md: self.modalVals(s.modal),
       closeModal: function () { self.setState({ modal: -1 }); },
-      priorities: PRIORITIES.map(function (p, i) { var c = PRIO_COLORS[p.prio], rc = riceOf(p); return Object.assign({}, p, { rice: rc === null ? 'no RICE' : 'RICE ' + rc, rank: i + 1, pColor: c[0], pBorder: c[1], typeColor: p.type === 'Incident' ? '#fda29b' : BLUE }); }),
+      priorities: PRIORITIES.slice(0, 4).map(function (p, i) { var c = PRIO_COLORS[p.prio], rc = riceOf(p); return Object.assign({}, p, { rice: rc === null ? 'no RICE' : 'RICE ' + rc, rank: i + 1, pColor: c[0], pBorder: c[1], typeColor: p.type === 'Incident' ? '#fda29b' : BLUE }); }),
       suggestions: SUGGESTIONS.map(function (g, i) { return self.sugVals(i, false); }),
       hasSug: s.sug >= 0, sg: s.sug >= 0 ? self.sugVals(s.sug, true) : { tiles: [] },
       closeSug: function () { self.setState({ sug: -1 }); },
       keepSug: function () { var d = Object.assign({}, self.state.decided); d[self.state.sug] = 'kept'; self.setState({ decided: d }); },
       confirmSug: function () { var d = Object.assign({}, self.state.decided); d[self.state.sug] = 'changed'; self.setState({ decided: d }); },
       kms: KMS.map(function (k) { return Object.assign({}, k, { dColor: k.up > 0 ? MINT : GREY }); }),
-      nums: NUMS.map(function (n) { return { code: n[0], label: n[1], value: n[2], delta: n[3], dColor: n[4] > 0 ? MINT : n[4] < 0 ? AMBER : GREY, op: n[5] ? 0.55 : 1 }; }),
+      nums: NUMS.map(function (n) { return { code: n[0], label: n[1], value: n[2], delta: n[3], dColor: n[4] > 0 ? MINT : n[4] < 0 ? AMBER : GREY, op: n[5] ? 0.55 : 1, href: wallLink(viewIdOf(n[0])) }; }),
       onType: function (e) { self.setState({ q: e.target.value }); },
       submit: function (e) { if (e && e.preventDefault) e.preventDefault(); var t = (self.state.q || '').trim(); if (t) self.ask(t); },
       back: function () { clearTimeout(self.t2); self.setState({ mode: 'home', q: '', ai: -1, remote: null, remoteErr: '', modal: -1, sug: -1 }); },
@@ -325,16 +342,39 @@ export default function HomeView(props) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-<div className={v?.rootCls} style={{ width: "1440px", height: "1080px", boxSizing: "border-box", padding: "28px 48px 40px", background: "#101828", color: "#f2f4f7", fontFamily: "var(--font-sans)", display: "flex", flexDirection: "column", overflow: "hidden", position: "relative" }}>
+<div className={v?.rootCls} style={{ width: "1440px", height: "900px", boxSizing: "border-box", background: "#101828", color: "#f2f4f7", fontFamily: "var(--font-sans)", display: "flex", overflow: "hidden", position: "relative" }}>
 {" "}
 {v?.show ? (<>
 {" "}
-<header className={"sos-in sos-d0"} style={{ height: "44px", flexShrink: "0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px" }}>
+<aside aria-label={"Seller OS navigation"} style={{ width: "248px", flexShrink: "0", boxSizing: "border-box", padding: "28px 16px 24px", background: "#0c111d", borderRight: "1px solid rgba(208,213,221,0.08)", display: "flex", flexDirection: "column" }}>
 {" "}
-<nav aria-label={"Dashboard views"} style={{ display: "flex", alignItems: "center", gap: "2px" }}>
+<button onClick={v?.back} aria-label={"Seller OS, go to Home"} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "4px 10px", border: "0", background: "transparent", color: "inherit", fontFamily: "var(--font-sans)", cursor: "pointer", textAlign: "left" }}>
 {" "}
-<button className={"sos-nav"} onClick={v?.back} aria-current={v?.homeCurrent} style={{ height: "44px", display: "flex", alignItems: "center", gap: "6px", padding: "0 12px", marginRight: "10px", borderRadius: "8px", border: `1px solid ${v?.homeBd}`, background: "transparent", fontFamily: "var(--font-sans)", fontSize: "14px", fontWeight: "500", color: v?.homeFg, cursor: "pointer" }}>
-<svg aria-hidden={"true"} width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+<svg aria-hidden={"true"} width={"30"} height={"30"} viewBox={"0 0 60 60"} fill={"none"} strokeLinecap={"round"}>
+<path d={"M5 13 C 27 13, 31 30, 55 30"} stroke={"#84caff"} strokeWidth={"6"}>
+</path>
+<path d={"M5 47 C 27 47, 31 30, 55 30"} stroke={"#a6f4c5"} strokeWidth={"6"}>
+</path>
+<path d={"M5 30 H 55"} stroke={"#3ec099"} strokeWidth={"7"}>
+</path>
+</svg>
+{" "}
+<span style={{ display: "flex", flexDirection: "column" }}>
+<span style={{ fontSize: "19px", lineHeight: "24px", fontWeight: "600", letterSpacing: "-0.01em", color: "#fcfcfd" }}>
+{"Seller OS"}
+</span>
+<span style={{ fontSize: "12px", lineHeight: "16px", color: "#98a2b3" }}>
+{"Aampere"}
+</span>
+</span>
+{" "}
+</button>
+{" "}
+<nav aria-label={"Pages"} style={{ marginTop: "32px", display: "flex", flexDirection: "column", gap: "2px" }}>
+{" "}
+<button className={"sos-nav"} onClick={v?.back} aria-current={"page"} style={{ height: "40px", display: "flex", alignItems: "center", gap: "10px", padding: "0 10px", border: "0", borderRadius: "8px", background: "rgba(62,192,153,0.12)", fontFamily: "var(--font-sans)", fontSize: "14px", fontWeight: "600", color: "#fcfcfd", cursor: "pointer", textAlign: "left" }}>
+{" "}
+<svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#3ec099"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
 <path d={"M3 11l9-7 9 7"}>
 </path>
 <path d={"M5 10v10h14V10"}>
@@ -345,82 +385,78 @@ export default function HomeView(props) {
 {"Home"}
 </button>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3", marginRight: "8px" }}>
-{"Views"}
+<div style={{ margin: "22px 10px 8px", fontSize: "11px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#667085" }}>
+{"Dashboard"}
+</div>
+{" "}
+{(v?.navViews || []).map((vw, vw__i) => (<React.Fragment key={vw__i}>
+{" "}
+<a className={"sos-nav"} href={vw?.href} style={{ height: "38px", display: "flex", alignItems: "center", gap: "10px", padding: "0 10px", borderRadius: "8px", fontSize: "14px", color: "#d0d5dd", textDecoration: "none" }}>
+{" "}
+<span className={"sos-mono"} style={{ width: "20px", fontSize: "12px", color: "#667085" }}>
+{vw?.code}
+</span>
+<span style={{ flex: "1" }}>
+{vw?.name}
 </span>
 {" "}
-{(v?.views || []).map((vw, vw__i) => (<React.Fragment key={vw__i}>
+{vw?.alert ? (<>
+<span aria-label={"worth a look"} style={{ width: "6px", height: "6px", borderRadius: "999px", background: "#fec84b", display: "inline-block" }}>
+</span>
+</>) : null}
 {" "}
-<a className={"sos-nav"} href={"/wall"} style={{ height: "44px", display: "flex", alignItems: "center", padding: "0 12px", borderRadius: "8px", fontSize: "14px", color: "#d0d5dd", textDecoration: "none" }}>
-{vw?.label}
 </a>
 {" "}
 </React.Fragment>))}
 {" "}
+<a className={"sos-nav"} href={v?.wallHref} style={{ marginTop: "14px", height: "38px", display: "flex", alignItems: "center", gap: "10px", padding: "0 10px", borderRadius: "8px", fontSize: "14px", color: "#d0d5dd", textDecoration: "none" }}>
+{" "}
+<svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#98a2b3"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+<rect x={"3"} y={"4"} width={"18"} height={"12"} rx={"2"}>
+</rect>
+<path d={"M8 20h8M12 16v4"}>
+</path>
+</svg>
+{"Wall display"}
+</a>
+{" "}
 </nav>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+<div style={{ marginTop: "auto", padding: "0 10px", display: "flex", flexDirection: "column", gap: "8px" }}>
 {" "}
-<span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "#d0d5dd" }}>
+<span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#d0d5dd" }}>
 <span className={"sos-live"} style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#3ec099", display: "inline-block" }}>
 </span>
 {v?.updatedLabel}
 </span>
 {" "}
-<span style={{ fontSize: "13px", fontWeight: "500", color: "#fec84b", border: "1px solid rgba(254,200,75,0.4)", borderRadius: "999px", padding: "4px 12px" }}>
+<span style={{ fontSize: "12px", color: "#fec84b" }}>
 {v?.dataChip}
 </span>
 {" "}
-<button onClick={v?.replay} style={{ height: "44px", padding: "0 14px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
-{"Replay intro"}
-</button>
-{" "}
-<a href={"/wall"} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 16px", borderRadius: "8px", border: "1px solid #3ec099", color: "#fcfcfd", fontSize: "14px", fontWeight: "500", textDecoration: "none" }}>
-{"Open wall display "}
-<svg aria-hidden={"true"} width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#3ec099"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
-<path d={"M5 12h14M13 6l6 6-6 6"}>
-</path>
-</svg>
-</a>
-{" "}
 </div>
 {" "}
-</header>
+</aside>
 {" "}
-<div className={"sos-hero"} style={{ marginTop: "40px", height: "64px", flexShrink: "0", display: "flex", alignItems: "center", justifyContent: "center" }}>
+<div style={{ flex: "1", minWidth: "0", boxSizing: "border-box", padding: "36px 56px 36px", display: "flex", flexDirection: "column" }}>
 {" "}
-<button onClick={v?.back} aria-label={"Seller OS, go to Home"} title={"Home"} style={{ display: "flex", alignItems: "center", gap: "16px", padding: "0 8px", border: "0", background: "transparent", color: "inherit", fontFamily: "var(--font-sans)", cursor: "pointer" }}>
+<div className={"sos-in sos-d0"} style={{ flexShrink: "0" }}>
 {" "}
-<svg aria-hidden={"true"} width={"60"} height={"60"} viewBox={"0 0 60 60"} fill={"none"} strokeLinecap={"round"}>
+<div style={{ fontSize: "14px", color: "#98a2b3" }}>
+{v?.dateLabel}
+</div>
 {" "}
-<path d={"M5 13 C 27 13, 31 30, 55 30"} stroke={"#84caff"} strokeWidth={"6"}>
-</path>
-{" "}
-<path d={"M5 47 C 27 47, 31 30, 55 30"} stroke={"#a6f4c5"} strokeWidth={"6"}>
-</path>
-{" "}
-<path d={"M5 30 H 55"} stroke={"#3ec099"} strokeWidth={"7"}>
-</path>
-{" "}
-</svg>
-{" "}
-<h1 style={{ margin: "0", fontSize: "56px", lineHeight: "64px", fontWeight: "600", letterSpacing: "-0.03em", color: "#fcfcfd" }}>
-{"Seller OS"}
+<h1 style={{ margin: "4px 0 0", fontSize: "32px", lineHeight: "40px", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd" }}>
+{"What do you want to know about your sellers?"}
 </h1>
 {" "}
-</button>
-{" "}
 </div>
 {" "}
-<div className={"sos-in sos-d0"} style={{ marginTop: "8px", textAlign: "center", fontSize: "17px", lineHeight: "24px", color: "#98a2b3", flexShrink: "0" }}>
-{"Aampere \u00b7 increase conversion rate, from first visit to payout and back"}
-</div>
+<div className={"sos-in sos-d1"} style={{ marginTop: "20px", flexShrink: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
 {" "}
-<div className={"sos-in sos-d1"} style={{ marginTop: "32px", flexShrink: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
+<form onSubmit={v?.submit} className={"sos-search"} style={{ height: "60px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "12px", padding: "0 8px 0 20px", background: "#1d2939", border: "1px solid rgba(208,213,221,0.2)", borderRadius: "14px", transition: "border-color 200ms" }}>
 {" "}
-<form onSubmit={v?.submit} className={"sos-search"} style={{ width: "780px", height: "64px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "12px", padding: "0 10px 0 20px", background: "#1d2939", border: "1px solid rgba(208,213,221,0.2)", borderRadius: "16px", transition: "border-color 200ms" }}>
-{" "}
-<svg aria-hidden={"true"} width={"22"} height={"22"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
+<svg aria-hidden={"true"} width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
 <path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
 </path>
 <path d={"M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"}>
@@ -431,9 +467,9 @@ export default function HomeView(props) {
 {"Ask Seller OS a question"}
 </label>
 {" "}
-<input id={"sos-q"} type={"text"} autoComplete={"off"} value={v?.q} onChange={v?.onType} placeholder={"Ask anything about your sellers\u2026"} style={{ flex: "1", minWidth: "0", height: "100%", background: "transparent", border: "0", outline: "none", color: "#fcfcfd", fontFamily: "var(--font-sans)", fontSize: "18px" }} />
+<input id={"sos-q"} type={"text"} autoComplete={"off"} value={v?.q} onChange={v?.onType} placeholder={"Ask anything about your sellers\u2026"} style={{ flex: "1", minWidth: "0", height: "100%", background: "transparent", border: "0", outline: "none", color: "#fcfcfd", fontFamily: "var(--font-sans)", fontSize: "17px" }} />
 {" "}
-<button type={"submit"} aria-label={"Ask"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "12px", border: "0", background: "#3ec099", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+<button type={"submit"} aria-label={"Ask"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "10px", border: "0", background: "#3ec099", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
 {" "}
 <svg aria-hidden={"true"} width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#101828"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
 <path d={"M12 19V5M6 11l6-6 6 6"}>
@@ -443,15 +479,13 @@ export default function HomeView(props) {
 {" "}
 </form>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+{v?.isHome ? (<>
 {" "}
-<span style={{ fontSize: "14px", color: "#98a2b3" }}>
-{"Try"}
-</span>
+<div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
 {" "}
 {(v?.chips || []).map((ch, ch__i) => (<React.Fragment key={ch__i}>
 {" "}
-<button className={"sos-chip"} onClick={ch?.ask} style={{ height: "44px", padding: "0 16px", borderRadius: "999px", border: "1px solid rgba(208,213,221,0.18)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer", transition: "border-color 200ms, color 200ms" }}>
+<button className={"sos-chip"} onClick={ch?.ask} style={{ height: "36px", padding: "0 14px", borderRadius: "999px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "13px", cursor: "pointer", transition: "border-color 200ms, color 200ms" }}>
 {ch?.q}
 </button>
 {" "}
@@ -459,68 +493,96 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
+</>) : null}
+{" "}
 </div>
 {" "}
 {v?.isHome ? (<>
 {" "}
-<main style={{ marginTop: "32px", flex: "1", minHeight: "0", display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "24px" }}>
+<div className={"sos-in sos-d2"} style={{ marginTop: "28px", flexShrink: "0", display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) auto", gap: "16px" }}>
 {" "}
-<section aria-labelledby={"h-ins"} className={"sos-in sos-d2"} style={{ background: "#1d2939", borderRadius: "12px", padding: "24px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
+{(v?.kms || []).map((km, km__i) => (<React.Fragment key={km__i}>
+{" "}
+<div style={{ background: "#1d2939", borderRadius: "12px", padding: "16px 20px", display: "flex", alignItems: "center", gap: "18px" }}>
+{" "}
+<span style={{ fontSize: "36px", lineHeight: "42px", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+{km?.value}
+</span>
+{" "}
+<span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
+{" "}
+<span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", fontWeight: "500", color: "#eaecf0" }}>
+<span style={{ width: "8px", height: "8px", borderRadius: "999px", background: km?.dot, display: "inline-block" }}>
+</span>
+{km?.label}
+<span style={{ fontSize: "13px", fontWeight: "400", color: km?.dColor }}>
+{km?.delta}
+</span>
+</span>
+{" "}
+<span style={{ fontSize: "13px", lineHeight: "18px", color: "#98a2b3", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+{km?.cap}
+</span>
+{" "}
+</span>
+{" "}
+</div>
+{" "}
+</React.Fragment>))}
+{" "}
+<button className={"sos-close"} onClick={v?.openNums} aria-haspopup={"dialog"} style={{ height: "100%", minHeight: "72px", padding: "0 20px", borderRadius: "12px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px" }}>
+{"All numbers"}
+<span aria-hidden={"true"} style={{ color: "#3ec099" }}>
+{"\u2192"}
+</span>
+</button>
+{" "}
+</div>
+{" "}
+<main style={{ marginTop: "16px", flex: "1", minHeight: "0", display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "16px" }}>
+{" "}
+<section aria-labelledby={"h-ins"} className={"sos-in sos-d3"} style={{ background: "#1d2939", borderRadius: "12px", padding: "22px 24px 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
 {" "}
-<svg aria-hidden={"true"} width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
-<path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
-</path>
-</svg>
-{" "}
-<h2 id={"h-ins"} style={{ margin: "0", fontSize: "19px", lineHeight: "26px", fontWeight: "600", color: "#fcfcfd" }}>
+<h2 id={"h-ins"} style={{ margin: "0", fontSize: "18px", lineHeight: "24px", fontWeight: "600", color: "#fcfcfd" }}>
 {"Top insights"}
 </h2>
 {" "}
+<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+{v?.insCount}
+</span>
+{" "}
 </div>
 {" "}
-<div style={{ marginTop: "4px", fontSize: "13px", color: "#98a2b3" }}>
-{v?.insightsCap}
-</div>
-{" "}
-<div style={{ marginTop: "14px", display: "flex", flexDirection: "column" }}>
+<div style={{ marginTop: "10px", display: "flex", flexDirection: "column" }}>
 {" "}
 {(v?.insights || []).map((it, it__i) => (<React.Fragment key={it__i}>
 {" "}
-<button className={"sos-row sos-ins"} onClick={it?.open} aria-haspopup={"dialog"} style={{ padding: "14px 10px", margin: "0 -10px", borderTop: "1px solid rgba(208,213,221,0.1)", borderRadius: "6px", color: "inherit" }}>
-{" "}
-<div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+<button className={"sos-row sos-ins"} onClick={it?.open} aria-haspopup={"dialog"} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "15px 10px", margin: "0 -10px", borderTop: "1px solid rgba(208,213,221,0.08)", borderRadius: "6px", color: "inherit" }}>
 {" "}
 <span className={it?.dotCls} style={{ width: "8px", height: "8px", borderRadius: "999px", background: it?.dot, display: "inline-block", flexShrink: "0" }}>
 </span>
 {" "}
-<span className={"sos-mono"} style={{ fontSize: "12px", color: "#d0d5dd" }}>
+<span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
+{" "}
+<span style={{ fontSize: "16px", lineHeight: "22px", fontWeight: "500", color: "#fcfcfd", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+{it?.title}
+</span>
+{" "}
+<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+<span className={"sos-mono"}>
 {it?.tag}
 </span>
-{" "}
-<span style={{ fontSize: "12px", color: "#98a2b3" }}>
-{"\u00b7 "}
-{it?.km}
-</span>
-{" "}
-<span style={{ fontSize: "11px", fontWeight: "600", color: it?.sColor, border: `1px solid ${it?.sBorder}`, borderRadius: "999px", padding: "1px 8px", marginLeft: "2px" }}>
+{" \u00b7 "}
 {it?.status}
 </span>
 {" "}
-<span style={{ marginLeft: "auto", fontSize: "13px", color: "#3ec099" }}>
-{"Open \u2192"}
 </span>
 {" "}
-</div>
-{" "}
-<div style={{ marginTop: "6px", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#fcfcfd" }}>
-{it?.title}
-</div>
-{" "}
-<div style={{ marginTop: "4px", fontSize: "14px", lineHeight: "20px", color: "#d0d5dd" }}>
-{it?.detail}
-</div>
+<span aria-hidden={"true"} className={"sos-ext"} style={{ fontSize: "18px" }}>
+{"\u203a"}
+</span>
 {" "}
 </button>
 {" "}
@@ -528,80 +590,76 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
+<div style={{ marginTop: "auto", paddingTop: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: "#667085" }}>
+{" "}
+<span>
+{v?.insFoot}
+</span>
+{" "}
+<a className={"sos-row"} href={"https://app.notion.com/p/7bee0a7210ff4124ba334ebfe425833b"} target={"_blank"} rel={"noopener"} style={{ color: "#3ec099", textDecoration: "none", padding: "4px 6px", borderRadius: "6px", whiteSpace: "nowrap" }}>
+{"All insights \u2197"}
+</a>
+{" "}
+</div>
+{" "}
 </section>
 {" "}
-<section aria-labelledby={"h-pri"} className={"sos-in sos-d3"} style={{ background: "#1d2939", borderRadius: "12px", padding: "24px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
+<section aria-labelledby={"h-pri"} className={"sos-in sos-d4"} style={{ background: "#1d2939", borderRadius: "12px", padding: "22px 24px 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
 {" "}
-<svg aria-hidden={"true"} width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#3ec099"} strokeWidth={"2"} strokeLinecap={"round"}>
-<path d={"M10 6h10M10 12h10M10 18h10M4 6h.01M4 12h.01M4 18h.01"}>
-</path>
-</svg>
-{" "}
-<h2 id={"h-pri"} style={{ margin: "0", fontSize: "19px", lineHeight: "26px", fontWeight: "600", color: "#fcfcfd" }}>
+<h2 id={"h-pri"} style={{ margin: "0", fontSize: "18px", lineHeight: "24px", fontWeight: "600", color: "#fcfcfd" }}>
 {"Top priorities"}
 </h2>
 {" "}
+<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+{"Seller Funnel"}
+</span>
+{" "}
+{v?.hasSuggestions ? (<>
+{" "}
+<button className={"sos-close"} onClick={v?.openFirstSug} aria-haspopup={"dialog"} style={{ marginLeft: "auto", height: "30px", display: "flex", alignItems: "center", gap: "6px", padding: "0 12px", borderRadius: "999px", border: "1px solid rgba(62,192,153,0.4)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "12px", cursor: "pointer" }}>
+{" "}
+<svg aria-hidden={"true"} width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
+<path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
+</path>
+</svg>
+{v?.sugLabel}
+</button>
+{" "}
+</>) : null}
+{" "}
 </div>
 {" "}
-<div style={{ marginTop: "4px", fontSize: "13px", color: "#98a2b3" }}>
-{v?.priCap}
-</div>
-{" "}
-<div style={{ marginTop: "12px", display: "flex", flexDirection: "column" }}>
+<div style={{ marginTop: "10px", display: "flex", flexDirection: "column" }}>
 {" "}
 {(v?.priorities || []).map((pr, pr__i) => (<React.Fragment key={pr__i}>
 {" "}
-<a className={"sos-row"} href={pr?.url} target={"_blank"} rel={"noopener"} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "9px 10px", margin: "0 -10px", borderTop: "1px solid rgba(208,213,221,0.1)", borderRadius: "6px", textDecoration: "none", color: "inherit" }}>
+<a className={"sos-row"} href={pr?.url} target={"_blank"} rel={"noopener"} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "15px 10px", margin: "0 -10px", borderTop: "1px solid rgba(208,213,221,0.08)", borderRadius: "6px", textDecoration: "none", color: "inherit" }}>
 {" "}
-<span style={{ width: "26px", height: "26px", flexShrink: "0", borderRadius: "999px", border: "1px solid rgba(208,213,221,0.24)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "600", color: "#fcfcfd" }}>
-{pr?.rank}
+<span style={{ width: "30px", flexShrink: "0", textAlign: "center", fontSize: "12px", fontWeight: "600", color: pr?.pColor, border: `1px solid ${pr?.pBorder}`, borderRadius: "6px", padding: "2px 0" }}>
+{pr?.prio}
 </span>
 {" "}
 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
 {" "}
-<span className={"sos-clamp"} style={{ fontSize: "15px", lineHeight: "20px", fontWeight: "500", color: "#fcfcfd" }}>
+<span style={{ fontSize: "16px", lineHeight: "22px", fontWeight: "500", color: "#fcfcfd", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
 {pr?.title}
 </span>
 {" "}
-<span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#98a2b3", whiteSpace: "nowrap" }}>
-{" "}
-<span style={{ color: pr?.typeColor, fontWeight: "500" }}>
-{pr?.type}
-</span>
-<span>
-{"\u00b7"}
-</span>
+<span style={{ fontSize: "13px", color: "#98a2b3" }}>
 <span className={"sos-mono"}>
 {"AA-"}
 {pr?.id}
 </span>
-<span>
-{"\u00b7"}
-</span>
-<span>
+{" \u00b7 "}
 {pr?.status}
 </span>
 {" "}
 </span>
 {" "}
-</span>
-{" "}
-<span style={{ flexShrink: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "3px", minWidth: "52px" }}>
-{" "}
-<span style={{ fontSize: "12px", fontWeight: "600", color: pr?.pColor, border: `1px solid ${pr?.pBorder}`, borderRadius: "6px", padding: "2px 7px" }}>
-{pr?.prio}
-</span>
-{" "}
-<span style={{ fontSize: "11px", color: "#98a2b3", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
-{pr?.rice}
-</span>
-{" "}
-</span>
-{" "}
 <span className={"sos-ext"} style={{ flexShrink: "0", display: "flex" }}>
-<svg aria-hidden={"true"} width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+<svg aria-hidden={"true"} width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
 <path d={"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"}>
 </path>
 </svg>
@@ -616,145 +674,15 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ marginTop: "14px", paddingTop: "12px", borderTop: "1px solid rgba(208,213,221,0.22)", display: "flex", alignItems: "center", gap: "8px" }}>
-{" "}
-<svg aria-hidden={"true"} width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
-<path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
-</path>
-</svg>
-{" "}
-<span style={{ fontSize: "14px", fontWeight: "600", color: "#fcfcfd" }}>
-{"Seller OS suggests"}
-</span>
-{" "}
-<span style={{ fontSize: "12px", color: "#98a2b3" }}>
-{"\u00b7 priority changes, need your OK"}
-</span>
-{" "}
-</div>
-{" "}
-<div style={{ marginTop: "6px", display: "flex", flexDirection: "column" }}>
-{" "}
-{(v?.suggestions || []).map((sx, sx__i) => (<React.Fragment key={sx__i}>
-{" "}
-<button className={"sos-row sos-ins"} onClick={sx?.open} aria-haspopup={"dialog"} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "8px 10px", margin: "0 -10px", borderRadius: "6px", color: "inherit" }}>
-{" "}
-<span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
-{" "}
-<span style={{ fontSize: "14px", lineHeight: "20px", fontWeight: "500", color: "#fcfcfd", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-{sx?.title}
-</span>
-{" "}
-<span style={{ fontSize: "12px", lineHeight: "16px", color: "#98a2b3", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-<span className={"sos-mono"}>
-{"AA-"}
-{sx?.id}
-</span>
-{" \u00b7 "}
-{sx?.reason}
-</span>
-{" "}
-</span>
-{" "}
-<span style={{ flexShrink: "0", fontSize: "12px", fontWeight: "600", color: sx?.chipColor, border: `1px solid ${sx?.chipBorder}`, borderRadius: "6px", padding: "3px 8px", whiteSpace: "nowrap" }}>
-{sx?.chip}
-</span>
-{" "}
-</button>
-{" "}
-</React.Fragment>))}
-{" "}
-</div>
-{" "}
-<div style={{ marginTop: "auto", paddingTop: "10px", borderTop: "1px solid rgba(208,213,221,0.1)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", fontSize: "12px", color: "#98a2b3" }}>
+<div style={{ marginTop: "auto", paddingTop: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: "#667085" }}>
 {" "}
 <span>
-{v?.ntFoot}
+{v?.priFoot}
 </span>
 {" "}
 <a className={"sos-row"} href={"https://app.notion.com/p/681034b768b04fc09f7b441c25b2d689"} target={"_blank"} rel={"noopener"} style={{ color: "#3ec099", textDecoration: "none", padding: "4px 6px", borderRadius: "6px", whiteSpace: "nowrap" }}>
 {v?.ntAll}
 </a>
-{" "}
-</div>
-{" "}
-</section>
-{" "}
-<section aria-labelledby={"h-num"} className={"sos-in sos-d4"} style={{ background: "#1d2939", borderRadius: "12px", padding: "24px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
-{" "}
-<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-{" "}
-<svg aria-hidden={"true"} width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#3ec099"} strokeWidth={"2"} strokeLinecap={"round"}>
-<path d={"M4 20V10M10 20V4M16 20v-7M22 20H2"}>
-</path>
-</svg>
-{" "}
-<h2 id={"h-num"} style={{ margin: "0", fontSize: "19px", lineHeight: "26px", fontWeight: "600", color: "#fcfcfd" }}>
-{"Key numbers"}
-</h2>
-{" "}
-</div>
-{" "}
-<div style={{ marginTop: "4px", fontSize: "13px", color: "#98a2b3" }}>
-{v?.numsCap}
-</div>
-{" "}
-<div style={{ marginTop: "14px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-{" "}
-{(v?.kms || []).map((km, km__i) => (<React.Fragment key={km__i}>
-{" "}
-<div style={{ background: "rgba(16,24,40,0.55)", borderRadius: "8px", padding: "12px 14px" }}>
-{" "}
-<div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", color: "#d0d5dd" }}>
-<span style={{ width: "8px", height: "8px", borderRadius: "999px", background: km?.dot, display: "inline-block" }}>
-</span>
-{km?.label}
-</div>
-{" "}
-<div style={{ marginTop: "4px", display: "flex", alignItems: "baseline", gap: "8px" }}>
-<span style={{ fontSize: "32px", lineHeight: "38px", fontWeight: "600", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
-{km?.value}
-</span>
-<span style={{ fontSize: "13px", color: km?.dColor }}>
-{km?.delta}
-</span>
-</div>
-{" "}
-<div style={{ fontSize: "12px", lineHeight: "16px", color: "#98a2b3" }}>
-{km?.cap}
-</div>
-{" "}
-</div>
-{" "}
-</React.Fragment>))}
-{" "}
-</div>
-{" "}
-<div style={{ marginTop: "10px", display: "flex", flexDirection: "column" }}>
-{" "}
-{(v?.nums || []).map((n, n__i) => (<React.Fragment key={n__i}>
-{" "}
-<div style={{ display: "flex", alignItems: "center", gap: "10px", height: "34px", borderTop: "1px solid rgba(208,213,221,0.08)", opacity: n?.op }}>
-{" "}
-<span className={"sos-mono"} style={{ width: "24px", flexShrink: "0", fontSize: "12px", color: "#98a2b3" }}>
-{n?.code}
-</span>
-{" "}
-<span style={{ flex: "1", minWidth: "0", fontSize: "14px", color: "#d0d5dd", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-{n?.label}
-</span>
-{" "}
-<span style={{ fontSize: "16px", fontWeight: "600", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
-{n?.value}
-</span>
-{" "}
-<span style={{ width: "74px", textAlign: "right", fontSize: "13px", color: n?.dColor, fontVariantNumeric: "tabular-nums" }}>
-{n?.delta}
-</span>
-{" "}
-</div>
-{" "}
-</React.Fragment>))}
 {" "}
 </div>
 {" "}
@@ -766,7 +694,7 @@ export default function HomeView(props) {
 {" "}
 {v?.isAsked ? (<>
 {" "}
-<main style={{ marginTop: "32px", flex: "1", minHeight: "0", display: "grid", gridTemplateColumns: "2fr 1fr", gap: "24px" }}>
+<main style={{ marginTop: "24px", flex: "1", minHeight: "0", display: "grid", gridTemplateColumns: "2fr 1fr", gap: "24px" }}>
 {" "}
 <section aria-live={"polite"} style={{ background: "#1d2939", borderRadius: "12px", padding: "28px 32px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
 {" "}
@@ -874,7 +802,7 @@ export default function HomeView(props) {
 {"See it on the dashboard"}
 </div>
 {" "}
-<a href={"/wall"} style={{ height: "48px", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", borderRadius: "8px", border: "1px solid #3ec099", color: "#fcfcfd", fontSize: "15px", fontWeight: "500", textDecoration: "none" }}>
+<a href={v?.ans?.viewHref} style={{ height: "48px", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", borderRadius: "8px", border: "1px solid #3ec099", color: "#fcfcfd", fontSize: "15px", fontWeight: "500", textDecoration: "none" }}>
 <span>
 {"Open "}
 {v?.ans?.view}
@@ -908,6 +836,75 @@ export default function HomeView(props) {
 {" "}
 </>) : null}
 {" "}
+</div>
+{" "}
+{v?.hasNums ? (<>
+{" "}
+<div style={{ position: "absolute", inset: "0", zIndex: "20", display: "flex", alignItems: "center", justifyContent: "center" }}>
+{" "}
+<button onClick={v?.closeNums} aria-label={"Close numbers"} tabIndex={"-1"} style={{ position: "absolute", inset: "0", border: "0", padding: "0", background: "rgba(16,24,40,0.78)", cursor: "default" }}>
+</button>
+{" "}
+<div role={"dialog"} aria-modal={"true"} aria-labelledby={"sos-num-title"} style={{ position: "relative", width: "720px", boxSizing: "border-box", background: "#1d2939", border: "1px solid rgba(208,213,221,0.16)", borderRadius: "16px", padding: "28px 32px 24px", boxShadow: "0 24px 64px rgba(0,0,0,0.45)", display: "flex", flexDirection: "column", gap: "16px" }}>
+{" "}
+<div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "24px" }}>
+{" "}
+<div>
+{" "}
+<h2 id={"sos-num-title"} style={{ margin: "0", fontSize: "24px", lineHeight: "32px", fontWeight: "600", letterSpacing: "-0.01em", color: "#fcfcfd" }}>
+{"All numbers"}
+</h2>
+{" "}
+<div style={{ marginTop: "4px", fontSize: "13px", color: "#98a2b3" }}>
+{v?.numsCap}
+</div>
+{" "}
+</div>
+{" "}
+<button className={"sos-close"} onClick={v?.closeNums} aria-label={"Close"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "10px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+{" "}
+<svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"}>
+<path d={"M6 6l12 12M18 6L6 18"}>
+</path>
+</svg>
+</button>
+{" "}
+</div>
+{" "}
+<div style={{ display: "flex", flexDirection: "column" }}>
+{" "}
+{(v?.nums || []).map((n, n__i) => (<React.Fragment key={n__i}>
+{" "}
+<a className={"sos-row"} href={n?.href} style={{ display: "flex", alignItems: "center", gap: "12px", height: "44px", padding: "0 10px", margin: "0 -10px", borderTop: "1px solid rgba(208,213,221,0.08)", borderRadius: "6px", textDecoration: "none", color: "inherit", opacity: n?.op }}>
+{" "}
+<span className={"sos-mono"} style={{ width: "26px", flexShrink: "0", fontSize: "12px", color: "#98a2b3" }}>
+{n?.code}
+</span>
+{" "}
+<span style={{ flex: "1", minWidth: "0", fontSize: "15px", color: "#d0d5dd" }}>
+{n?.label}
+</span>
+{" "}
+<span style={{ fontSize: "17px", fontWeight: "600", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+{n?.value}
+</span>
+{" "}
+<span style={{ width: "110px", textAlign: "right", fontSize: "13px", color: n?.dColor, fontVariantNumeric: "tabular-nums" }}>
+{n?.delta}
+</span>
+{" "}
+</a>
+{" "}
+</React.Fragment>))}
+{" "}
+</div>
+{" "}
+</div>
+{" "}
+</div>
+{" "}
+</>) : null}
+{" "}
 {v?.hasSug ? (<>
 {" "}
 <div style={{ position: "absolute", inset: "0", zIndex: "20", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -928,8 +925,13 @@ export default function HomeView(props) {
 </path>
 </svg>
 {"Seller OS suggests a priority change "}
+{v?.sg?.isSample ? (<>
 <span style={{ fontSize: "12px", fontWeight: "500", color: "#fec84b", border: "1px solid rgba(254,200,75,0.4)", borderRadius: "999px", padding: "2px 10px", marginLeft: "6px" }}>
 {"Sample evidence"}
+</span>
+</>) : null}
+<span style={{ marginLeft: "6px" }}>
+{v?.sg?.ofLabel}
 </span>
 {" "}
 </div>
@@ -994,12 +996,14 @@ export default function HomeView(props) {
 {" "}
 <div style={{ fontSize: "14px", lineHeight: "20px", color: "#d0d5dd" }}>
 {v?.sg?.dirText}
+{v?.sg?.hasEst ? (<>
 <br  />
 <span style={{ color: "#98a2b3" }}>
 {"Estimated impact: "}
 {v?.sg?.est}
 {" extra sales a month per person-week"}
 </span>
+</>) : null}
 </div>
 {" "}
 </div>
@@ -1054,6 +1058,14 @@ export default function HomeView(props) {
 {"(new tab)"}
 </span>
 </a>
+{" "}
+{v?.sg?.hasNext ? (<>
+{" "}
+<button className={"sos-close"} onClick={v?.nextSug} style={{ height: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
+{"Next \u2192"}
+</button>
+{" "}
+</>) : null}
 {" "}
 {v?.sg?.open ? (<>
 {" "}
@@ -1317,7 +1329,7 @@ export default function HomeView(props) {
 {" "}
 </>) : null}
 {" "}
-<a href={"/wall"} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 16px", borderRadius: "8px", border: "1px solid #3ec099", color: "#fcfcfd", fontSize: "14px", fontWeight: "500", textDecoration: "none" }}>
+<a href={v?.md?.viewHref} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 16px", borderRadius: "8px", border: "1px solid #3ec099", color: "#fcfcfd", fontSize: "14px", fontWeight: "500", textDecoration: "none" }}>
 {"Open "}
 {v?.md?.tag}
 {" on the dashboard"}
