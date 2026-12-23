@@ -30,6 +30,7 @@ function statusOf(snap) {
 
 function alertsOf(snap) {
   if (!snap) return {};
+  if (snap.flags) return snap.flags; // same flags as the wall tabs (lib/snapshot.js)
   const pd = snap.pipedrive;
   return {
     m1: !!(snap.posthog && snap.posthog.alerts && snap.posthog.alerts.length),
