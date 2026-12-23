@@ -12,7 +12,32 @@
 <x-dc>
 <helmet>
 <style>
-html body{margin:0;padding:0;background:#101828}
+html body{margin:0;padding:0;background:#fcfcfd}
+.sos-light{
+  --green:#3ec099;--green-700:#37a987;--green-900:#236c56;--green-300:#a3e1ce;--green-50:#e0f5ef;--green-25:#f0faf7;
+  --bg:#fcfcfd;--text:#101828;--text-strong2:#344054;--text-2:#475467;--text-3:#667085;--line:#eaecf0;--gray-400:#98a2b3;--gray-300:#d0d5dd;
+  --warn:#b54708;--warn-dot:#f79009;--bad:#d92d20;
+  /* Calm glass (recommended): whiter, less see-through, less blur, softer colour shapes kept to the edges */
+  --glass:rgb(255 255 255 / 0.74);--glass-blur:blur(24px) saturate(140%);--glass-border:#d0d5dd;
+  --glass-shadow:inset 0 1px 0 rgb(255 255 255 / 0.9),0 1px 3px rgb(16 24 40 / 0.04),0 12px 32px rgb(16 24 40 / 0.06);
+  --tile:rgb(255 255 255 / 0.7);--scrim:rgb(16 24 40 / 0.28);
+  --blobs:
+    radial-gradient(calc(1920px*0.34) calc(1920px*0.34) at 0% 0%, rgb(163 225 206 / 0.55), transparent 62%),
+    radial-gradient(calc(1920px*0.30) calc(1920px*0.30) at 100% 8%, rgb(62 192 153 / 0.22), transparent 62%),
+    radial-gradient(calc(1920px*0.30) calc(1920px*0.30) at 85% 105%, rgb(35 108 86 / 0.14), transparent 62%),
+    radial-gradient(calc(1920px*0.28) calc(1920px*0.28) at 5% 100%, rgb(152 162 179 / 0.22), transparent 62%);
+  background:var(--blobs),#fcfcfd !important;color:var(--text);
+}
+.sos-light .sos-mono{color:inherit}
+.sos-light.sos-embedded{background:transparent !important}
+
+/* Dark left nav (Gray 800), so it stands apart from the light page */
+.sos-light .sos-navpanel{
+  --glass:#1d2939;--glass-blur:none;--glass-shadow:none;--glass-border:#1d2939;
+  --text:#fcfcfd;--text-strong2:#d0d5dd;--text-2:#98a2b3;--text-3:#98a2b3;--warn:#fec84b;--line:rgba(208,213,221,0.12);
+}
+.sos-light .sos-navpanel .sos-nav:hover{background:rgba(255,255,255,0.06) !important}
+
 a{color:#d0d5dd}a:hover{color:#3ec099}
 @keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes sosSoft{0%,100%{opacity:1}50%{opacity:.55}}
@@ -26,268 +51,268 @@ a{color:#d0d5dd}a:hover{color:#3ec099}
 @media (prefers-reduced-motion: reduce){.sos-live,.sos-soft,.sos-ring{animation:none}.sos-flow{display:none}}
 </style>
 </helmet>
-<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 40px 56px; position: relative; background: #101828; color: #f2f4f7; font-family: var(--font-sans); display: flex; flex-direction: column; gap: 24px; overflow: hidden">
+<div class="sos-light {{ embCls }}" style="width:1920px; height:1080px; box-sizing:border-box; padding:40px 56px; position:relative; background:transparent; color:var(--text); font-family:var(--font-sans); display:flex; flex-direction:column; gap:24px; overflow:hidden">
 
-<header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 60px; flex-shrink: 0">
-<sc-if value="{{ showHomeBtn }}" hint-placeholder-val="{{ true }}"><a href="Home.dc.html" aria-label="Seller OS, go to Home" title="Back to Home" style="display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit">
-<h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: #fcfcfd; display: flex; align-items: center; gap: 12px"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 60 60" fill="none" stroke-linecap="round"><path d="M5 13 C 27 13, 31 30, 55 30" stroke="#84caff" stroke-width="6"></path><path d="M5 47 C 27 47, 31 30, 55 30" stroke="#a6f4c5" stroke-width="6"></path><path d="M5 30 H 55" stroke="#3ec099" stroke-width="7"></path></svg>Seller OS</h1>
-<div style="font-size: 16px; color: #98a2b3">Aampere · increase conversion rate, from first visit to payout and back</div>
+<header style="display:flex; align-items:center; justify-content:space-between; gap:24px; height:60px; flex-shrink:0">
+<sc-if value="{{ showHomeBtn }}" hint-placeholder-val="{{ true }}"><a href="Home.dc.html" aria-label="Seller OS, go to Home" title="Back to Home" style="display:flex; flex-direction:column; gap:2px; text-decoration:none; color:inherit">
+<h1 style="margin:0; font-size:32px; line-height:1.2; font-weight:600; letter-spacing:-0.02em; color:var(--text); display:flex; align-items:center; gap:12px">Seller OS</h1>
+<div style="font-size:16px; color:var(--text-2)">Aampere · increase conversion rate, from first visit to payout and back</div>
 </a></sc-if>
-<sc-if value="{{ embedded }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: #fcfcfd">{{ headTitle }}</h1><div style="font-size: 16px; color: #98a2b3">Seller journey · increase conversion rate, from first visit to payout and back</div></div></sc-if>
-<div style="font-size: 20px; font-weight: 500; color: #eaecf0; font-variant-numeric: tabular-nums">{{ nowLabel }}</div>
+<sc-if value="{{ embedded }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:2px"><h1 style="margin:0; font-size:32px; line-height:1.2; font-weight:600; letter-spacing:-0.02em; color:var(--text)">{{ headTitle }}</h1><div style="font-size:16px; color:var(--text-2)">Seller journey · increase conversion rate, from first visit to payout and back</div></div></sc-if>
+<div style="font-size:20px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums">{{ nowLabel }}</div>
 </header>
 
-<sc-if value="{{ showHomeBtn }}" hint-placeholder-val="{{ true }}"><div aria-label="Data status" style="position: absolute; right: 56px; bottom: 12px; font-size: 13px; color: #667085">{{ statusLine }}</div></sc-if>
-<nav aria-label="Views" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 48px; flex-shrink: 0">
-<div style="display: flex; gap: 8px; align-items: center">
-<sc-if value="{{ showHomeBtn }}" hint-placeholder-val="{{ true }}"><a href="Home.dc.html" style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 18px; margin-right: 8px; border-radius: 8px; border: 1px solid rgba(208,213,221,0.16); color: #d0d5dd; font-size: 17px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Home</a></sc-if>
+<sc-if value="{{ showHomeBtn }}" hint-placeholder-val="{{ true }}"><div aria-label="Data status" style="position:absolute; right:56px; bottom:12px; font-size:13px; color:var(--text-3)">{{ statusLine }}</div></sc-if>
+<nav aria-label="Views" style="display:flex; align-items:center; justify-content:space-between; gap:16px; height:48px; flex-shrink:0">
+<div style="display:flex; gap:8px; align-items:center">
+<sc-if value="{{ showHomeBtn }}" hint-placeholder-val="{{ true }}"><a href="Home.dc.html" style="height:48px; display:flex; align-items:center; gap:8px; padding:0 18px; margin-right:8px; border-radius:8px; border:1px solid var(--line); color:var(--text-strong2); font-size:17px; font-weight:500; text-decoration:none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Home</a></sc-if>
 <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="6">
-<button onClick="{{ tab.pick }}" aria-label="{{ tab.aria }}" style="position: relative; overflow: hidden; height: 48px; padding: 0 22px; display: flex; align-items: center; gap: 10px; border-radius: 8px; border: 1px solid {{ tab.bd }}; background: {{ tab.bg }}; color: {{ tab.fg }}; font-family: var(--font-sans); font-size: 17px; font-weight: {{ tab.fw }}; cursor: pointer; transition: background 250ms, color 250ms">
-<sc-if value="{{ tab.alert }}" hint-placeholder-val="{{ false }}"><span class="sos-live" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{ tab.dot }}; display: inline-block"></span></sc-if>
-<span>{{ tab.label }}</span><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 3px; width: {{ tab.prog }}%; background: rgba(16,24,40,0.45)"></span></button>
+<button onClick="{{ tab.pick }}" aria-label="{{ tab.aria }}" style="position:relative; overflow:hidden; height:48px; padding:0 22px; display:flex; align-items:center; gap:10px; border-radius:8px; border:1px solid {{ tab.bd }}; background:{{ tab.bg }}; color:{{ tab.fg }}; font-family:var(--font-sans); font-size:17px; font-weight:{{ tab.fw }}; cursor:pointer; transition:background 250ms, color 250ms">
+<sc-if value="{{ tab.alert }}" hint-placeholder-val="{{ false }}"><span class="sos-live" aria-hidden="true" style="width:8px; height:8px; border-radius:999px; background:{{ tab.dot }}; display:inline-block"></span></sc-if>
+<span>{{ tab.label }}</span><span aria-hidden="true" style="position:absolute; left:0; bottom:0; height:3px; width:{{ tab.prog }}%; background:var(--tile)"></span></button>
 </sc-for>
 </div>
-<div style="display: flex; align-items: center; gap: 16px; font-size: 15px; color: #98a2b3">
+<div style="display:flex; align-items:center; gap:16px; font-size:15px; color:var(--text-2)">
 <span>{{ nextLabel }}</span>
-<button onClick="{{ togglePause }}" aria-label="{{ pauseLabel }}" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 8px; border: 1px solid rgba(208,213,221,0.16); background: transparent; color: #d0d5dd; font-family: var(--font-sans); font-size: 15px; cursor: pointer">
+<button onClick="{{ togglePause }}" aria-label="{{ pauseLabel }}" style="height:44px; display:flex; align-items:center; gap:8px; padding:0 16px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--text-strong2); font-family:var(--font-sans); font-size:15px; cursor:pointer">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"></path></svg>{{ pauseLabel }}</button>
 </div>
 </nav>
 
-<main style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<main style="flex:1; min-height:0; display:flex; gap:24px">
 
 <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
-<section aria-label="Seller river" style="flex: 1; min-width: 0; background: #1d2939; border-radius: 8px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<div style="position: relative; width: 1276px; height: 700px; flex-shrink: 0; margin-top: 24px">
-<svg role="img" aria-label="Sellers flowing from three arrival paths to payout, with drop-offs peeling away and sellers who skip M2 collecting in a Sell-In-Future pool and an abandoned pool" width="1276" height="700" viewBox="0 0 1276 700" style="position: absolute; left: 0; top: 0; display: block">
+<section aria-label="Seller river" style="flex:1; min-width:0; background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); outline: 1px solid var(--glass-border); outline-offset: -1px; border-radius:8px; padding:24px; box-sizing:border-box; display:flex; flex-direction:column; gap:12px">
+<div style="position:relative; width:1276px; height:700px; flex-shrink:0; margin-top:24px">
+<svg role="img" aria-label="Sellers flowing from three arrival paths to payout, with drop-offs peeling away and sellers who skip M2 collecting in a Sell-In-Future pool and an abandoned pool" width="1276" height="700" viewBox="0 0 1276 700" style="position:absolute; left:0; top:0; display:block">
 <sc-for list="{{ rBands }}" as="bd" hint-placeholder-count="12">
 <path class="{{ bd.cls }}" d="{{ bd.d }}" fill="{{ bd.fill }}"></path>
 </sc-for>
 <sc-for list="{{ rPools }}" as="pl" hint-placeholder-count="2">
-<rect x="{{ pl.x }}" y="520" width="{{ pl.w }}" height="170" rx="12" fill="rgba(46,144,250,0.08)" stroke="rgba(46,144,250,0.45)" stroke-width="1.5"></rect>
-<rect x="{{ pl.x1 }}" y="{{ pl.waterTop }}" width="{{ pl.w2 }}" height="{{ pl.waterH }}" rx="10" fill="rgba(46,144,250,0.26)"></rect>
-<line class="sos-soft" x1="{{ pl.x1 }}" y1="{{ pl.waterTop }}" x2="{{ pl.x2 }}" y2="{{ pl.waterTop }}" stroke="#2e90fa" stroke-width="2"></line>
-<path d="{{ pl.ret }}" fill="none" stroke="#2e90fa" stroke-width="2.5" stroke-linecap="round" opacity="0.85"></path>
+<rect x="{{ pl.x }}" y="520" width="{{ pl.w }}" height="170" rx="12" fill="rgba(35,108,86,0.08)" stroke="rgba(35,108,86,0.45)" stroke-width="1.5"></rect>
+<rect x="{{ pl.x1 }}" y="{{ pl.waterTop }}" width="{{ pl.w2 }}" height="{{ pl.waterH }}" rx="10" fill="rgba(35,108,86,0.26)"></rect>
+<line class="sos-soft" x1="{{ pl.x1 }}" y1="{{ pl.waterTop }}" x2="{{ pl.x2 }}" y2="{{ pl.waterTop }}" stroke="var(--green-900)" stroke-width="2"></line>
+<path d="{{ pl.ret }}" fill="none" stroke="var(--green-900)" stroke-width="2.5" stroke-linecap="round" opacity="0.85"></path>
 </sc-for>
 <sc-for list="{{ rRiver }}" as="rv" hint-placeholder-count="9">
 <rect x="{{ rv.x }}" y="{{ rv.y }}" width="{{ rv.w }}" height="{{ rv.h }}" fill="{{ rv.fill }}"></rect>
 </sc-for>
 <sc-for list="{{ rNodes }}" as="nd" hint-placeholder-count="9">
-<rect x="{{ nd.x }}" y="110" width="10" height="{{ nd.h }}" rx="2" fill="#f2f4f7"></rect>
+<rect x="{{ nd.x }}" y="110" width="10" height="{{ nd.h }}" rx="2" fill="#344054" fill-opacity="0.55"></rect>
 </sc-for>
 <sc-for list="{{ rTribs }}" as="tb" hint-placeholder-count="2">
-<rect x="165" y="{{ tb.barY }}" width="10" height="{{ tb.barH }}" rx="2" fill="#f2f4f7"></rect>
+<rect x="165" y="{{ tb.barY }}" width="10" height="{{ tb.barH }}" rx="2" fill="#344054" fill-opacity="0.55"></rect>
 </sc-for>
 </svg>
 <sc-for list="{{ particles }}" as="pt" hint-placeholder-count="30">
-<div class="sos-flow" aria-hidden="true" style="offset-path: path('{{ pt.d }}'); animation-duration: {{ pt.dur }}s; animation-delay: {{ pt.delay }}s; width: {{ pt.size }}px; height: {{ pt.size }}px; background: {{ pt.color }}"></div>
+<div class="sos-flow" aria-hidden="true" style="offset-path:path('{{ pt.d }}'); animation-duration:{{ pt.dur }}s; animation-delay:{{ pt.delay }}s; width:{{ pt.size }}px; height:{{ pt.size }}px; background:{{ pt.color }}"></div>
 </sc-for>
 <sc-for list="{{ rNodes }}" as="nd" hint-placeholder-count="9">
-<div style="position: absolute; left: {{ nd.lx }}px; top: 12px; width: 124px; height: 92px; display: flex; flex-direction: column; justify-content: flex-end; align-items: {{ nd.align }}; text-align: {{ nd.talign }}; gap: 2px">
-<span style="font-size: 13px; line-height: 1.3; color: #98a2b3">{{ nd.label }}</span>
-<span style="font-size: 22px; font-weight: 600; color: {{ nd.numColor }}; font-variant-numeric: tabular-nums">{{ nd.nLabel }}</span>
-<span style="font-size: 12px; font-style: italic; color: #98a2b3">{{ nd.note }}</span>
+<div style="position:absolute; left:{{ nd.lx }}px; top:12px; width:124px; height:92px; display:flex; flex-direction:column; justify-content:flex-end; align-items:{{ nd.align }}; text-align:{{ nd.talign }}; gap:2px">
+<span style="font-size:13px; line-height:1.3; color:var(--text-2)">{{ nd.label }}</span>
+<span style="font-size:22px; font-weight:600; color:{{ nd.numColor }}; font-variant-numeric:tabular-nums">{{ nd.nLabel }}</span>
+<span style="font-size:12px; font-style:italic; color:var(--text-2)">{{ nd.note }}</span>
 </div>
 </sc-for>
 <sc-for list="{{ rDropLabels }}" as="dl" hint-placeholder-count="7">
-<div style="position: absolute; left: {{ dl.x }}px; top: {{ dl.y }}px; display: flex; flex-direction: column; gap: 1px">
-<span style="font-size: 13px; color: {{ dl.color }}; white-space: nowrap">{{ dl.label }}</span>
-<span style="font-size: 15px; font-weight: 600; color: {{ dl.numColor }}; font-variant-numeric: tabular-nums">{{ dl.n }}</span>
+<div style="position:absolute; left:{{ dl.x }}px; top:{{ dl.y }}px; display:flex; flex-direction:column; gap:1px">
+<span style="font-size:13px; color:{{ dl.color }}; white-space:nowrap">{{ dl.label }}</span>
+<span style="font-size:15px; font-weight:600; color:{{ dl.numColor }}; font-variant-numeric:tabular-nums">{{ dl.n }}</span>
 </div>
 </sc-for>
 <sc-for list="{{ rTribs }}" as="tb" hint-placeholder-count="2">
-<div style="position: absolute; left: 0; top: {{ tb.ly }}px; width: 158px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 1px">
-<span style="font-size: 13px; color: #98a2b3; white-space: nowrap">{{ tb.label }}</span>
-<span style="font-size: 15px; font-weight: 600; color: #d0d5dd; font-variant-numeric: tabular-nums">{{ tb.n }}</span>
+<div style="position:absolute; left:0; top:{{ tb.ly }}px; width:158px; display:flex; flex-direction:column; align-items:flex-end; text-align:right; gap:1px">
+<span style="font-size:13px; color:var(--text-2); white-space:nowrap">{{ tb.label }}</span>
+<span style="font-size:15px; font-weight:600; color:var(--text-strong2); font-variant-numeric:tabular-nums">{{ tb.n }}</span>
 </div>
 </sc-for>
 <sc-for list="{{ rPools }}" as="pl" hint-placeholder-count="2">
-<div style="position: absolute; left: {{ pl.retX }}px; top: 528px; font-size: 13px; color: #84caff; white-space: nowrap">{{ pl.retLabel }}</div>
-<div style="position: absolute; left: {{ pl.tx }}px; top: {{ pl.titleY }}px; width: {{ pl.tw }}px; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 15px; font-weight: 600; color: #fcfcfd">{{ pl.title }}</span>
-<span style="font-size: 13px; line-height: 1.35; color: #d0d5dd">{{ pl.l2 }}</span>
-<span style="font-size: 13px; line-height: 1.35; color: #d0d5dd">{{ pl.l3 }}</span>
+<div style="position:absolute; left:{{ pl.retX }}px; top:528px; font-size:13px; color:var(--green-900); white-space:nowrap">{{ pl.retLabel }}</div>
+<div style="position:absolute; left:{{ pl.tx }}px; top:{{ pl.titleY }}px; width:{{ pl.tw }}px; display:flex; flex-direction:column; gap:2px">
+<span style="font-size:15px; font-weight:600; color:var(--text)">{{ pl.title }}</span>
+<span style="font-size:13px; line-height:1.35; color:var(--text-strong2)">{{ pl.l2 }}</span>
+<span style="font-size:13px; line-height:1.35; color:var(--text-strong2)">{{ pl.l3 }}</span>
 </div>
 </sc-for>
 </div>
-<div style="margin-top: auto; display: flex; align-items: center; gap: 24px; padding-top: 12px; border-top: 1px solid rgba(208,213,221,0.10); font-size: 13px; color: #98a2b3">
-<span style="font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase">{{ riverCap }}</span>
-<span style="margin-left: auto">{{ riverNote }}</span>
+<div style="margin-top:auto; display:flex; align-items:center; gap:24px; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--text-2)">
+<span style="font-weight:500; letter-spacing:0.06em; text-transform:uppercase">{{ riverCap }}</span>
+<span style="margin-left:auto">{{ riverNote }}</span>
 </div>
 </section>
 </sc-if>
 
 <sc-if value="{{ isArrival }}" hint-placeholder-val="{{ false }}">
-<section aria-label="How sellers arrive" style="flex: 1; min-width: 0; background: #1d2939; border-radius: 8px; padding: 28px 32px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 44px; flex-shrink: 0">
-<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 22px; font-weight: 600; color: #fcfcfd">1 · How sellers arrive</span><span style="font-size: 14px; color: #98a2b3">unique persons, this week · bars: 9 weeks</span></div>
-<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 13px; color: #98a2b3; margin-right: 4px">Split by</span>
+<section aria-label="How sellers arrive" style="flex:1; min-width:0; background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); outline: 1px solid var(--glass-border); outline-offset: -1px; border-radius:8px; padding:28px 32px 20px; box-sizing:border-box; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:16px; height:44px; flex-shrink:0">
+<div style="display:flex; align-items:baseline; gap:12px"><span style="font-size:22px; font-weight:600; color:var(--text)">1 · How sellers arrive</span><span style="font-size:14px; color:var(--text-2)">unique persons, this week · bars: 9 weeks</span></div>
+<div style="display:flex; align-items:center; gap:8px"><span style="font-size:13px; color:var(--text-2); margin-right:4px">Split by</span>
 <sc-for list="{{ splitChips }}" as="ch" hint-placeholder-count="3">
-<button onClick="{{ ch.pick }}" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{ ch.bd }}; background: {{ ch.bg }}; color: {{ ch.fg }}; font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer">{{ ch.label }}</button>
+<button onClick="{{ ch.pick }}" style="height:36px; padding:0 14px; border-radius:8px; border:1px solid {{ ch.bd }}; background:{{ ch.bg }}; color:{{ ch.fg }}; font-family:var(--font-sans); font-size:14px; font-weight:500; cursor:pointer">{{ ch.label }}</button>
 </sc-for>
 </div>
 </div>
-<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="flex:1; min-height:0; display:flex; flex-direction:column">
 <sc-for list="{{ lanes }}" as="ln" hint-placeholder-count="3">
-<div style="flex: 1; min-height: 0; display: flex; align-items: center; gap: 32px; border-top: 1px solid rgba(208,213,221,0.10)">
-<div style="width: 270px; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px">
-<span style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #3ec099; border: 1px solid rgba(62,192,153,0.5); border-radius: 999px; padding: 2px 10px">{{ ln.code }}</span>
-<span style="font-size: 20px; font-weight: 600; line-height: 1.3; color: #fcfcfd">{{ ln.name }}</span>
-<span style="font-size: 14px; line-height: 1.4; color: #98a2b3">{{ ln.desc }}</span>
+<div style="flex:1; min-height:0; display:flex; align-items:center; gap:32px; border-top:1px solid var(--line)">
+<div style="width:270px; flex-shrink:0; display:flex; flex-direction:column; gap:6px">
+<span style="align-self:flex-start; font-size:13px; font-weight:600; color:#3ec099; border:1px solid rgba(62,192,153,0.5); border-radius:999px; padding:2px 10px">{{ ln.code }}</span>
+<span style="font-size:20px; font-weight:600; line-height:1.3; color:var(--text)">{{ ln.name }}</span>
+<span style="font-size:14px; line-height:1.4; color:var(--text-2)">{{ ln.desc }}</span>
 </div>
-<div style="flex: 1; min-width: 0; display: flex; align-items: center">
+<div style="flex:1; min-width:0; display:flex; align-items:center">
 <sc-for list="{{ ln.steps }}" as="sp" hint-placeholder-count="3">
-<sc-if value="{{ sp.hasArrow }}" hint-placeholder-val="{{ false }}"><div style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #d0d5dd">{{ sp.rate }}</span><span aria-hidden="true" style="font-size: 18px; color: #98a2b3">→</span></div></sc-if>
-<sc-if value="{{ sp.hasGap }}" hint-placeholder-val="{{ false }}"><div style="width: 28px; flex-shrink: 0"></div></sc-if>
-<div style="width: 104px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; opacity: {{ sp.op }}">
-<span style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ sp.n }}</span>
-<span style="font-size: 13px; line-height: 1.3; color: #d0d5dd">{{ sp.label }}</span>
-<span style="font-size: 12px; font-style: italic; color: #98a2b3">{{ sp.note }}</span>
+<sc-if value="{{ sp.hasArrow }}" hint-placeholder-val="{{ false }}"><div style="width:52px; flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:2px"><span style="font-size:13px; font-weight:600; color:var(--text-strong2)">{{ sp.rate }}</span><span aria-hidden="true" style="font-size:18px; color:var(--text-2)">→</span></div></sc-if>
+<sc-if value="{{ sp.hasGap }}" hint-placeholder-val="{{ false }}"><div style="width:28px; flex-shrink:0"></div></sc-if>
+<div style="width:104px; flex-shrink:0; display:flex; flex-direction:column; gap:4px; opacity:{{ sp.op }}">
+<span style="font-size:26px; font-weight:600; letter-spacing:-0.02em; color:var(--text); font-variant-numeric:tabular-nums">{{ sp.n }}</span>
+<span style="font-size:13px; line-height:1.3; color:var(--text-strong2)">{{ sp.label }}</span>
+<span style="font-size:12px; font-style:italic; color:var(--text-2)">{{ sp.note }}</span>
 </div>
 </sc-for>
 </div>
-<div style="width: 340px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px">
-<div style="height: 120px; display: flex; align-items: flex-end; gap: 4px">
+<div style="width:340px; flex-shrink:0; display:flex; flex-direction:column; gap:8px">
+<div style="height:120px; display:flex; align-items:flex-end; gap:4px">
 <sc-for list="{{ ln.weeks }}" as="wk" hint-placeholder-count="9">
-<div style="flex: 1; min-width: 0; height: {{ wk.h }}%; box-sizing: border-box; border: {{ wk.border }}; border-radius: 2px; display: flex; flex-direction: column; justify-content: flex-end; transition: height 400ms">
-<div class="{{ wk.cls }}" style="height: {{ wk.fill }}%; opacity: {{ wk.op }}; border-radius: 1px; overflow: hidden; display: flex; flex-direction: column-reverse">
+<div style="flex:1; min-width:0; height:{{ wk.h }}%; box-sizing:border-box; border:{{ wk.border }}; border-radius:2px; display:flex; flex-direction:column; justify-content:flex-end; transition:height 400ms">
+<div class="{{ wk.cls }}" style="height:{{ wk.fill }}%; opacity:{{ wk.op }}; border-radius:1px; overflow:hidden; display:flex; flex-direction:column-reverse">
 <sc-for list="{{ wk.segs }}" as="seg" hint-placeholder-count="3">
-<div style="height: {{ seg.pct }}%; background: {{ seg.color }}; transition: height 400ms"></div>
+<div style="height:{{ seg.pct }}%; background:{{ seg.color }}; transition:height 400ms"></div>
 </sc-for>
 </div>
 </div>
 </sc-for>
 </div>
-<span style="font-size: 13px; color: #98a2b3">{{ ln.cap }}</span>
+<span style="font-size:13px; color:var(--text-2)">{{ ln.cap }}</span>
 </div>
 </div>
 </sc-for>
 </div>
-<div style="display: flex; align-items: center; gap: 24px; padding-top: 14px; border-top: 1px solid rgba(208,213,221,0.10); font-size: 15px; color: #d0d5dd">
-<span style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #98a2b3">{{ legendTitle }}</span>
+<div style="display:flex; align-items:center; gap:24px; padding-top:14px; border-top:1px solid var(--line); font-size:15px; color:var(--text-strong2)">
+<span style="font-size:13px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2)">{{ legendTitle }}</span>
 <sc-for list="{{ legend }}" as="lg" hint-placeholder-count="4">
-<div style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{ lg.color }}; display: inline-block"></span>{{ lg.name }}</div>
+<div style="display:flex; align-items:center; gap:8px"><span style="width:12px; height:12px; border-radius:3px; background:{{ lg.color }}; display:inline-block"></span>{{ lg.name }}</div>
 </sc-for>
-<div style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #98a2b3"><span aria-hidden="true" style="width: 10px; height: 16px; box-sizing: border-box; border: 1.5px dashed rgba(208,213,221,0.7); border-radius: 2px; display: inline-block"></span><span>1 bar = 1 week · dashed = this week, outline at current pace</span></div>
+<div style="margin-left:auto; display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-2)"><span aria-hidden="true" style="width:10px; height:16px; box-sizing:border-box; border:1.5px dashed var(--line); border-radius:2px; display:inline-block"></span><span>1 bar = 1 week · dashed = this week, outline at current pace</span></div>
 </div>
 </section>
 </sc-if>
 
 <sc-if value="{{ isSteps }}" hint-placeholder-val="{{ false }}">
-<section aria-label="{{ stepsTitle }}" style="flex: 1; min-width: 0; background: #1d2939; border-radius: 8px; padding: 28px 32px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 44px; flex-shrink: 0">
-<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 22px; font-weight: 600; color: #fcfcfd">{{ stepsTitle }}</span><span style="font-size: 14px; color: #98a2b3">{{ stepsCap }}</span></div>
-<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 13px; color: #98a2b3; margin-right: 4px">Split by</span>
+<section aria-label="{{ stepsTitle }}" style="flex:1; min-width:0; background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); outline: 1px solid var(--glass-border); outline-offset: -1px; border-radius:8px; padding:28px 32px 20px; box-sizing:border-box; display:flex; flex-direction:column; gap:10px">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:16px; height:44px; flex-shrink:0">
+<div style="display:flex; align-items:baseline; gap:12px"><span style="font-size:22px; font-weight:600; color:var(--text)">{{ stepsTitle }}</span><span style="font-size:14px; color:var(--text-2)">{{ stepsCap }}</span></div>
+<div style="display:flex; align-items:center; gap:8px"><span style="font-size:13px; color:var(--text-2); margin-right:4px">Split by</span>
 <sc-for list="{{ splitChips }}" as="ch" hint-placeholder-count="3">
-<button onClick="{{ ch.pick }}" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{ ch.bd }}; background: {{ ch.bg }}; color: {{ ch.fg }}; font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer">{{ ch.label }}</button>
+<button onClick="{{ ch.pick }}" style="height:36px; padding:0 14px; border-radius:8px; border:1px solid {{ ch.bd }}; background:{{ ch.bg }}; color:{{ ch.fg }}; font-family:var(--font-sans); font-size:14px; font-weight:500; cursor:pointer">{{ ch.label }}</button>
 </sc-for>
 </div>
 </div>
-<div style="display: flex; align-items: center; gap: 16px; height: 24px; flex-shrink: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #98a2b3">
-<span style="width: 270px">Step</span><span style="width: 90px; text-align: right">Sellers</span><span style="flex: 1">{{ barHead }}</span><span style="width: 96px; text-align: right">Lost here</span><span style="width: 330px">{{ lossHead }}</span>
+<div style="display:flex; align-items:center; gap:16px; height:24px; flex-shrink:0; font-size:12px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2)">
+<span style="width:270px">Step</span><span style="width:90px; text-align:right">Sellers</span><span style="flex:1">{{ barHead }}</span><span style="width:96px; text-align:right">Lost here</span><span style="width:330px">{{ lossHead }}</span>
 </div>
-<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="flex:1; min-height:0; display:flex; flex-direction:column">
 <sc-for list="{{ stepRows }}" as="sr" hint-placeholder-count="8">
-<div style="flex: 1; min-height: 0; display: flex; align-items: center; gap: 16px; border-top: 1px solid rgba(208,213,221,0.08)">
-<div style="width: 270px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px">
-<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 500; color: {{ sr.nameColor }}">{{ sr.name }}</span><span style="font-size: 12px; font-weight: 600; color: #3ec099">{{ sr.tag }}</span></div>
-<span class="sos-mono" style="font-size: 12px; color: #98a2b3">{{ sr.event }}</span>
+<div style="flex:1; min-height:0; display:flex; align-items:center; gap:16px; border-top:1px solid var(--line)">
+<div style="width:270px; flex-shrink:0; display:flex; flex-direction:column; gap:2px">
+<div style="display:flex; align-items:center; gap:8px"><span style="font-size:16px; font-weight:500; color:{{ sr.nameColor }}">{{ sr.name }}</span><span style="font-size:12px; font-weight:600; color:#3ec099">{{ sr.tag }}</span></div>
+<span class="sos-mono" style="font-size:12px; color:var(--text-2)">{{ sr.event }}</span>
 </div>
-<div style="width: 90px; flex-shrink: 0; text-align: right; font-size: 20px; font-weight: 600; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ sr.nLabel }}</div>
-<div style="flex: 1; min-width: 0; height: 22px; display: flex; align-items: center">
-<div class="{{ sr.cls }}" style="width: {{ sr.w }}%; height: 22px; border-radius: 4px; overflow: hidden; display: flex; transition: width 400ms">
+<div style="width:90px; flex-shrink:0; text-align:right; font-size:20px; font-weight:600; color:var(--text); font-variant-numeric:tabular-nums">{{ sr.nLabel }}</div>
+<div style="flex:1; min-width:0; height:22px; display:flex; align-items:center">
+<div class="{{ sr.cls }}" style="width:{{ sr.w }}%; height:22px; border-radius:4px; overflow:hidden; display:flex; transition:width 400ms">
 <sc-for list="{{ sr.segs }}" as="sg" hint-placeholder-count="3">
-<div style="width: {{ sg.pct }}%; background: {{ sg.color }}; transition: width 400ms"></div>
+<div style="width:{{ sg.pct }}%; background:{{ sg.color }}; transition:width 400ms"></div>
 </sc-for>
 </div>
 </div>
-<div style="width: 96px; flex-shrink: 0; text-align: right; font-size: 18px; font-weight: 600; color: {{ sr.lossColor }}; font-variant-numeric: tabular-nums">{{ sr.loss }}</div>
-<div style="width: 330px; flex-shrink: 0; display: flex; gap: 14px; font-size: 13px; color: #d0d5dd">
+<div style="width:96px; flex-shrink:0; text-align:right; font-size:18px; font-weight:600; color:{{ sr.lossColor }}; font-variant-numeric:tabular-nums">{{ sr.loss }}</div>
+<div style="width:330px; flex-shrink:0; display:flex; gap:14px; font-size:13px; color:var(--text-strong2)">
 <sc-for list="{{ sr.segLoss }}" as="sl" hint-placeholder-count="3">
-<span style="display: flex; align-items: center; gap: 5px; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{ sl.color }}; display: inline-block"></span>{{ sl.name }}<span style="font-weight: {{ sl.weight }}; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ sl.v }}</span></span>
+<span style="display:flex; align-items:center; gap:5px; white-space:nowrap"><span style="width:8px; height:8px; border-radius:999px; background:{{ sl.color }}; display:inline-block"></span>{{ sl.name }}<span style="font-weight:{{ sl.weight }}; color:var(--text); font-variant-numeric:tabular-nums">{{ sl.v }}</span></span>
 </sc-for>
 </div>
 </div>
 </sc-for>
 </div>
-<div style="display: flex; align-items: center; gap: 24px; padding-top: 14px; border-top: 1px solid rgba(208,213,221,0.10); font-size: 15px; color: #d0d5dd">
-<span style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #98a2b3">{{ legendTitle }}</span>
+<div style="display:flex; align-items:center; gap:24px; padding-top:14px; border-top:1px solid var(--line); font-size:15px; color:var(--text-strong2)">
+<span style="font-size:13px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2)">{{ legendTitle }}</span>
 <sc-for list="{{ legend }}" as="lg" hint-placeholder-count="4">
-<div style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{ lg.color }}; display: inline-block"></span>{{ lg.name }}</div>
+<div style="display:flex; align-items:center; gap:8px"><span style="width:12px; height:12px; border-radius:3px; background:{{ lg.color }}; display:inline-block"></span>{{ lg.name }}</div>
 </sc-for>
-<span style="margin-left: auto; font-size: 13px; color: #98a2b3">{{ stepsNote }}</span>
+<span style="margin-left:auto; font-size:13px; color:var(--text-2)">{{ stepsNote }}</span>
 </div>
 </section>
 </sc-if>
 
 <sc-if value="{{ isBack }}" hint-placeholder-val="{{ false }}">
-<section aria-label="Bring sellers back" style="flex: 1; min-width: 0; background: #1d2939; border-radius: 8px; padding: 28px 32px 24px; box-sizing: border-box; display: flex; gap: 32px">
+<section aria-label="Bring sellers back" style="flex:1; min-width:0; background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); outline: 1px solid var(--glass-border); outline-offset: -1px; border-radius:8px; padding:28px 32px 24px; box-sizing:border-box; display:flex; gap:32px">
 
-<div style="width: 470px; flex-shrink: 0; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #84caff; border: 1px solid rgba(132,202,255,0.5); border-radius: 999px; padding: 2px 10px">3a</span>
-<span style="font-size: 22px; font-weight: 600; color: #fcfcfd">Sell-In-Future (SIF)</span>
-<span style="font-size: 14px; line-height: 1.4; color: #98a2b3">Sellers who chose to sell later and gave a planned sell date</span>
+<div style="width:470px; flex-shrink:0; display:flex; flex-direction:column; gap:22px">
+<div style="display:flex; flex-direction:column; gap:6px">
+<span style="align-self:flex-start; font-size:13px; font-weight:600; color:var(--green-900); border:1px solid rgba(35,108,86,0.5); border-radius:999px; padding:2px 10px">3a</span>
+<span style="font-size:22px; font-weight:600; color:var(--text)">Sell-In-Future (SIF)</span>
+<span style="font-size:14px; line-height:1.4; color:var(--text-2)">Sellers who chose to sell later and gave a planned sell date</span>
 </div>
-<div style="display: flex; gap: 24px">
+<div style="display:flex; gap:24px">
 <sc-for list="{{ sifStats }}" as="ss" hint-placeholder-count="3">
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 32px; font-weight: 600; letter-spacing: -0.02em; color: {{ ss.color }}; font-variant-numeric: tabular-nums">{{ ss.n }}</span>
-<span style="font-size: 14px; line-height: 1.35; color: #d0d5dd">{{ ss.label }}</span>
-<span style="font-size: 12px; font-style: italic; color: #98a2b3">{{ ss.note }}</span>
+<div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px">
+<span style="font-size:32px; font-weight:600; letter-spacing:-0.02em; color:{{ ss.color }}; font-variant-numeric:tabular-nums">{{ ss.n }}</span>
+<span style="font-size:14px; line-height:1.35; color:var(--text-strong2)">{{ ss.label }}</span>
+<span style="font-size:12px; font-style:italic; color:var(--text-2)">{{ ss.note }}</span>
 </div>
 </sc-for>
 </div>
-<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid rgba(208,213,221,0.10)">
-<span style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #98a2b3">{{ sifHistTitle }}</span>
-<div style="flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 8px">
+<div style="flex:1; min-height:0; display:flex; flex-direction:column; gap:10px; padding-top:18px; border-top:1px solid var(--line)">
+<span style="font-size:13px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2)">{{ sifHistTitle }}</span>
+<div style="flex:1; min-height:0; display:flex; align-items:flex-end; gap:8px">
 <sc-for list="{{ sifHist }}" as="hb" hint-placeholder-count="12">
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-<span style="font-size: 12px; color: #d0d5dd; font-variant-numeric: tabular-nums">{{ hb.n }}</span>
-<div style="width: 100%; height: {{ hb.h }}px; border-radius: 3px 3px 0 0; background: #84caff"></div>
-<span style="font-size: 12px; color: #98a2b3">{{ hb.m }}</span>
+<div style="flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px">
+<span style="font-size:12px; color:var(--text-strong2); font-variant-numeric:tabular-nums">{{ hb.n }}</span>
+<div style="width:100%; height:{{ hb.h }}px; border-radius:3px 3px 0 0; background:var(--green-900)"></div>
+<span style="font-size:12px; color:var(--text-2)">{{ hb.m }}</span>
 </div>
 </sc-for>
 </div>
-<span class="sos-mono" style="font-size: 12px; color: #98a2b3">PostHog · sell_when_date on valuation_remind_later</span>
+<span class="sos-mono" style="font-size:12px; color:var(--text-2)">PostHog · sell_when_date on valuation_remind_later</span>
 </div>
 </div>
 
-<div aria-hidden="true" style="width: 1px; flex-shrink: 0; background: rgba(208,213,221,0.10)"></div>
+<div aria-hidden="true" style="width:1px; flex-shrink:0; background:rgba(16,24,40,0.07)"></div>
 
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #84caff; border: 1px solid rgba(132,202,255,0.5); border-radius: 999px; padding: 2px 10px">3b</span>
-<span style="font-size: 22px; font-weight: 600; color: #fcfcfd">Abandoned · general retention pool</span>
-<span style="font-size: 14px; line-height: 1.4; color: #98a2b3">Sellers who leave without a plan. Generic reminder emails for now.</span>
+<div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:22px">
+<div style="display:flex; flex-direction:column; gap:6px">
+<span style="align-self:flex-start; font-size:13px; font-weight:600; color:var(--green-900); border:1px solid rgba(35,108,86,0.5); border-radius:999px; padding:2px 10px">3b</span>
+<span style="font-size:22px; font-weight:600; color:var(--text)">Abandoned · general retention pool</span>
+<span style="font-size:14px; line-height:1.4; color:var(--text-2)">Sellers who leave without a plan. Generic reminder emails for now.</span>
 </div>
-<div style="display: flex; align-items: center; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 13px; color: #98a2b3">{{ pool24Label }}</span>
-<span style="font-size: 32px; font-weight: 600; letter-spacing: -0.02em; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ pool24 }}</span>
-<span style="font-size: 12px; color: #98a2b3">no M2 24 hours after the valuation</span>
+<div style="display:flex; align-items:center; gap:24px">
+<div style="display:flex; flex-direction:column; gap:4px">
+<span style="font-size:13px; color:var(--text-2)">{{ pool24Label }}</span>
+<span style="font-size:32px; font-weight:600; letter-spacing:-0.02em; color:var(--text); font-variant-numeric:tabular-nums">{{ pool24 }}</span>
+<span style="font-size:12px; color:var(--text-2)">no M2 24 hours after the valuation</span>
 </div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 8px"><span style="font-size: 13px; color: #6ce9a6; white-space: nowrap">{{ poolMid }}</span><span aria-hidden="true" style="font-size: 22px; color: #98a2b3">→</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 13px; color: #98a2b3">7-day pool · PostHog</span>
-<span style="font-size: 32px; font-weight: 600; letter-spacing: -0.02em; color: #84caff; font-variant-numeric: tabular-nums">{{ pool7 }}</span>
-<span style="font-size: 12px; color: #98a2b3">the base for Key Metric 2</span>
+<div style="display:flex; flex-direction:column; align-items:center; gap:2px; padding:0 8px"><span style="font-size:13px; color:var(--green-900); white-space:nowrap">{{ poolMid }}</span><span aria-hidden="true" style="font-size:22px; color:var(--text-2)">→</span></div>
+<div style="display:flex; flex-direction:column; gap:4px">
+<span style="font-size:13px; color:var(--text-2)">7-day pool · PostHog</span>
+<span style="font-size:32px; font-weight:600; letter-spacing:-0.02em; color:var(--green-900); font-variant-numeric:tabular-nums">{{ pool7 }}</span>
+<span style="font-size:12px; color:var(--text-2)">the base for Key Metric 2</span>
 </div>
 </div>
-<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding-top: 18px; border-top: 1px solid rgba(208,213,221,0.10)">
-<span style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #98a2b3; margin-bottom: 4px">Back as the same seller, by cohort month of the 7-day pool</span>
-<div style="display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 13px; color: #98a2b3">
-<span></span><span style="text-align: center">30 days</span><span style="text-align: center">90 days</span><span style="text-align: center">6 months</span><span style="text-align: center; color: #84caff; font-weight: 600">12 months · KM2</span>
+<div style="flex:1; min-height:0; display:flex; flex-direction:column; gap:6px; padding-top:18px; border-top:1px solid var(--line)">
+<span style="font-size:13px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2); margin-bottom:4px">Back as the same seller, by cohort month of the 7-day pool</span>
+<div style="display:grid; grid-template-columns:120px repeat(4, minmax(0, 1fr)); gap:4px; font-size:13px; color:var(--text-2)">
+<span></span><span style="text-align:center">30 days</span><span style="text-align:center">90 days</span><span style="text-align:center">6 months</span><span style="text-align:center; color:var(--green-900); font-weight:600">12 months · KM2</span>
 </div>
 <sc-for list="{{ mosaic }}" as="mr" hint-placeholder-count="12">
-<div style="display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); gap: 4px">
-<span style="font-size: 13px; color: #d0d5dd; display: flex; align-items: center">{{ mr.label }}</span>
+<div style="display:grid; grid-template-columns:120px repeat(4, minmax(0, 1fr)); gap:4px">
+<span style="font-size:13px; color:var(--text-strong2); display:flex; align-items:center">{{ mr.label }}</span>
 <sc-for list="{{ mr.cells }}" as="mc" hint-placeholder-count="4">
-<div style="height: 26px; box-sizing: border-box; border-radius: 4px; background: {{ mc.bg }}; border: {{ mc.border }}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ mc.v }}</div>
+<div style="height:26px; box-sizing:border-box; border-radius:4px; background:{{ mc.bg }}; border:{{ mc.border }}; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:500; color:var(--text); font-variant-numeric:tabular-nums">{{ mc.v }}</div>
 </sc-for>
 </div>
 </sc-for>
-<span style="margin-top: auto; font-size: 13px; color: #98a2b3">Dashed: not old enough yet · reminder email opens and clicks pending (email tool to confirm)</span>
+<span style="margin-top:auto; font-size:13px; color:var(--text-2)">Dashed: not old enough yet · reminder email opens and clicks pending (email tool to confirm)</span>
 </div>
 </div>
 
@@ -295,101 +320,101 @@ a{color:#d0d5dd}a:hover{color:#3ec099}
 </sc-if>
 
 <sc-if value="{{ isSale }}" hint-placeholder-val="{{ false }}">
-<section aria-label="After the forms, to the sale" style="flex: 1; min-width: 0; background: #1d2939; border-radius: 8px; padding: 28px 32px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: baseline; gap: 12px; height: 44px; flex-shrink: 0"><span style="font-size: 22px; font-weight: 600; color: #fcfcfd">4 · After the forms, to the sale</span><span style="font-size: 14px; color: #98a2b3">{{ saleSub }}</span></div>
-<div style="height: 400px; flex-shrink: 0; display: flex; align-items: stretch">
+<section aria-label="After the forms, to the sale" style="flex:1; min-width:0; background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); outline: 1px solid var(--glass-border); outline-offset: -1px; border-radius:8px; padding:28px 32px 20px; box-sizing:border-box; display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; align-items:baseline; gap:12px; height:44px; flex-shrink:0"><span style="font-size:22px; font-weight:600; color:var(--text)">4 · After the forms, to the sale</span><span style="font-size:14px; color:var(--text-2)">{{ saleSub }}</span></div>
+<div style="height:400px; flex-shrink:0; display:flex; align-items:stretch">
 <sc-for list="{{ saleStages }}" as="st" hint-placeholder-count="5">
 <sc-if value="{{ st.hasConn }}" hint-placeholder-val="{{ true }}">
-<div style="width: 48px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; padding-bottom: 56px; opacity: {{ st.op }}">
-<span style="font-size: 13px; font-weight: 600; color: #d0d5dd">{{ st.conv }}</span>
-<div style="width: 48px; height: {{ st.connH }}px; background: rgba(62,192,153,0.32)"></div>
+<div style="width:48px; flex-shrink:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; padding-bottom:56px; opacity:{{ st.op }}">
+<span style="font-size:13px; font-weight:600; color:var(--text-strong2)">{{ st.conv }}</span>
+<div style="width:48px; height:{{ st.connH }}px; background:rgba(62,192,153,0.32)"></div>
 </div>
 </sc-if>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; opacity: {{ st.op }}">
-<div style="font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ st.nLabel }}</div>
-<div style="font-size: 13px; font-weight: 600; color: {{ st.dColor }}">{{ st.d }}</div>
-<div class="{{ st.ring }}" style="height: {{ st.h }}px; display: flex; align-items: flex-end; gap: 4px">
+<div style="flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; opacity:{{ st.op }}">
+<div style="font-size:32px; line-height:1.1; font-weight:600; letter-spacing:-0.02em; color:var(--text); font-variant-numeric:tabular-nums">{{ st.nLabel }}</div>
+<div style="font-size:13px; font-weight:600; color:{{ st.dColor }}">{{ st.d }}</div>
+<div class="{{ st.ring }}" style="height:{{ st.h }}px; display:flex; align-items:flex-end; gap:4px">
 <sc-for list="{{ st.weeks }}" as="wk" hint-placeholder-count="9">
-<div style="flex: 1; min-width: 0; height: {{ wk.h }}%; box-sizing: border-box; border: {{ wk.border }}; border-radius: 2px; display: flex; flex-direction: column; justify-content: flex-end">
-<div class="{{ wk.cls }}" style="height: {{ wk.fill }}%; opacity: {{ wk.op }}; border-radius: 1px; overflow: hidden; display: flex; flex-direction: column-reverse">
+<div style="flex:1; min-width:0; height:{{ wk.h }}%; box-sizing:border-box; border:{{ wk.border }}; border-radius:2px; display:flex; flex-direction:column; justify-content:flex-end">
+<div class="{{ wk.cls }}" style="height:{{ wk.fill }}%; opacity:{{ wk.op }}; border-radius:1px; overflow:hidden; display:flex; flex-direction:column-reverse">
 <sc-for list="{{ wk.segs }}" as="seg" hint-placeholder-count="1">
-<div style="height: {{ seg.pct }}%; background: {{ seg.color }}"></div>
+<div style="height:{{ seg.pct }}%; background:{{ seg.color }}"></div>
 </sc-for>
 </div>
 </div>
 </sc-for>
 </div>
-<div style="height: 22px; font-size: 15px; color: {{ st.labelColor }}; white-space: nowrap">{{ st.label }}</div>
-<div style="height: 18px; font-size: 13px; color: {{ st.noteColor }}; font-style: {{ st.noteStyle }}">{{ st.note }}</div>
+<div style="height:22px; font-size:15px; color:{{ st.labelColor }}; white-space:nowrap">{{ st.label }}</div>
+<div style="height:18px; font-size:13px; color:{{ st.noteColor }}; font-style:{{ st.noteStyle }}">{{ st.note }}</div>
 </div>
 </sc-for>
 </div>
-<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(208,213,221,0.10)">
-<span style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #98a2b3">{{ sinTitle }}</span>
+<div style="flex:1; min-height:0; display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:1px solid var(--line)">
+<span style="font-size:13px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2)">{{ sinTitle }}</span>
 <sc-for list="{{ sinRows }}" as="sn" hint-placeholder-count="4">
-<div style="display: flex; align-items: center; gap: 16px; height: 34px">
-<span style="width: 220px; flex-shrink: 0; font-size: 16px; color: #eaecf0">{{ sn.name }}</span>
-<span style="width: 60px; flex-shrink: 0; text-align: right; font-size: 18px; font-weight: 600; color: #fcfcfd; font-variant-numeric: tabular-nums">{{ sn.n }}</span>
-<div style="flex: 1; min-width: 0; height: 16px; display: flex; align-items: center"><div style="width: {{ sn.w }}%; height: 16px; border-radius: 4px; background: rgba(62,192,153,0.7)"></div></div>
-<span style="width: 200px; flex-shrink: 0; text-align: right; font-size: 15px; color: {{ sn.daysColor }}">{{ sn.days }}</span>
+<div style="display:flex; align-items:center; gap:16px; height:34px">
+<span style="width:220px; flex-shrink:0; font-size:16px; color:var(--text)">{{ sn.name }}</span>
+<span style="width:60px; flex-shrink:0; text-align:right; font-size:18px; font-weight:600; color:var(--text); font-variant-numeric:tabular-nums">{{ sn.n }}</span>
+<div style="flex:1; min-width:0; height:16px; display:flex; align-items:center"><div style="width:{{ sn.w }}%; height:16px; border-radius:4px; background:rgba(62,192,153,0.7)"></div></div>
+<span style="width:200px; flex-shrink:0; text-align:right; font-size:15px; color:{{ sn.daysColor }}">{{ sn.days }}</span>
 </div>
 </sc-for>
 </div>
-<div style="display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(208,213,221,0.10); font-size: 13px; color: #98a2b3">
-<span aria-hidden="true" style="width: 10px; height: 16px; box-sizing: border-box; border: 1.5px dashed rgba(208,213,221,0.7); border-radius: 2px; display: inline-block"></span><span>{{ saleFoot }}</span>
+<div style="display:flex; align-items:center; gap:8px; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--text-2)">
+<span aria-hidden="true" style="width:10px; height:16px; box-sizing:border-box; border:1.5px dashed var(--line); border-radius:2px; display:inline-block"></span><span>{{ saleFoot }}</span>
 </div>
 </section>
 </sc-if>
 
-<aside aria-label="Spotlight" style="width: 460px; flex-shrink: 0; background: #1d2939; border-radius: 8px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column">
+<aside aria-label="Spotlight" style="width:460px; flex-shrink:0; background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); outline: 1px solid var(--glass-border); outline-offset: -1px; border-radius:8px; padding:32px; box-sizing:border-box; display:flex; flex-direction:column">
 
 <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
-<div style="flex: 1; display: flex; flex-direction: column; gap: 18px">
-<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #98a2b3">Key metrics</div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 52px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #3ec099">{{ ovKm1 }}</span><span style="font-size: 14px; font-weight: 600; color: #6ce9a6">{{ ovKm1d }}</span></div>
-<div style="font-size: 16px; line-height: 1.4; color: #d0d5dd"><span style="font-weight: 600; color: #fcfcfd">Key Metric 1</span> · {{ ovKm1Cap }}</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:18px">
+<div style="font-size:13px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2)">Key metrics</div>
+<div style="display:flex; flex-direction:column; gap:4px">
+<div style="display:flex; align-items:baseline; gap:12px"><span style="font-size:52px; line-height:1.1; font-weight:600; letter-spacing:-0.02em; color:#3ec099">{{ ovKm1 }}</span><span style="font-size:14px; font-weight:600; color:var(--green-900)">{{ ovKm1d }}</span></div>
+<div style="font-size:16px; line-height:1.4; color:var(--text-strong2)"><span style="font-weight:600; color:var(--text)">Key Metric 1</span> · {{ ovKm1Cap }}</div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 52px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #84caff">{{ ovKm2 }}</span><span style="font-size: 14px; font-weight: 600; color: #98a2b3">{{ ovKm2d }}</span></div>
-<div style="font-size: 16px; line-height: 1.4; color: #d0d5dd"><span style="font-weight: 600; color: #fcfcfd">Key Metric 2</span> · {{ ovKm2Cap }}</div>
+<div style="display:flex; flex-direction:column; gap:4px">
+<div style="display:flex; align-items:baseline; gap:12px"><span style="font-size:52px; line-height:1.1; font-weight:600; letter-spacing:-0.02em; color:var(--green-900)">{{ ovKm2 }}</span><span style="font-size:14px; font-weight:600; color:var(--text-2)">{{ ovKm2d }}</span></div>
+<div style="font-size:16px; line-height:1.4; color:var(--text-strong2)"><span style="font-weight:600; color:var(--text)">Key Metric 2</span> · {{ ovKm2Cap }}</div>
 </div>
-<div style="font-size: 13px; line-height: 1.4; color: #98a2b3">Every project counts only if it moves one or both.</div>
-<div style="height: 1px; background: rgba(208,213,221,0.10)"></div>
-<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #3ec099">
+<div style="font-size:13px; line-height:1.4; color:var(--text-2)">Every project counts only if it moves one or both.</div>
+<div style="height:1px; background:rgba(16,24,40,0.07)"></div>
+<div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#3ec099">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"></path></svg>AI insight</div>
-<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #eaecf0">{{ ovInsight }}</p>
-<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(208,213,221,0.10); font-size: 16px; color: #d0d5dd">
-<span class="sos-live" style="width: 8px; height: 8px; border-radius: 999px; background: #fec84b; display: inline-block"></span>
-<span>Biggest leak:</span><span style="font-weight: 600; color: #fec84b">{{ ovLeak }}</span>
+<p style="margin:0; font-size:19px; line-height:1.45; color:var(--text)">{{ ovInsight }}</p>
+<div style="margin-top:auto; display:flex; align-items:center; gap:10px; padding-top:16px; border-top:1px solid var(--line); font-size:16px; color:var(--text-strong2)">
+<span class="sos-live" style="width:8px; height:8px; border-radius:999px; background:var(--warn-dot); display:inline-block"></span>
+<span>Biggest leak:</span><span style="font-weight:600; color:var(--warn)">{{ ovLeak }}</span>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{ notOverview }}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #98a2b3">{{ p.eyebrow }}</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+<div style="font-size:13px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2)">{{ p.eyebrow }}</div>
 <sc-if value="{{ alert }}" hint-placeholder-val="{{ true }}">
-<span style="flex-shrink: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #fec84b"><span class="sos-live" style="width: 8px; height: 8px; border-radius: 999px; background: #fec84b; display: inline-block"></span>Worth a look</span>
+<span style="flex-shrink:0; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--warn)"><span class="sos-live" style="width:8px; height:8px; border-radius:999px; background:var(--warn-dot); display:inline-block"></span>Worth a look</span>
 </sc-if>
 </div>
-<span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #d0d5dd; border: 1px solid rgba(208,213,221,0.16); border-radius: 999px; padding: 4px 12px"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{ p.kmColor }}; display: inline-block"></span>{{ p.km }}</span>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="font-size: 60px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: {{ bigColor }}">{{ p.big }}</div>
-<div style="font-size: 16px; line-height: 1.4; color: #98a2b3">{{ p.cap }}</div>
+<span style="align-self:flex-start; display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-strong2); border:1px solid var(--line); border-radius:999px; padding:4px 12px"><span style="width:8px; height:8px; border-radius:999px; background:{{ p.kmColor }}; display:inline-block"></span>{{ p.km }}</span>
+<div style="display:flex; flex-direction:column; gap:6px">
+<div style="font-size:60px; line-height:1.1; font-weight:600; letter-spacing:-0.02em; color:{{ bigColor }}">{{ p.big }}</div>
+<div style="font-size:16px; line-height:1.4; color:var(--text-2)">{{ p.cap }}</div>
 </div>
-<div style="height: 1px; background: rgba(208,213,221,0.10)"></div>
-<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #3ec099">
+<div style="height:1px; background:rgba(16,24,40,0.07)"></div>
+<div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#3ec099">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"></path></svg>AI insight</div>
-<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #eaecf0">{{ p.insight }}</p>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<svg role="img" aria-label="Weekly trend over the last 60 days" width="396" height="72" viewBox="0 0 396 72" style="display: block; overflow: visible"><polyline points="{{ sparkDone }}" fill="none" stroke="{{ p.kmColor }}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="{{ sparkNow }}" fill="none" stroke="{{ p.kmColor }}" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"></polyline><circle class="sos-soft" cx="{{ sparkX }}" cy="{{ sparkY }}" r="5" fill="{{ p.kmColor }}"></circle></svg>
-<div style="font-size: 13px; color: #98a2b3">{{ p.sparkCap }}</div>
+<p style="margin:0; font-size:19px; line-height:1.45; color:var(--text)">{{ p.insight }}</p>
+<div style="display:flex; flex-direction:column; gap:6px">
+<svg role="img" aria-label="Weekly trend over the last 60 days" width="396" height="72" viewBox="0 0 396 72" style="display:block; overflow:visible"><polyline points="{{ sparkDone }}" fill="none" stroke="{{ p.kmColor }}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="{{ sparkNow }}" fill="none" stroke="{{ p.kmColor }}" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"></polyline><circle class="sos-soft" cx="{{ sparkX }}" cy="{{ sparkY }}" r="5" fill="{{ p.kmColor }}"></circle></svg>
+<div style="font-size:13px; color:var(--text-2)">{{ p.sparkCap }}</div>
 </div>
-<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid rgba(208,213,221,0.10)">
-<span style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #98a2b3">Tracked with</span>
-<span class="sos-mono" style="font-size: 13px; line-height: 1.5; color: #d0d5dd">{{ p.data }}</span>
+<div style="margin-top:auto; display:flex; flex-direction:column; gap:6px; padding-top:16px; border-top:1px solid var(--line)">
+<span style="font-size:13px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2)">Tracked with</span>
+<span class="sos-mono" style="font-size:13px; line-height:1.5; color:var(--text-strong2)">{{ p.data }}</span>
 </div>
 </div>
 </sc-if>
@@ -401,7 +426,7 @@ a{color:#d0d5dd}a:hover{color:#3ec099}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"embedded":{"editor":"boolean","default":false},"rotateSeconds":{"editor":"int","default":15,"min":5,"max":60,"unit":"s"},"overviewSeconds":{"editor":"int","default":30,"min":5,"max":120,"unit":"s"},"pulse":{"editor":"boolean","default":true},"$preview":{"width":1920,"height":1080}}'>
-var C = { mint: '#3ec099', lmint: '#a3e1ce', blue: '#2e90fa', lblue: '#84caff', orange: '#ef6820', gray: '#98a2b3', good: '#6ce9a6', bad: '#fda29b', flat: '#d0d5dd', amber: '#fec84b' };
+var C = { mint: '#3ec099', lmint: '#a3e1ce', blue: '#236c56', lblue: '#236c56', orange: '#98a2b3', gray: '#98a2b3', good: '#236c56', bad: '#d92d20', flat: '#98a2b3', amber: '#b54708' };
 // Live data: the app fetches /api/data before loading this screen. On the design canvas it is absent and sample data shows.
 var LIVE_ALL = (typeof globalThis !== 'undefined' && globalThis.__SOS_LIVE) || null;
 var LIVE = LIVE_ALL && LIVE_ALL.posthog ? LIVE_ALL.posthog : null;
@@ -484,17 +509,17 @@ function riverVals() {
       var y = (RY0 + f * SEGT[i]).toFixed(1);
       pts.push((i === 0 ? 'M ' : 'L ') + (RX[i] + RNW) + ' ' + y, 'L ' + (i < L ? RX[i + 1] : REND) + ' ' + y);
     }
-    for (var p = 0; p < 5; p++) particles.push({ d: pts.join(' '), dur: 44, delay: -(p * 8.8 + tr * 2.9).toFixed(1), size: 4, color: 'rgba(255,255,255,0.85)' });
+    for (var p = 0; p < 5; p++) particles.push({ d: pts.join(' '), dur: 44, delay: -(p * 8.8 + tr * 2.9).toFixed(1), size: 4, color: 'rgba(16,24,40,0.06)' });
   });
   RD.forEach(function (dp) {
     var i = dp.from, sx = RX[i] + RNW, ya = RY0 + SEGT[i], yb = Math.max(RY0 + T[i], ya + 3), d = yb - ya, pend = i + 1 >= RPEND;
     bands.push({ d: bandP(sx, ya, yb, dp.ex, dp.lane - d / 2, dp.lane + d / 2), cls: dp.alert ? 'sos-soft' : '',
-      fill: dp.alert ? 'rgba(254,200,75,0.55)' : pend ? 'rgba(152,162,179,0.13)' : 'rgba(152,162,179,0.26)' });
+      fill: dp.alert ? 'rgba(220,104,3,0.55)' : pend ? 'rgba(152,162,179,0.20800000000000002)' : 'rgba(152,162,179,0.41600000000000004)' });
     var np = i === 0 ? 3 : 2;
-    for (var p = 0; p < np; p++) particles.push({ d: lineP(sx, (ya + yb) / 2, dp.ex, dp.lane), dur: 9, delay: -(p * 9 / np).toFixed(1), size: 4, color: dp.alert ? C.amber : 'rgba(208,213,221,0.75)' });
+    for (var p = 0; p < np; p++) particles.push({ d: lineP(sx, (ya + yb) / 2, dp.ex, dp.lane), dur: 9, delay: -(p * 9 / np).toFixed(1), size: 4, color: dp.alert ? C.amber : 'rgba(71,84,103,0.75)' });
     var n = dp.n != null ? dp.n : RN[i][1] - RN[i + 1][1];
     labels.push({ x: dp.lx != null ? dp.lx : dp.ex + 8, y: dp.ly != null ? dp.ly : dp.lane - 20, label: dp.label, n: LIVE && pend ? '–' : n.toLocaleString('en-US'),
-      color: dp.alert ? C.amber : '#98a2b3', numColor: dp.alert ? C.amber : pend ? '#98a2b3' : '#d0d5dd' });
+      color: dp.alert ? C.amber : '#667085', numColor: dp.alert ? C.amber : pend ? '#667085' : '#475467' });
   });
   // sellers who skip M2: Sell-In-Future (120) and abandoned (670), each into its own pool
   var sifShare = LIVE ? LIVE.river.sif / Math.max(1, LIVE.river.sif + LIVE.river.pool7) : 120 / 790;
@@ -512,7 +537,7 @@ function riverVals() {
   ];
   pools.forEach(function (pl) {
     var d = pl.yb - pl.ya;
-    bands.push({ d: bandP(vx, pl.ya, pl.yb, pl.ex, pl.lane - d / 2, pl.lane + d / 2), fill: 'rgba(46,144,250,0.5)', cls: '' });
+    bands.push({ d: bandP(vx, pl.ya, pl.yb, pl.ex, pl.lane - d / 2, pl.lane + d / 2), fill: 'rgba(35,108,86,0.5)', cls: '' });
     for (var p = 0; p < 2; p++) particles.push({ d: lineP(vx, (pl.ya + pl.yb) / 2, pl.ex, pl.lane), dur: 9, delay: -(p * 4.5).toFixed(1), size: 4, color: C.lblue });
     for (var r = 0; r < 3; r++) particles.push({ d: pl.ret, dur: 10, delay: -(r * 3.3).toFixed(1), size: 5, color: C.lblue });
     pl.waterTop = 520 + Math.round(170 * (1 - pl.level)); pl.waterH = 690 - pl.waterTop - 1;
@@ -525,7 +550,7 @@ function riverVals() {
   ];
   tribs.forEach(function (tb) {
     bands.push({ d: bandP(175, tb.lane - tb.t / 2, tb.lane + tb.t / 2, RX[1], tb.ya, tb.ya + tb.t), fill: 'rgba(62,192,153,0.75)', cls: '' });
-    for (var p = 0; p < 2; p++) particles.push({ d: lineP(175, tb.lane, RX[1], tb.ya + tb.t / 2), dur: 7, delay: -(p * 3.5).toFixed(1), size: 4, color: 'rgba(255,255,255,0.85)' });
+    for (var p = 0; p < 2; p++) particles.push({ d: lineP(175, tb.lane, RX[1], tb.ya + tb.t / 2), dur: 7, delay: -(p * 3.5).toFixed(1), size: 4, color: 'rgba(16,24,40,0.06)' });
     tb.barY = tb.lane - tb.t / 2; tb.barH = tb.t;
   });
   return {
@@ -533,7 +558,7 @@ function riverVals() {
     rNodes: RN.map(function (n, i) {
       var lx = Math.min(Math.max(RX[i] + 5 - 62, 0), 1276 - 124), pend = i >= RPEND;
       return { x: RX[i], h: T[i], label: n[0], nLabel: LIVE && pend ? '–' : n[1].toLocaleString('en-US'), lx: i === 0 ? 0 : lx,
-        numColor: pend ? '#98a2b3' : '#fcfcfd', note: pend ? (LIVE && RPEND < 8 && i < 8 ? 'Pipedrive sync pending' : 'definition pending') : '',
+        numColor: pend ? '#667085' : '#101828', note: pend ? (LIVE && RPEND < 8 && i < 8 ? 'Pipedrive sync pending' : 'definition pending') : '',
         align: i === 0 ? 'flex-start' : 'center', talign: i === 0 ? 'left' : 'center' };
     })
   };
@@ -545,7 +570,7 @@ function weekBars(series, shares, colors, pulse) {
   var max = Math.max.apply(null, series), tot = shares.reduce(function (a, b) { return a + b; }, 0) || 1;
   return series.map(function (v, w) {
     var now = w === series.length - 1;
-    return { h: Math.round(v / max * 100), border: now ? '1.5px dashed rgba(208,213,221,0.7)' : '0 solid transparent',
+    return { h: Math.round(v / max * 100), border: now ? '1.5px dashed rgba(71,84,103,0.70)' : '0 solid transparent',
       fill: now ? Math.round(PROG * 100) : 100, op: now ? 0.8 : 1, cls: now && pulse ? 'sos-soft' : '',
       segs: colors.map(function (c, j) { return { color: c, pct: (shares[j] / tot * 100).toFixed(1) }; }) };
   });
@@ -603,8 +628,8 @@ function stepRowsLive(def, split, pulse) {
     var hi = segLoss.length ? Math.max.apply(null, segLoss) : 0;
     rows.push({ name: r[0], event: r[1], nLabel: r[2].toLocaleString('en-US'), w: (r[2] / max * 100).toFixed(1),
       segs: names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, pct: ((seg[j] || 0) / tot * 100).toFixed(1) }; }),
-      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#d0d5dd', cls: i === worst && pulse ? 'sos-soft' : '',
-      nameColor: i < def.window ? '#98a2b3' : '#eaecf0', tag: i === def.window ? def.tag : '',
+      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', cls: i === worst && pulse ? 'sos-soft' : '',
+      nameColor: i < def.window ? '#667085' : '#101828', tag: i === def.window ? def.tag : '',
       segLoss: nx ? names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, name: nm.replace('Samsung Internet', 'Samsung'), v: Math.round(segLoss[j] * 100) + '%', weight: segLoss[j] === hi ? 700 : 400 }; }) : [] });
   });
   return rows;
@@ -623,8 +648,8 @@ function stepRows(def, split, pulse) {
     var segLoss = S.mult.map(function (m) { return Math.min(0.95, loss * m); }), hi = Math.max.apply(null, segLoss);
     rows.push({ name: r[0], event: r[1], nLabel: r[2].toLocaleString('en-US'), w: (r[2] / max * 100).toFixed(1),
       segs: S.segs.map(function (g, j) { return { color: g[2], pct: (sh[j] * 100).toFixed(1) }; }),
-      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#d0d5dd', cls: i === worst && pulse ? 'sos-soft' : '',
-      nameColor: i < def.window ? '#98a2b3' : '#eaecf0', tag: i === def.window ? def.tag : '',
+      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', cls: i === worst && pulse ? 'sos-soft' : '',
+      nameColor: i < def.window ? '#667085' : '#101828', tag: i === def.window ? def.tag : '',
       segLoss: nx ? S.segs.map(function (g, j) { return { color: g[2], name: g[1], v: Math.round(segLoss[j] * 100) + '%', weight: segLoss[j] === hi ? 700 : 400 }; }) : [] });
     if (nx) {
       var keep = sh.map(function (s, j) { return s * (1 - segLoss[j]); }), t = keep.reduce(function (a, b) { return a + b; }, 0);
@@ -636,16 +661,16 @@ function stepRows(def, split, pulse) {
 
 // ---------- 3 · Bring sellers back ----------
 var SIF_STATS = [
-  { n: '120', label: 'SIF sellers this week', note: 'remind me later, with a date', color: '#fcfcfd' },
+  { n: '120', label: 'SIF sellers this week', note: 'remind me later, with a date', color: '#101828' },
   { n: '33%', label: 'back near their planned date', note: 'Key Metric 2', color: C.lblue },
-  { n: '–', label: 'SIF sellers who sold', note: 'sale definition pending', color: '#98a2b3' }
+  { n: '–', label: 'SIF sellers who sold', note: 'sale definition pending', color: '#667085' }
 ];
 var SIF_HIST = [['Jan', 22], ['Feb', 18], ['Mar', 25], ['Apr', 14], ['May', 9], ['Jun', 11], ['Jul', 6], ['Aug', 4], ['Sep', 5], ['Oct', 2], ['Nov', 1], ['Dec', 3]];
 if (LIVE) {
   SIF_STATS = [
-    { n: fmtN(LIVE.thisWeek.remindLater), label: 'SIF sellers this week', note: 'remind me later, so far this week', color: '#fcfcfd' },
+    { n: fmtN(LIVE.thisWeek.remindLater), label: 'SIF sellers this week', note: 'remind me later, so far this week', color: '#101828' },
     { n: fmtP(LIVE.retention.sifBack.rate), label: 'back near their planned date', note: 'within 30 days of it · Key Metric 2 signal', color: C.lblue },
-    { n: '–', label: 'SIF sellers who sold', note: 'needs the Pipedrive sync', color: '#98a2b3' }
+    { n: '–', label: 'SIF sellers who sold', note: 'needs the Pipedrive sync', color: '#667085' }
   ];
   SIF_HIST = LIVE.sifDates;
 }
@@ -665,8 +690,8 @@ if (LIVE) {
 var MOSAIC = MOS_LABELS.map(function (lb, i) {
   return { label: lb, cells: MOS_COLS.map(function (col) {
     var v = col[i];
-    return v == null ? { v: '', bg: 'transparent', border: '1px dashed rgba(208,213,221,0.22)' }
-      : { v: v.toFixed(1) + '%', bg: 'rgba(46,144,250,' + (0.12 + v / MOS_MAX * 0.7).toFixed(2) + ')', border: '0 solid transparent' };
+    return v == null ? { v: '', bg: 'transparent', border: '1px dashed rgba(16,24,40,0.07)' }
+      : { v: v.toFixed(1) + '%', bg: 'rgba(35,108,86,' + (0.12 + v / MOS_MAX * 0.7).toFixed(2) + ')', border: '0 solid transparent' };
   }) };
 });
 
@@ -808,16 +833,17 @@ class Component extends DCLogic {
       tabs: TABS.map(function (t, i) {
         var on = i === idx;
         return { label: t.tab, aria: t.alert ? t.tab + ', has something worth a look' : t.tab, alert: !!t.alert && pulse,
-          dot: on ? '#101828' : C.amber, prog: on ? self.state.prog : 0, bg: on ? C.mint : 'transparent', fg: on ? '#101828' : '#d0d5dd',
-          fw: on ? 600 : 500, bd: on ? C.mint : 'rgba(208,213,221,0.16)', pick: function () { self.setState({ idx: i, prog: 0 }); } };
+          dot: on ? '#ffffff' : C.amber, prog: on ? self.state.prog : 0, bg: on ? C.mint : 'transparent', fg: on ? '#ffffff' : '#475467',
+          fw: on ? 600 : 500, bd: on ? C.mint : 'rgba(16,24,40,0.07)', pick: function () { self.setState({ idx: i, prog: 0 }); } };
       }),
       nextLabel: this.state.paused ? 'Rotation paused on ' + tab.tab : 'Next: ' + next.tab + ' in ' + left + ' s',
       pauseLabel: this.state.paused ? 'Resume' : 'Pause',
       togglePause: function () { self.setState({ paused: !self.state.paused }); },
-      alert: !!tab.alert, bigColor: tab.alert ? C.amber : '#fcfcfd',
+      alert: !!tab.alert, bigColor: tab.alert ? C.amber : '#101828',
       km1Pill: LIVE || PD ? km1Label() : '4.4%', km2Pill: LIVE ? fmtP(LIVE.retention.back90.rate) + ' · 90d' : '22%',
       updatedLabel: LIVE ? '· updated ' + berlinTime(LIVE.asOf) : '· updated 22:06',
       dataChip: PD ? (PD_READY ? 'Payout: definition pending' : 'Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? 'Pipedrive part: sample' : 'Sample data',
+      embCls: this.props.embedded ? 'sos-embedded' : '',
       showHomeBtn: !this.props.embedded, embedded: !!this.props.embedded, headTitle: TABS[this.state.idx].tab,
       statusLine: (LIVE ? 'Updated ' + berlinTime(LIVE.asOf) : 'Sample data') + (PD ? (PD_READY ? ' · Payout: definition pending' : ' · Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? ' · Pipedrive part: sample data' : ''),
       nowLabel: LIVE ? berlinTime(new Date().toISOString(), true) : 'Wed 16 Dec · 22:06',
@@ -841,7 +867,7 @@ class Component extends DCLogic {
       var si = this.state.split[id] || 0, sk = tab.splits[si], S = SPLITS[sk];
       v.splitChips = tab.splits.map(function (k, j) {
         var on = j === si;
-        return { label: SPLIT_LABEL[k], bg: on ? 'rgba(62,192,153,0.16)' : 'transparent', fg: on ? C.mint : '#d0d5dd', bd: on ? C.mint : 'rgba(208,213,221,0.16)',
+        return { label: SPLIT_LABEL[k], bg: on ? 'rgba(62,192,153,0.16)' : 'transparent', fg: on ? C.mint : '#475467', bd: on ? C.mint : 'rgba(16,24,40,0.07)',
           pick: function () { var s = Object.assign({}, self.state.split); s[id] = j; self.setState({ split: s }); } };
       });
       v.legendTitle = 'Split by ' + S.title;
@@ -874,15 +900,15 @@ class Component extends DCLogic {
       v.saleStages = SALE_LIVE.map(function (s) {
         var last = s.series[s.series.length - 2] || 0;
         return { label: s.label, nLabel: s.pend ? '–' : fmtN(last), d: s.pend ? 'definition pending' : 'week of ' + PD.weeks[PD.weeks.length - 2].label + ' · still filling',
-          dColor: '#98a2b3', h: Math.max(64, Math.round(260 * Math.sqrt(Math.max.apply(null, s.series.concat([1])) / smax))), ring: s.alert && pulse ? 'sos-ring' : '',
-          labelColor: s.alert ? C.amber : '#d0d5dd', note: s.pend ? 'definition pending' : s.note || '',
-          noteColor: s.pend ? '#98a2b3' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
+          dColor: '#667085', h: Math.max(64, Math.round(260 * Math.sqrt(Math.max.apply(null, s.series.concat([1])) / smax))), ring: s.alert && pulse ? 'sos-ring' : '',
+          labelColor: s.alert ? C.amber : '#475467', note: s.pend ? 'definition pending' : s.note || '',
+          noteColor: s.pend ? '#667085' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
           hasConn: s.conv != null, conv: s.conv != null ? s.conv + '%' : '', connH: s.conv != null ? Math.round(4 + s.conv * 0.22) : 0,
           weeks: weekBars(s.series.map(function (x) { return x || 0; }), [1], [C.mint], pulse) };
       });
       var sinMax = Math.max.apply(null, SIN_ROWS.map(function (r) { return r[1]; }).concat([1]));
       v.sinRows = SIN_ROWS.map(function (r) {
-        return { name: r[0], n: r[1], w: Math.round(r[1] / sinMax * 100), days: r[2] == null ? 'too few followed to time' : 'median ' + r[2].toFixed(1) + ' days waiting', daysColor: r[2] > 4 ? C.amber : '#d0d5dd' };
+        return { name: r[0], n: r[1], w: Math.round(r[1] / sinMax * 100), days: r[2] == null ? 'too few followed to time' : 'median ' + r[2].toFixed(1) + ' days waiting', daysColor: r[2] > 4 ? C.amber : '#475467' };
       });
     } else if (id === 'sale') {
       v.saleStages = SALE.map(function (s, i) {
@@ -890,15 +916,15 @@ class Component extends DCLogic {
         var avg = series.slice(0, 8).reduce(function (a, b) { return a + b; }, 0) / 8, pace = Math.round((series[8] / avg - 1) * 100);
         return { label: s.label, nLabel: Math.round(series[8] * PROG).toLocaleString('en-US'),
           d: s.pend ? 'this week so far' : (pace > 0 ? '+' : pace < 0 ? '−' : '±') + Math.abs(pace) + '% pace',
-          dColor: s.pend ? '#98a2b3' : pace > 1 ? C.good : pace < -1 ? C.bad : C.flat,
+          dColor: s.pend ? '#667085' : pace > 1 ? C.good : pace < -1 ? C.bad : C.flat,
           h: Math.max(64, Math.round(260 * Math.sqrt(s.base / 640))), ring: s.alert && pulse ? 'sos-ring' : '',
-          labelColor: s.alert ? C.amber : '#d0d5dd', note: s.pend ? 'definition pending' : s.note || '',
-          noteColor: s.pend ? '#98a2b3' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
+          labelColor: s.alert ? C.amber : '#475467', note: s.pend ? 'definition pending' : s.note || '',
+          noteColor: s.pend ? '#667085' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
           hasConn: !!s.conv, conv: s.conv ? s.conv + '%' : '', connH: s.conv ? Math.round(4 + s.conv * 0.22) : 0,
           weeks: weekBars(series, [1], [C.mint], pulse) };
       });
       v.sinRows = SIN_ROWS.map(function (r) {
-        return { name: r[0], n: r[1], w: Math.round(r[1] / 140 * 100), days: 'median ' + r[2].toFixed(1) + ' days waiting', daysColor: r[2] > 4 ? C.amber : '#d0d5dd' };
+        return { name: r[0], n: r[1], w: Math.round(r[1] / 140 * 100), days: 'median ' + r[2].toFixed(1) + ' days waiting', daysColor: r[2] > 4 ? C.amber : '#475467' };
       });
     }
     if (id !== 'overview') {
