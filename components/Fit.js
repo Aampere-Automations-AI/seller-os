@@ -1,19 +1,23 @@
 'use client';
-// Scales a fixed-size design (e.g. 1920x1080) to fit the window, centred, keeping its aspect ratio.
-import { useEffect, useState } from 'react';
+// Scales a fixed-size design (e.g. 1920x1080) to fit the area it sits in, keeping its aspect ratio.
+// It measures its own box, so it fits next to the app nav, not the whole window.
+import { useEffect, useRef, useState } from 'react';
 
-export default function Fit({ width, height, children }) {
-  const [scale, setScale] = useState(1);
+export default function Fit({ width, height, align = 'center', children }) {
+  const box = useRef(null);
+  const [scale, setScale] = useState(0);
   useEffect(() => {
-    const update = () => setScale(Math.min(window.innerWidth / width, window.innerHeight / height));
+    const el = box.current;
+    const update = () => setScale(Math.min(el.clientWidth / width, el.clientHeight / height));
     update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, [width, height]);
   return (
-    <div style={{ width: '100vw', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: '#101828' }}>
-      <div style={{ width: width * scale, height: height * scale, flexShrink: 0 }}>
-        <div style={{ width, height, transform: `scale(${scale})`, transformOrigin: '0 0' }}>{children}</div>
+    <div ref={box} style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: align, overflow: 'hidden', background: '#101828' }}>
+      <div style={{ width: width * scale, height: height * scale, flexShrink: 0, visibility: scale ? 'visible' : 'hidden' }}>
+        <div style={{ width, height, transform: `scale(${scale || 1})`, transformOrigin: '0 0' }}>{children}</div>
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ Aampere's seller journey dashboard: one view of how sellers arrive, move through
 | Route | Screen | Size |
 | --- | --- | --- |
 | `/` | Home: search bar, Top insights, Top priorities, Key numbers | 1440×1080, scaled to fit |
+| `/wall?kiosk=1` | Wall display without the left nav, for the office TV |
 | `/wall` | Wall display: rotating tabs (Overview river, 1 Arrival, 2a M1, 2b M2, 3 Bring back, 4 To the sale) | 1920×1080, scaled to fit |
 
 ## Run locally

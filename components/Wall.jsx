@@ -5,7 +5,7 @@ import React from 'react';
 import { DCLogic, useDC } from '../lib/dc';
 
 const CSS = "html body{margin:0;padding:0;background:#101828}\na{color:#d0d5dd}a:hover{color:#3ec099}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n@keyframes sosSoft{0%,100%{opacity:1}50%{opacity:.55}}\n@keyframes sosRing{0%,100%{box-shadow:0 0 0 0 rgba(254,200,75,0)}50%{box-shadow:0 0 0 6px rgba(254,200,75,.22)}}\n@keyframes sosFlow{0%{offset-distance:0%;opacity:0}8%{opacity:.9}92%{opacity:.9}100%{offset-distance:100%;opacity:0}}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-soft{animation:sosSoft 2.6s ease-in-out infinite}\n.sos-ring{animation:sosRing 2.6s ease-in-out infinite;border-radius:6px}\n.sos-flow{position:absolute;left:0;top:0;border-radius:50%;opacity:0;offset-rotate:0deg;animation-name:sosFlow;animation-timing-function:linear;animation-iteration-count:infinite}\n.sos-mono{font-family:var(--font-mono)}\n@media (prefers-reduced-motion: reduce){.sos-live,.sos-soft,.sos-ring{animation:none}.sos-flow{display:none}}";
-const DEFAULTS = {"rotateSeconds": 15, "overviewSeconds": 30, "pulse": true};
+const DEFAULTS = {"embedded": false, "rotateSeconds": 15, "overviewSeconds": 30, "pulse": true};
 
 var C = { mint: '#3ec099', lmint: '#a3e1ce', blue: '#2e90fa', lblue: '#84caff', orange: '#ef6820', gray: '#98a2b3', good: '#6ce9a6', bad: '#fda29b', flat: '#d0d5dd', amber: '#fec84b' };
 // Live data: the app fetches /api/data before loading this screen. On the design canvas it is absent and sample data shows.
@@ -383,6 +383,9 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { idx: 0, prog: 0, paused: false, split: { arrival: 0, m1: 0, m2: 0 } }; }
   secsFor(i) { return TABS[i].id === 'overview' ? (this.props.overviewSeconds ?? 30) : (this.props.rotateSeconds ?? 15); }
   componentDidMount() {
+    var self = this;
+    this.onGoto = function (e) { var at = TABS.findIndex(function (t) { return t.id === e.detail; }); if (at >= 0) self.setState({ idx: at, prog: 0, paused: true }); };
+    if (typeof window !== 'undefined') window.addEventListener('sos:goto-tab', this.onGoto);
     // Deep link from Home: /wall?tab=m2 opens that tab and pins it (rotation paused).
     try {
       var want = new URLSearchParams(window.location.search).get('tab');
@@ -396,10 +399,15 @@ class Component extends DCLogic {
       else this.setState({ prog: p });
     }, 200);
   }
-  componentWillUnmount() { clearInterval(this.timer); }
+  componentWillUnmount() { clearInterval(this.timer); if (typeof window !== 'undefined') window.removeEventListener('sos:goto-tab', this.onGoto); }
   renderVals() {
     var self = this, idx = this.state.idx, tab = TABS[idx], next = TABS[(idx + 1) % TABS.length], id = tab.id;
     var pulse = this.props.pulse ?? true;
+    if (typeof window !== 'undefined' && this._shownTab !== this.state.idx) {
+      this._shownTab = this.state.idx;
+      var shown = TABS[this.state.idx].id;
+      setTimeout(function () { window.dispatchEvent(new CustomEvent('sos:tab', { detail: shown })); }, 0);
+    }
     var left = Math.max(1, Math.ceil(this.secsFor(idx) * (1 - this.state.prog / 100)));
     var v = Object.assign({}, RIVER, {
       isOverview: id === 'overview', notOverview: id !== 'overview', isArrival: id === 'arrival', isSteps: id === 'm1' || id === 'm2', isBack: id === 'back', isSale: id === 'sale',
@@ -416,6 +424,7 @@ class Component extends DCLogic {
       km1Pill: LIVE || PD ? km1Label() : '4.4%', km2Pill: LIVE ? fmtP(LIVE.retention.back90.rate) + ' · 90d' : '22%',
       updatedLabel: LIVE ? '· updated ' + berlinTime(LIVE.asOf) : '· updated 22:06',
       dataChip: PD ? (PD_READY ? 'Payout: definition pending' : 'Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? 'Pipedrive part: sample' : 'Sample data',
+      showHomeBtn: !this.props.embedded, embedded: !!this.props.embedded, headTitle: TABS[this.state.idx].tab,
       statusLine: (LIVE ? 'Updated ' + berlinTime(LIVE.asOf) : 'Sample data') + (PD ? (PD_READY ? ' · Payout: definition pending' : ' · Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? ' · Pipedrive part: sample data' : ''),
       nowLabel: LIVE ? berlinTime(new Date().toISOString(), true) : 'Wed 16 Dec · 22:06',
       pool24Label: LIVE ? '24-hour pool · no M2 within a day' : '24-hour pool · Pipedrive',
@@ -518,6 +527,7 @@ export default function WallView(props) {
 {" "}
 <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", height: "60px", flexShrink: "0" }}>
 {" "}
+{v?.showHomeBtn ? (<>
 <a href={"/"} aria-label={"Seller OS, go to Home"} title={"Back to Home"} style={{ display: "flex", flexDirection: "column", gap: "2px", textDecoration: "none", color: "inherit" }}>
 {" "}
 <h1 style={{ margin: "0", fontSize: "32px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd", display: "flex", alignItems: "center", gap: "12px" }}>
@@ -537,6 +547,18 @@ export default function WallView(props) {
 </div>
 {" "}
 </a>
+</>) : null}
+{" "}
+{v?.embedded ? (<>
+<div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+<h1 style={{ margin: "0", fontSize: "32px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd" }}>
+{v?.headTitle}
+</h1>
+<div style={{ fontSize: "16px", color: "#98a2b3" }}>
+{"Seller journey \u00b7 increase conversion rate, from first visit to payout and back"}
+</div>
+</div>
+</>) : null}
 {" "}
 <div style={{ fontSize: "20px", fontWeight: "500", color: "#eaecf0", fontVariantNumeric: "tabular-nums" }}>
 {v?.nowLabel}
@@ -544,14 +566,17 @@ export default function WallView(props) {
 {" "}
 </header>
 {" "}
+{v?.showHomeBtn ? (<>
 <div aria-label={"Data status"} style={{ position: "absolute", right: "56px", bottom: "12px", fontSize: "13px", color: "#667085" }}>
 {v?.statusLine}
 </div>
+</>) : null}
 {" "}
 <nav aria-label={"Views"} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", height: "48px", flexShrink: "0" }}>
 {" "}
 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
 {" "}
+{v?.showHomeBtn ? (<>
 <a href={"/"} style={{ height: "48px", display: "flex", alignItems: "center", gap: "8px", padding: "0 18px", marginRight: "8px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", color: "#d0d5dd", fontSize: "17px", fontWeight: "500", textDecoration: "none" }}>
 <svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
 <path d={"M3 11l9-7 9 7"}>
@@ -563,6 +588,7 @@ export default function WallView(props) {
 </svg>
 {"Home"}
 </a>
+</>) : null}
 {" "}
 {(v?.tabs || []).map((tab, tab__i) => (<React.Fragment key={tab__i}>
 {" "}

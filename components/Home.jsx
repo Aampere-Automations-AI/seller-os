@@ -5,7 +5,7 @@ import React from 'react';
 import { DCLogic, useDC } from '../lib/dc';
 
 const CSS = "html body{margin:0;padding:0;background:#101828}\n@keyframes sosIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n.sos-in{animation:sosIn .6s ease-out both}\n.sos-d0{animation-delay:.05s}.sos-d1{animation-delay:.12s}.sos-d2{animation-delay:.2s}.sos-d3{animation-delay:.28s}.sos-d4{animation-delay:.34s}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-noanim .sos-in{animation:none}\n.sos-search:focus-within{border-color:#3ec099}\n.sos-search input::placeholder{color:#98a2b3}\n.sos-chip:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-row:hover{background:rgba(208,213,221,0.06)}\n.sos-nav:hover{color:#fcfcfd;background:rgba(208,213,221,0.08)}\n.sos-mono{font-family:var(--font-mono)}\n.sos-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n.sos-ext{color:#98a2b3}.sos-row:hover .sos-ext{color:#3ec099}\n.sos-ins{display:block;width:calc(100% + 20px);text-align:left;font-family:var(--font-sans);background:transparent;border:0;cursor:pointer}\n.sos-close:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n@media (prefers-reduced-motion: reduce){.sos-in,.sos-live{animation:none}}";
-const DEFAULTS = {"playIntro": true};
+const DEFAULTS = {"playIntro": true, "embedded": false};
 
 var MINT = '#3ec099', AMBER = '#fec84b', BLUE = '#84caff', GREY = '#98a2b3';
 var VIEWS = ['Overview', '1 · Arrival', '2a · M1', '2b · M2', '3 · Bring back', '4 · To the sale'];
@@ -288,6 +288,7 @@ class Component extends DCLogic {
     var mk = function (q) { return { q: q, ask: function () { self.ask(q); } }; };
     return {
       rootCls: intro && !s.introDone ? '' : 'sos-noanim',
+      showNav: !this.props.embedded, rootW: this.props.embedded ? 1192 : 1440,
       ansLabel: s.remote ? 'Claude · answer from live Seller OS data' : 'Claude · answer from sample data',
       asideNote: LIVE_ALL ? 'Claude answers from the same numbers as the dashboard (PostHog, the daily Pipedrive join, Notion), read-only. Check important numbers on the dashboard view.' : 'In the live version this runs Claude with read-only access to PostHog, Pipedrive and Notion, and answers any question, not only these.',
       updatedLabel: LIVE ? 'Updated ' + new Date(LIVE.asOf).toLocaleTimeString('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }) : 'Updated 22:06',
@@ -342,9 +343,11 @@ export default function HomeView(props) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-<div className={v?.rootCls} style={{ width: "1440px", height: "900px", boxSizing: "border-box", background: "#101828", color: "#f2f4f7", fontFamily: "var(--font-sans)", display: "flex", overflow: "hidden", position: "relative" }}>
+<div className={v?.rootCls} style={{ width: `${v?.rootW}px`, height: "900px", boxSizing: "border-box", background: "#101828", color: "#f2f4f7", fontFamily: "var(--font-sans)", display: "flex", overflow: "hidden", position: "relative" }}>
 {" "}
 {v?.show ? (<>
+{" "}
+{v?.showNav ? (<>
 {" "}
 <aside aria-label={"Seller OS navigation"} style={{ width: "248px", flexShrink: "0", boxSizing: "border-box", padding: "28px 16px 24px", background: "#0c111d", borderRight: "1px solid rgba(208,213,221,0.08)", display: "flex", flexDirection: "column" }}>
 {" "}
@@ -437,6 +440,8 @@ export default function HomeView(props) {
 </div>
 {" "}
 </aside>
+{" "}
+</>) : null}
 {" "}
 <div style={{ flex: "1", minWidth: "0", boxSizing: "border-box", padding: "36px 56px 36px", display: "flex", flexDirection: "column" }}>
 {" "}
