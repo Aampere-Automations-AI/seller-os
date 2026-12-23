@@ -416,6 +416,7 @@ class Component extends DCLogic {
       km1Pill: LIVE || PD ? km1Label() : '4.4%', km2Pill: LIVE ? fmtP(LIVE.retention.back90.rate) + ' · 90d' : '22%',
       updatedLabel: LIVE ? '· updated ' + berlinTime(LIVE.asOf) : '· updated 22:06',
       dataChip: PD ? (PD_READY ? 'Payout: definition pending' : 'Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? 'Pipedrive part: sample' : 'Sample data',
+      statusLine: (LIVE ? 'Updated ' + berlinTime(LIVE.asOf) : 'Sample data') + (PD ? (PD_READY ? ' · Payout: definition pending' : ' · Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? ' · Pipedrive part: sample data' : ''),
       nowLabel: LIVE ? berlinTime(new Date().toISOString(), true) : 'Wed 16 Dec · 22:06',
       pool24Label: LIVE ? '24-hour pool · no M2 within a day' : '24-hour pool · Pipedrive',
       pool24: LIVE ? fmtN(LIVE.river.pool24) : '770', pool7: LIVE ? fmtN(LIVE.river.pool7) : '670',
@@ -513,7 +514,7 @@ export default function WallView(props) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-<div style={{ width: "1920px", height: "1080px", boxSizing: "border-box", padding: "40px 56px", background: "#101828", color: "#f2f4f7", fontFamily: "var(--font-sans)", display: "flex", flexDirection: "column", gap: "24px", overflow: "hidden" }}>
+<div style={{ width: "1920px", height: "1080px", boxSizing: "border-box", padding: "40px 56px", position: "relative", background: "#101828", color: "#f2f4f7", fontFamily: "var(--font-sans)", display: "flex", flexDirection: "column", gap: "24px", overflow: "hidden" }}>
 {" "}
 <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", height: "60px", flexShrink: "0" }}>
 {" "}
@@ -537,52 +538,15 @@ export default function WallView(props) {
 {" "}
 </a>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-{" "}
-<span style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 14px", borderRadius: "999px", border: "1px solid rgba(208,213,221,0.16)", fontSize: "15px", color: "#d0d5dd" }}>
-<span style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#3ec099", display: "inline-block" }}>
-</span>
-{"Key Metric 1"}
-<span style={{ fontWeight: "600", color: "#fcfcfd" }}>
-{v?.km1Pill}
-</span>
-</span>
-{" "}
-<span style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 14px", borderRadius: "999px", border: "1px solid rgba(208,213,221,0.16)", fontSize: "15px", color: "#d0d5dd" }}>
-<span style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#84caff", display: "inline-block" }}>
-</span>
-{"Key Metric 2"}
-<span style={{ fontWeight: "600", color: "#fcfcfd" }}>
-{v?.km2Pill}
-</span>
-</span>
-{" "}
-<div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "15px", color: "#d0d5dd", marginLeft: "8px" }}>
-{" "}
-<span className={"sos-live"} style={{ width: "10px", height: "10px", borderRadius: "999px", background: "#3ec099", display: "inline-block" }}>
-</span>
-{" "}
-<span style={{ fontWeight: "600", color: "#fcfcfd" }}>
-{"Live"}
-</span>
-{" "}
-<span style={{ color: "#98a2b3" }}>
-{v?.updatedLabel}
-</span>
-{" "}
-</div>
-{" "}
-<span style={{ fontSize: "13px", fontWeight: "500", color: "#fec84b", border: "1px solid rgba(254,200,75,0.4)", borderRadius: "999px", padding: "4px 12px" }}>
-{v?.dataChip}
-</span>
-{" "}
 <div style={{ fontSize: "20px", fontWeight: "500", color: "#eaecf0", fontVariantNumeric: "tabular-nums" }}>
 {v?.nowLabel}
 </div>
 {" "}
-</div>
-{" "}
 </header>
+{" "}
+<div aria-label={"Data status"} style={{ position: "absolute", right: "56px", bottom: "12px", fontSize: "13px", color: "#667085" }}>
+{v?.statusLine}
+</div>
 {" "}
 <nav aria-label={"Views"} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", height: "48px", flexShrink: "0" }}>
 {" "}
