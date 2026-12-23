@@ -19,7 +19,7 @@ Every number on the dashboard has an entry here. Change a definition here first,
 | SF Visits | Unique persons with `country_view` | PostHog | Confirmed |
 | Valuation shown | Unique persons with `valuation_shown` | PostHog | Confirmed |
 | M2 completed | Unique persons with `full_conversion` | PostHog | Confirmed |
-| In preparation · SIN | Deals of the cohort that reached the Preparation pipeline (22), or any later stage. Seller Info Needed is 4 of its stages: 358 reg doc missing, 378 serviceheft missing, 379 photos missing, 380 individual contacted | Pipedrive | Proposed |
+| In preparation · SIN | Deals of the cohort that reached the Preparation pipeline (22), or any later stage. Seller Info Needed is 5 of its stages (confirmed 23 Dec 2026): 358 reg doc missing, 380 individual contacted, 355 carvertical entry > 2500€, 378 serviceheft missing, 379 photos missing | Pipedrive | Seller Info Needed stages confirmed; the rest proposed |
 | Auktion finished · bids | Deals of the cohort seen in a Closing (18) stage with bids: 198, 199, 312, 357, 248, 291, 292, or won | Pipedrive | Proposed |
 | Offer accepted | Deals seen at 248 "mündliche Einigung", 291/292 "Vertrag erstellen", or won | Pipedrive | Proposed |
 | Sold (won) | Deals with status won (`won_time`). Shown in place of "Contract signed" | Pipedrive | Proposed |
