@@ -16,9 +16,9 @@ export default function AppShell({ children }) {
     try { window.localStorage.setItem('sos-nav', next ? 'rail' : 'wide'); } catch (e) { /* storage blocked */ }
   };
   return (
-    <div style={{ display: 'flex', width: '100vw', height: '100vh', overflow: 'hidden', background: '#101828' }}>
+    <div style={{ display: 'flex', width: '100vw', height: '100vh', overflow: 'hidden', background: '#fcfcfd' }}>
       {!kiosk && <AppNav collapsed={collapsed} onToggle={toggle} />}
-      <div style={{ flex: 1, minWidth: 0, height: '100vh', position: 'relative' }}>{children}</div>
+      <div className="sos-shell-bg" style={{ flex: 1, minWidth: 0, height: '100vh', position: 'relative' }}>{children}</div>
     </div>
   );
 }

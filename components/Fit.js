@@ -15,7 +15,7 @@ export default function Fit({ width, height, align = 'center', children }) {
     return () => ro.disconnect();
   }, [width, height]);
   return (
-    <div ref={box} style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: align, overflow: 'hidden', background: '#101828' }}>
+    <div ref={box} style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: align, overflow: 'hidden', background: 'transparent' }}>
       <div style={{ width: width * scale, height: height * scale, flexShrink: 0, visibility: scale ? 'visible' : 'hidden' }}>
         <div style={{ width, height, transform: `scale(${scale || 1})`, transformOrigin: '0 0' }}>{children}</div>
       </div>

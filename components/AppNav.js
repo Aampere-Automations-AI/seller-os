@@ -16,7 +16,7 @@ const VIEWS = [
 export const NAV_WIDE = 248;
 export const NAV_RAIL = 72;
 
-const C = { bg: '#0c111d', line: 'rgba(208,213,221,0.08)', text: '#d0d5dd', dim: '#667085', mint: '#3ec099', amber: '#fec84b', white: '#fcfcfd' };
+const C = { bg: '#1d2939', line: 'rgba(208,213,221,0.12)', text: '#d0d5dd', dim: '#667085', mint: '#3ec099', amber: '#fec84b', white: '#fcfcfd' };
 
 function statusOf(snap) {
   if (!snap) return { time: null, note: 'Sample data' };
@@ -72,8 +72,13 @@ export default function AppNav({ collapsed, onToggle }) {
   return (
     <aside aria-label="Seller OS navigation" className="sos-appnav" style={{ width: w, flexShrink: 0, height: '100vh', boxSizing: 'border-box', padding: collapsed ? '24px 12px' : '28px 16px 20px', background: C.bg, borderRight: `1px solid ${C.line}`, display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-sans)', transition: 'width 200ms' }}>
       <Link href="/" aria-label="Seller OS, go to Home" title="Home" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: collapsed ? 0 : '4px 10px', justifyContent: collapsed ? 'center' : 'flex-start', textDecoration: 'none', color: 'inherit' }}>
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 60 60" fill="none" strokeLinecap="round"><path d="M5 13 C 27 13, 31 30, 55 30" stroke="#84caff" strokeWidth="6" /><path d="M5 47 C 27 47, 31 30, 55 30" stroke="#a6f4c5" strokeWidth="6" /><path d="M5 30 H 55" stroke="#3ec099" strokeWidth="7" /></svg>
-        {!collapsed && <span style={{ display: 'flex', flexDirection: 'column' }}><span style={{ fontSize: 19, lineHeight: '24px', fontWeight: 600, letterSpacing: '-0.01em', color: C.white }}>Seller OS</span><span style={{ fontSize: 12, lineHeight: '16px', color: '#98a2b3' }}>Aampere</span></span>}
+        {/* Original Aampere files only (brand.aampere.com/logo): white monochrome on the dark nav, product name below the logo */}
+        {collapsed
+          ? <img src="/brand/aampere-symbol-white.svg" alt="Aampere" style={{ height: 24, width: 'auto', display: 'block' }} />
+          : <span style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <img src="/brand/aampere-logo-primary-white.svg" alt="Aampere" style={{ height: 30, width: 'auto', display: 'block', alignSelf: 'flex-start' }} />
+              <span style={{ fontSize: 19, lineHeight: '24px', fontWeight: 600, letterSpacing: '-0.01em', color: C.white }}>Seller OS</span>
+            </span>}
       </Link>
 
       <nav aria-label="Pages" style={{ marginTop: 32, display: 'flex', flexDirection: 'column', gap: 2 }}>

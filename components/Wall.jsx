@@ -4,10 +4,10 @@
 import React from 'react';
 import { DCLogic, useDC } from '../lib/dc';
 
-const CSS = "html body{margin:0;padding:0;background:#101828}\na{color:#d0d5dd}a:hover{color:#3ec099}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n@keyframes sosSoft{0%,100%{opacity:1}50%{opacity:.55}}\n@keyframes sosRing{0%,100%{box-shadow:0 0 0 0 rgba(254,200,75,0)}50%{box-shadow:0 0 0 6px rgba(254,200,75,.22)}}\n@keyframes sosFlow{0%{offset-distance:0%;opacity:0}8%{opacity:.9}92%{opacity:.9}100%{offset-distance:100%;opacity:0}}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-soft{animation:sosSoft 2.6s ease-in-out infinite}\n.sos-ring{animation:sosRing 2.6s ease-in-out infinite;border-radius:6px}\n.sos-flow{position:absolute;left:0;top:0;border-radius:50%;opacity:0;offset-rotate:0deg;animation-name:sosFlow;animation-timing-function:linear;animation-iteration-count:infinite}\n.sos-mono{font-family:var(--font-mono)}\n@media (prefers-reduced-motion: reduce){.sos-live,.sos-soft,.sos-ring{animation:none}.sos-flow{display:none}}";
+const CSS = "html body{margin:0;padding:0;background:#fcfcfd}\n.sos-light{\n  --green:#3ec099;--green-700:#37a987;--green-900:#236c56;--green-300:#a3e1ce;--green-50:#e0f5ef;--green-25:#f0faf7;\n  --bg:#fcfcfd;--text:#101828;--text-strong2:#344054;--text-2:#475467;--text-3:#667085;--line:#eaecf0;--gray-400:#98a2b3;--gray-300:#d0d5dd;\n  --warn:#b54708;--warn-dot:#f79009;--bad:#d92d20;\n  /* Calm glass (recommended): whiter, less see-through, less blur, softer colour shapes kept to the edges */\n  --glass:rgb(255 255 255 / 0.74);--glass-blur:blur(24px) saturate(140%);--glass-border:#d0d5dd;\n  --glass-shadow:inset 0 1px 0 rgb(255 255 255 / 0.9),0 1px 3px rgb(16 24 40 / 0.04),0 12px 32px rgb(16 24 40 / 0.06);\n  --tile:rgb(255 255 255 / 0.7);--scrim:rgb(16 24 40 / 0.28);\n  --blobs:\n    radial-gradient(calc(1920px*0.34) calc(1920px*0.34) at 0% 0%, rgb(163 225 206 / 0.55), transparent 62%),\n    radial-gradient(calc(1920px*0.30) calc(1920px*0.30) at 100% 8%, rgb(62 192 153 / 0.22), transparent 62%),\n    radial-gradient(calc(1920px*0.30) calc(1920px*0.30) at 85% 105%, rgb(35 108 86 / 0.14), transparent 62%),\n    radial-gradient(calc(1920px*0.28) calc(1920px*0.28) at 5% 100%, rgb(152 162 179 / 0.22), transparent 62%);\n  background:var(--blobs),#fcfcfd !important;color:var(--text);\n}\n.sos-light .sos-mono{color:inherit}\n.sos-light.sos-embedded{background:transparent !important}\n\n/* Dark left nav (Gray 800), so it stands apart from the light page */\n.sos-light .sos-navpanel{\n  --glass:#1d2939;--glass-blur:none;--glass-shadow:none;--glass-border:#1d2939;\n  --text:#fcfcfd;--text-strong2:#d0d5dd;--text-2:#98a2b3;--text-3:#98a2b3;--warn:#fec84b;--line:rgba(208,213,221,0.12);\n}\n.sos-light .sos-navpanel .sos-nav:hover{background:rgba(255,255,255,0.06) !important}\n\na{color:#d0d5dd}a:hover{color:#3ec099}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n@keyframes sosSoft{0%,100%{opacity:1}50%{opacity:.55}}\n@keyframes sosRing{0%,100%{box-shadow:0 0 0 0 rgba(254,200,75,0)}50%{box-shadow:0 0 0 6px rgba(254,200,75,.22)}}\n@keyframes sosFlow{0%{offset-distance:0%;opacity:0}8%{opacity:.9}92%{opacity:.9}100%{offset-distance:100%;opacity:0}}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-soft{animation:sosSoft 2.6s ease-in-out infinite}\n.sos-ring{animation:sosRing 2.6s ease-in-out infinite;border-radius:6px}\n.sos-flow{position:absolute;left:0;top:0;border-radius:50%;opacity:0;offset-rotate:0deg;animation-name:sosFlow;animation-timing-function:linear;animation-iteration-count:infinite}\n.sos-mono{font-family:var(--font-mono)}\n@media (prefers-reduced-motion: reduce){.sos-live,.sos-soft,.sos-ring{animation:none}.sos-flow{display:none}}";
 const DEFAULTS = {"embedded": false, "rotateSeconds": 15, "overviewSeconds": 30, "pulse": true};
 
-var C = { mint: '#3ec099', lmint: '#a3e1ce', blue: '#2e90fa', lblue: '#84caff', orange: '#ef6820', gray: '#98a2b3', good: '#6ce9a6', bad: '#fda29b', flat: '#d0d5dd', amber: '#fec84b' };
+var C = { mint: '#3ec099', lmint: '#a3e1ce', blue: '#236c56', lblue: '#236c56', orange: '#98a2b3', gray: '#98a2b3', good: '#236c56', bad: '#d92d20', flat: '#98a2b3', amber: '#b54708' };
 // Live data: the app fetches /api/data before loading this screen. On the design canvas it is absent and sample data shows.
 var LIVE_ALL = (typeof globalThis !== 'undefined' && globalThis.__SOS_LIVE) || null;
 var LIVE = LIVE_ALL && LIVE_ALL.posthog ? LIVE_ALL.posthog : null;
@@ -90,17 +90,17 @@ function riverVals() {
       var y = (RY0 + f * SEGT[i]).toFixed(1);
       pts.push((i === 0 ? 'M ' : 'L ') + (RX[i] + RNW) + ' ' + y, 'L ' + (i < L ? RX[i + 1] : REND) + ' ' + y);
     }
-    for (var p = 0; p < 5; p++) particles.push({ d: pts.join(' '), dur: 44, delay: -(p * 8.8 + tr * 2.9).toFixed(1), size: 4, color: 'rgba(255,255,255,0.85)' });
+    for (var p = 0; p < 5; p++) particles.push({ d: pts.join(' '), dur: 44, delay: -(p * 8.8 + tr * 2.9).toFixed(1), size: 4, color: 'rgba(16,24,40,0.06)' });
   });
   RD.forEach(function (dp) {
     var i = dp.from, sx = RX[i] + RNW, ya = RY0 + SEGT[i], yb = Math.max(RY0 + T[i], ya + 3), d = yb - ya, pend = i + 1 >= RPEND;
     bands.push({ d: bandP(sx, ya, yb, dp.ex, dp.lane - d / 2, dp.lane + d / 2), cls: dp.alert ? 'sos-soft' : '',
-      fill: dp.alert ? 'rgba(254,200,75,0.55)' : pend ? 'rgba(152,162,179,0.13)' : 'rgba(152,162,179,0.26)' });
+      fill: dp.alert ? 'rgba(220,104,3,0.55)' : pend ? 'rgba(152,162,179,0.20800000000000002)' : 'rgba(152,162,179,0.41600000000000004)' });
     var np = i === 0 ? 3 : 2;
-    for (var p = 0; p < np; p++) particles.push({ d: lineP(sx, (ya + yb) / 2, dp.ex, dp.lane), dur: 9, delay: -(p * 9 / np).toFixed(1), size: 4, color: dp.alert ? C.amber : 'rgba(208,213,221,0.75)' });
+    for (var p = 0; p < np; p++) particles.push({ d: lineP(sx, (ya + yb) / 2, dp.ex, dp.lane), dur: 9, delay: -(p * 9 / np).toFixed(1), size: 4, color: dp.alert ? C.amber : 'rgba(71,84,103,0.75)' });
     var n = dp.n != null ? dp.n : RN[i][1] - RN[i + 1][1];
     labels.push({ x: dp.lx != null ? dp.lx : dp.ex + 8, y: dp.ly != null ? dp.ly : dp.lane - 20, label: dp.label, n: LIVE && pend ? '–' : n.toLocaleString('en-US'),
-      color: dp.alert ? C.amber : '#98a2b3', numColor: dp.alert ? C.amber : pend ? '#98a2b3' : '#d0d5dd' });
+      color: dp.alert ? C.amber : '#667085', numColor: dp.alert ? C.amber : pend ? '#667085' : '#475467' });
   });
   // sellers who skip M2: Sell-In-Future (120) and abandoned (670), each into its own pool
   var sifShare = LIVE ? LIVE.river.sif / Math.max(1, LIVE.river.sif + LIVE.river.pool7) : 120 / 790;
@@ -118,7 +118,7 @@ function riverVals() {
   ];
   pools.forEach(function (pl) {
     var d = pl.yb - pl.ya;
-    bands.push({ d: bandP(vx, pl.ya, pl.yb, pl.ex, pl.lane - d / 2, pl.lane + d / 2), fill: 'rgba(46,144,250,0.5)', cls: '' });
+    bands.push({ d: bandP(vx, pl.ya, pl.yb, pl.ex, pl.lane - d / 2, pl.lane + d / 2), fill: 'rgba(35,108,86,0.5)', cls: '' });
     for (var p = 0; p < 2; p++) particles.push({ d: lineP(vx, (pl.ya + pl.yb) / 2, pl.ex, pl.lane), dur: 9, delay: -(p * 4.5).toFixed(1), size: 4, color: C.lblue });
     for (var r = 0; r < 3; r++) particles.push({ d: pl.ret, dur: 10, delay: -(r * 3.3).toFixed(1), size: 5, color: C.lblue });
     pl.waterTop = 520 + Math.round(170 * (1 - pl.level)); pl.waterH = 690 - pl.waterTop - 1;
@@ -131,7 +131,7 @@ function riverVals() {
   ];
   tribs.forEach(function (tb) {
     bands.push({ d: bandP(175, tb.lane - tb.t / 2, tb.lane + tb.t / 2, RX[1], tb.ya, tb.ya + tb.t), fill: 'rgba(62,192,153,0.75)', cls: '' });
-    for (var p = 0; p < 2; p++) particles.push({ d: lineP(175, tb.lane, RX[1], tb.ya + tb.t / 2), dur: 7, delay: -(p * 3.5).toFixed(1), size: 4, color: 'rgba(255,255,255,0.85)' });
+    for (var p = 0; p < 2; p++) particles.push({ d: lineP(175, tb.lane, RX[1], tb.ya + tb.t / 2), dur: 7, delay: -(p * 3.5).toFixed(1), size: 4, color: 'rgba(16,24,40,0.06)' });
     tb.barY = tb.lane - tb.t / 2; tb.barH = tb.t;
   });
   return {
@@ -139,7 +139,7 @@ function riverVals() {
     rNodes: RN.map(function (n, i) {
       var lx = Math.min(Math.max(RX[i] + 5 - 62, 0), 1276 - 124), pend = i >= RPEND;
       return { x: RX[i], h: T[i], label: n[0], nLabel: LIVE && pend ? '–' : n[1].toLocaleString('en-US'), lx: i === 0 ? 0 : lx,
-        numColor: pend ? '#98a2b3' : '#fcfcfd', note: pend ? (LIVE && RPEND < 8 && i < 8 ? 'Pipedrive sync pending' : 'definition pending') : '',
+        numColor: pend ? '#667085' : '#101828', note: pend ? (LIVE && RPEND < 8 && i < 8 ? 'Pipedrive sync pending' : 'definition pending') : '',
         align: i === 0 ? 'flex-start' : 'center', talign: i === 0 ? 'left' : 'center' };
     })
   };
@@ -151,7 +151,7 @@ function weekBars(series, shares, colors, pulse) {
   var max = Math.max.apply(null, series), tot = shares.reduce(function (a, b) { return a + b; }, 0) || 1;
   return series.map(function (v, w) {
     var now = w === series.length - 1;
-    return { h: Math.round(v / max * 100), border: now ? '1.5px dashed rgba(208,213,221,0.7)' : '0 solid transparent',
+    return { h: Math.round(v / max * 100), border: now ? '1.5px dashed rgba(71,84,103,0.70)' : '0 solid transparent',
       fill: now ? Math.round(PROG * 100) : 100, op: now ? 0.8 : 1, cls: now && pulse ? 'sos-soft' : '',
       segs: colors.map(function (c, j) { return { color: c, pct: (shares[j] / tot * 100).toFixed(1) }; }) };
   });
@@ -209,8 +209,8 @@ function stepRowsLive(def, split, pulse) {
     var hi = segLoss.length ? Math.max.apply(null, segLoss) : 0;
     rows.push({ name: r[0], event: r[1], nLabel: r[2].toLocaleString('en-US'), w: (r[2] / max * 100).toFixed(1),
       segs: names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, pct: ((seg[j] || 0) / tot * 100).toFixed(1) }; }),
-      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#d0d5dd', cls: i === worst && pulse ? 'sos-soft' : '',
-      nameColor: i < def.window ? '#98a2b3' : '#eaecf0', tag: i === def.window ? def.tag : '',
+      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', cls: i === worst && pulse ? 'sos-soft' : '',
+      nameColor: i < def.window ? '#667085' : '#101828', tag: i === def.window ? def.tag : '',
       segLoss: nx ? names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, name: nm.replace('Samsung Internet', 'Samsung'), v: Math.round(segLoss[j] * 100) + '%', weight: segLoss[j] === hi ? 700 : 400 }; }) : [] });
   });
   return rows;
@@ -229,8 +229,8 @@ function stepRows(def, split, pulse) {
     var segLoss = S.mult.map(function (m) { return Math.min(0.95, loss * m); }), hi = Math.max.apply(null, segLoss);
     rows.push({ name: r[0], event: r[1], nLabel: r[2].toLocaleString('en-US'), w: (r[2] / max * 100).toFixed(1),
       segs: S.segs.map(function (g, j) { return { color: g[2], pct: (sh[j] * 100).toFixed(1) }; }),
-      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#d0d5dd', cls: i === worst && pulse ? 'sos-soft' : '',
-      nameColor: i < def.window ? '#98a2b3' : '#eaecf0', tag: i === def.window ? def.tag : '',
+      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', cls: i === worst && pulse ? 'sos-soft' : '',
+      nameColor: i < def.window ? '#667085' : '#101828', tag: i === def.window ? def.tag : '',
       segLoss: nx ? S.segs.map(function (g, j) { return { color: g[2], name: g[1], v: Math.round(segLoss[j] * 100) + '%', weight: segLoss[j] === hi ? 700 : 400 }; }) : [] });
     if (nx) {
       var keep = sh.map(function (s, j) { return s * (1 - segLoss[j]); }), t = keep.reduce(function (a, b) { return a + b; }, 0);
@@ -242,16 +242,16 @@ function stepRows(def, split, pulse) {
 
 // ---------- 3 · Bring sellers back ----------
 var SIF_STATS = [
-  { n: '120', label: 'SIF sellers this week', note: 'remind me later, with a date', color: '#fcfcfd' },
+  { n: '120', label: 'SIF sellers this week', note: 'remind me later, with a date', color: '#101828' },
   { n: '33%', label: 'back near their planned date', note: 'Key Metric 2', color: C.lblue },
-  { n: '–', label: 'SIF sellers who sold', note: 'sale definition pending', color: '#98a2b3' }
+  { n: '–', label: 'SIF sellers who sold', note: 'sale definition pending', color: '#667085' }
 ];
 var SIF_HIST = [['Jan', 22], ['Feb', 18], ['Mar', 25], ['Apr', 14], ['May', 9], ['Jun', 11], ['Jul', 6], ['Aug', 4], ['Sep', 5], ['Oct', 2], ['Nov', 1], ['Dec', 3]];
 if (LIVE) {
   SIF_STATS = [
-    { n: fmtN(LIVE.thisWeek.remindLater), label: 'SIF sellers this week', note: 'remind me later, so far this week', color: '#fcfcfd' },
+    { n: fmtN(LIVE.thisWeek.remindLater), label: 'SIF sellers this week', note: 'remind me later, so far this week', color: '#101828' },
     { n: fmtP(LIVE.retention.sifBack.rate), label: 'back near their planned date', note: 'within 30 days of it · Key Metric 2 signal', color: C.lblue },
-    { n: '–', label: 'SIF sellers who sold', note: 'needs the Pipedrive sync', color: '#98a2b3' }
+    { n: '–', label: 'SIF sellers who sold', note: 'needs the Pipedrive sync', color: '#667085' }
   ];
   SIF_HIST = LIVE.sifDates;
 }
@@ -271,8 +271,8 @@ if (LIVE) {
 var MOSAIC = MOS_LABELS.map(function (lb, i) {
   return { label: lb, cells: MOS_COLS.map(function (col) {
     var v = col[i];
-    return v == null ? { v: '', bg: 'transparent', border: '1px dashed rgba(208,213,221,0.22)' }
-      : { v: v.toFixed(1) + '%', bg: 'rgba(46,144,250,' + (0.12 + v / MOS_MAX * 0.7).toFixed(2) + ')', border: '0 solid transparent' };
+    return v == null ? { v: '', bg: 'transparent', border: '1px dashed rgba(16,24,40,0.07)' }
+      : { v: v.toFixed(1) + '%', bg: 'rgba(35,108,86,' + (0.12 + v / MOS_MAX * 0.7).toFixed(2) + ')', border: '0 solid transparent' };
   }) };
 });
 
@@ -414,16 +414,17 @@ class Component extends DCLogic {
       tabs: TABS.map(function (t, i) {
         var on = i === idx;
         return { label: t.tab, aria: t.alert ? t.tab + ', has something worth a look' : t.tab, alert: !!t.alert && pulse,
-          dot: on ? '#101828' : C.amber, prog: on ? self.state.prog : 0, bg: on ? C.mint : 'transparent', fg: on ? '#101828' : '#d0d5dd',
-          fw: on ? 600 : 500, bd: on ? C.mint : 'rgba(208,213,221,0.16)', pick: function () { self.setState({ idx: i, prog: 0 }); } };
+          dot: on ? '#ffffff' : C.amber, prog: on ? self.state.prog : 0, bg: on ? C.mint : 'transparent', fg: on ? '#ffffff' : '#475467',
+          fw: on ? 600 : 500, bd: on ? C.mint : 'rgba(16,24,40,0.07)', pick: function () { self.setState({ idx: i, prog: 0 }); } };
       }),
       nextLabel: this.state.paused ? 'Rotation paused on ' + tab.tab : 'Next: ' + next.tab + ' in ' + left + ' s',
       pauseLabel: this.state.paused ? 'Resume' : 'Pause',
       togglePause: function () { self.setState({ paused: !self.state.paused }); },
-      alert: !!tab.alert, bigColor: tab.alert ? C.amber : '#fcfcfd',
+      alert: !!tab.alert, bigColor: tab.alert ? C.amber : '#101828',
       km1Pill: LIVE || PD ? km1Label() : '4.4%', km2Pill: LIVE ? fmtP(LIVE.retention.back90.rate) + ' · 90d' : '22%',
       updatedLabel: LIVE ? '· updated ' + berlinTime(LIVE.asOf) : '· updated 22:06',
       dataChip: PD ? (PD_READY ? 'Payout: definition pending' : 'Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? 'Pipedrive part: sample' : 'Sample data',
+      embCls: this.props.embedded ? 'sos-embedded' : '',
       showHomeBtn: !this.props.embedded, embedded: !!this.props.embedded, headTitle: TABS[this.state.idx].tab,
       statusLine: (LIVE ? 'Updated ' + berlinTime(LIVE.asOf) : 'Sample data') + (PD ? (PD_READY ? ' · Payout: definition pending' : ' · Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? ' · Pipedrive part: sample data' : ''),
       nowLabel: LIVE ? berlinTime(new Date().toISOString(), true) : 'Wed 16 Dec · 22:06',
@@ -447,7 +448,7 @@ class Component extends DCLogic {
       var si = this.state.split[id] || 0, sk = tab.splits[si], S = SPLITS[sk];
       v.splitChips = tab.splits.map(function (k, j) {
         var on = j === si;
-        return { label: SPLIT_LABEL[k], bg: on ? 'rgba(62,192,153,0.16)' : 'transparent', fg: on ? C.mint : '#d0d5dd', bd: on ? C.mint : 'rgba(208,213,221,0.16)',
+        return { label: SPLIT_LABEL[k], bg: on ? 'rgba(62,192,153,0.16)' : 'transparent', fg: on ? C.mint : '#475467', bd: on ? C.mint : 'rgba(16,24,40,0.07)',
           pick: function () { var s = Object.assign({}, self.state.split); s[id] = j; self.setState({ split: s }); } };
       });
       v.legendTitle = 'Split by ' + S.title;
@@ -480,15 +481,15 @@ class Component extends DCLogic {
       v.saleStages = SALE_LIVE.map(function (s) {
         var last = s.series[s.series.length - 2] || 0;
         return { label: s.label, nLabel: s.pend ? '–' : fmtN(last), d: s.pend ? 'definition pending' : 'week of ' + PD.weeks[PD.weeks.length - 2].label + ' · still filling',
-          dColor: '#98a2b3', h: Math.max(64, Math.round(260 * Math.sqrt(Math.max.apply(null, s.series.concat([1])) / smax))), ring: s.alert && pulse ? 'sos-ring' : '',
-          labelColor: s.alert ? C.amber : '#d0d5dd', note: s.pend ? 'definition pending' : s.note || '',
-          noteColor: s.pend ? '#98a2b3' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
+          dColor: '#667085', h: Math.max(64, Math.round(260 * Math.sqrt(Math.max.apply(null, s.series.concat([1])) / smax))), ring: s.alert && pulse ? 'sos-ring' : '',
+          labelColor: s.alert ? C.amber : '#475467', note: s.pend ? 'definition pending' : s.note || '',
+          noteColor: s.pend ? '#667085' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
           hasConn: s.conv != null, conv: s.conv != null ? s.conv + '%' : '', connH: s.conv != null ? Math.round(4 + s.conv * 0.22) : 0,
           weeks: weekBars(s.series.map(function (x) { return x || 0; }), [1], [C.mint], pulse) };
       });
       var sinMax = Math.max.apply(null, SIN_ROWS.map(function (r) { return r[1]; }).concat([1]));
       v.sinRows = SIN_ROWS.map(function (r) {
-        return { name: r[0], n: r[1], w: Math.round(r[1] / sinMax * 100), days: r[2] == null ? 'too few followed to time' : 'median ' + r[2].toFixed(1) + ' days waiting', daysColor: r[2] > 4 ? C.amber : '#d0d5dd' };
+        return { name: r[0], n: r[1], w: Math.round(r[1] / sinMax * 100), days: r[2] == null ? 'too few followed to time' : 'median ' + r[2].toFixed(1) + ' days waiting', daysColor: r[2] > 4 ? C.amber : '#475467' };
       });
     } else if (id === 'sale') {
       v.saleStages = SALE.map(function (s, i) {
@@ -496,15 +497,15 @@ class Component extends DCLogic {
         var avg = series.slice(0, 8).reduce(function (a, b) { return a + b; }, 0) / 8, pace = Math.round((series[8] / avg - 1) * 100);
         return { label: s.label, nLabel: Math.round(series[8] * PROG).toLocaleString('en-US'),
           d: s.pend ? 'this week so far' : (pace > 0 ? '+' : pace < 0 ? '−' : '±') + Math.abs(pace) + '% pace',
-          dColor: s.pend ? '#98a2b3' : pace > 1 ? C.good : pace < -1 ? C.bad : C.flat,
+          dColor: s.pend ? '#667085' : pace > 1 ? C.good : pace < -1 ? C.bad : C.flat,
           h: Math.max(64, Math.round(260 * Math.sqrt(s.base / 640))), ring: s.alert && pulse ? 'sos-ring' : '',
-          labelColor: s.alert ? C.amber : '#d0d5dd', note: s.pend ? 'definition pending' : s.note || '',
-          noteColor: s.pend ? '#98a2b3' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
+          labelColor: s.alert ? C.amber : '#475467', note: s.pend ? 'definition pending' : s.note || '',
+          noteColor: s.pend ? '#667085' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
           hasConn: !!s.conv, conv: s.conv ? s.conv + '%' : '', connH: s.conv ? Math.round(4 + s.conv * 0.22) : 0,
           weeks: weekBars(series, [1], [C.mint], pulse) };
       });
       v.sinRows = SIN_ROWS.map(function (r) {
-        return { name: r[0], n: r[1], w: Math.round(r[1] / 140 * 100), days: 'median ' + r[2].toFixed(1) + ' days waiting', daysColor: r[2] > 4 ? C.amber : '#d0d5dd' };
+        return { name: r[0], n: r[1], w: Math.round(r[1] / 140 * 100), days: 'median ' + r[2].toFixed(1) + ' days waiting', daysColor: r[2] > 4 ? C.amber : '#475467' };
       });
     }
     if (id !== 'overview') {
@@ -523,26 +524,18 @@ export default function WallView(props) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-<div style={{ width: "1920px", height: "1080px", boxSizing: "border-box", padding: "40px 56px", position: "relative", background: "#101828", color: "#f2f4f7", fontFamily: "var(--font-sans)", display: "flex", flexDirection: "column", gap: "24px", overflow: "hidden" }}>
+<div className={`sos-light ${v?.embCls}`} style={{ width: "1920px", height: "1080px", boxSizing: "border-box", padding: "40px 56px", position: "relative", background: "transparent", color: "var(--text)", fontFamily: "var(--font-sans)", display: "flex", flexDirection: "column", gap: "24px", overflow: "hidden" }}>
 {" "}
 <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", height: "60px", flexShrink: "0" }}>
 {" "}
 {v?.showHomeBtn ? (<>
 <a href={"/"} aria-label={"Seller OS, go to Home"} title={"Back to Home"} style={{ display: "flex", flexDirection: "column", gap: "2px", textDecoration: "none", color: "inherit" }}>
 {" "}
-<h1 style={{ margin: "0", fontSize: "32px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd", display: "flex", alignItems: "center", gap: "12px" }}>
-<svg aria-hidden={"true"} width={"34"} height={"34"} viewBox={"0 0 60 60"} fill={"none"} strokeLinecap={"round"}>
-<path d={"M5 13 C 27 13, 31 30, 55 30"} stroke={"#84caff"} strokeWidth={"6"}>
-</path>
-<path d={"M5 47 C 27 47, 31 30, 55 30"} stroke={"#a6f4c5"} strokeWidth={"6"}>
-</path>
-<path d={"M5 30 H 55"} stroke={"#3ec099"} strokeWidth={"7"}>
-</path>
-</svg>
+<h1 style={{ margin: "0", fontSize: "32px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--text)", display: "flex", alignItems: "center", gap: "12px" }}>
 {"Seller OS"}
 </h1>
 {" "}
-<div style={{ fontSize: "16px", color: "#98a2b3" }}>
+<div style={{ fontSize: "16px", color: "var(--text-2)" }}>
 {"Aampere \u00b7 increase conversion rate, from first visit to payout and back"}
 </div>
 {" "}
@@ -551,23 +544,23 @@ export default function WallView(props) {
 {" "}
 {v?.embedded ? (<>
 <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-<h1 style={{ margin: "0", fontSize: "32px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd" }}>
+<h1 style={{ margin: "0", fontSize: "32px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--text)" }}>
 {v?.headTitle}
 </h1>
-<div style={{ fontSize: "16px", color: "#98a2b3" }}>
+<div style={{ fontSize: "16px", color: "var(--text-2)" }}>
 {"Seller journey \u00b7 increase conversion rate, from first visit to payout and back"}
 </div>
 </div>
 </>) : null}
 {" "}
-<div style={{ fontSize: "20px", fontWeight: "500", color: "#eaecf0", fontVariantNumeric: "tabular-nums" }}>
+<div style={{ fontSize: "20px", fontWeight: "500", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {v?.nowLabel}
 </div>
 {" "}
 </header>
 {" "}
 {v?.showHomeBtn ? (<>
-<div aria-label={"Data status"} style={{ position: "absolute", right: "56px", bottom: "12px", fontSize: "13px", color: "#667085" }}>
+<div aria-label={"Data status"} style={{ position: "absolute", right: "56px", bottom: "12px", fontSize: "13px", color: "var(--text-3)" }}>
 {v?.statusLine}
 </div>
 </>) : null}
@@ -577,7 +570,7 @@ export default function WallView(props) {
 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
 {" "}
 {v?.showHomeBtn ? (<>
-<a href={"/"} style={{ height: "48px", display: "flex", alignItems: "center", gap: "8px", padding: "0 18px", marginRight: "8px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", color: "#d0d5dd", fontSize: "17px", fontWeight: "500", textDecoration: "none" }}>
+<a href={"/"} style={{ height: "48px", display: "flex", alignItems: "center", gap: "8px", padding: "0 18px", marginRight: "8px", borderRadius: "8px", border: "1px solid var(--line)", color: "var(--text-strong2)", fontSize: "17px", fontWeight: "500", textDecoration: "none" }}>
 <svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
 <path d={"M3 11l9-7 9 7"}>
 </path>
@@ -602,7 +595,7 @@ export default function WallView(props) {
 <span>
 {tab?.label}
 </span>
-<span aria-hidden={"true"} style={{ position: "absolute", left: "0", bottom: "0", height: "3px", width: `${tab?.prog}%`, background: "rgba(16,24,40,0.45)" }}>
+<span aria-hidden={"true"} style={{ position: "absolute", left: "0", bottom: "0", height: "3px", width: `${tab?.prog}%`, background: "var(--tile)" }}>
 </span>
 </button>
 {" "}
@@ -610,13 +603,13 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "16px", fontSize: "15px", color: "#98a2b3" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "16px", fontSize: "15px", color: "var(--text-2)" }}>
 {" "}
 <span>
 {v?.nextLabel}
 </span>
 {" "}
-<button onClick={v?.togglePause} aria-label={v?.pauseLabel} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 16px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "15px", cursor: "pointer" }}>
+<button onClick={v?.togglePause} aria-label={v?.pauseLabel} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 16px", borderRadius: "8px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", fontFamily: "var(--font-sans)", fontSize: "15px", cursor: "pointer" }}>
 {" "}
 <svg aria-hidden={"true"} width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} strokeLinecap={"round"}>
 <path d={"M9 5v14M15 5v14"}>
@@ -633,7 +626,7 @@ export default function WallView(props) {
 {" "}
 {v?.isOverview ? (<>
 {" "}
-<section aria-label={"Seller river"} style={{ flex: "1", minWidth: "0", background: "#1d2939", borderRadius: "8px", padding: "24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "12px" }}>
+<section aria-label={"Seller river"} style={{ flex: "1", minWidth: "0", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "8px", padding: "24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "12px" }}>
 {" "}
 <div style={{ position: "relative", width: "1276px", height: "700px", flexShrink: "0", marginTop: "24px" }}>
 {" "}
@@ -648,16 +641,16 @@ export default function WallView(props) {
 {" "}
 {(v?.rPools || []).map((pl, pl__i) => (<React.Fragment key={pl__i}>
 {" "}
-<rect x={pl?.x} y={"520"} width={pl?.w} height={"170"} rx={"12"} fill={"rgba(46,144,250,0.08)"} stroke={"rgba(46,144,250,0.45)"} strokeWidth={"1.5"}>
+<rect x={pl?.x} y={"520"} width={pl?.w} height={"170"} rx={"12"} fill={"rgba(35,108,86,0.08)"} stroke={"rgba(35,108,86,0.45)"} strokeWidth={"1.5"}>
 </rect>
 {" "}
-<rect x={pl?.x1} y={pl?.waterTop} width={pl?.w2} height={pl?.waterH} rx={"10"} fill={"rgba(46,144,250,0.26)"}>
+<rect x={pl?.x1} y={pl?.waterTop} width={pl?.w2} height={pl?.waterH} rx={"10"} fill={"rgba(35,108,86,0.26)"}>
 </rect>
 {" "}
-<line className={"sos-soft"} x1={pl?.x1} y1={pl?.waterTop} x2={pl?.x2} y2={pl?.waterTop} stroke={"#2e90fa"} strokeWidth={"2"}>
+<line className={"sos-soft"} x1={pl?.x1} y1={pl?.waterTop} x2={pl?.x2} y2={pl?.waterTop} stroke={"var(--green-900)"} strokeWidth={"2"}>
 </line>
 {" "}
-<path d={pl?.ret} fill={"none"} stroke={"#2e90fa"} strokeWidth={"2.5"} strokeLinecap={"round"} opacity={"0.85"}>
+<path d={pl?.ret} fill={"none"} stroke={"var(--green-900)"} strokeWidth={"2.5"} strokeLinecap={"round"} opacity={"0.85"}>
 </path>
 {" "}
 </React.Fragment>))}
@@ -671,14 +664,14 @@ export default function WallView(props) {
 {" "}
 {(v?.rNodes || []).map((nd, nd__i) => (<React.Fragment key={nd__i}>
 {" "}
-<rect x={nd?.x} y={"110"} width={"10"} height={nd?.h} rx={"2"} fill={"#f2f4f7"}>
+<rect x={nd?.x} y={"110"} width={"10"} height={nd?.h} rx={"2"} fill={"#344054"} fillOpacity={"0.55"}>
 </rect>
 {" "}
 </React.Fragment>))}
 {" "}
 {(v?.rTribs || []).map((tb, tb__i) => (<React.Fragment key={tb__i}>
 {" "}
-<rect x={"165"} y={tb?.barY} width={"10"} height={tb?.barH} rx={"2"} fill={"#f2f4f7"}>
+<rect x={"165"} y={tb?.barY} width={"10"} height={tb?.barH} rx={"2"} fill={"#344054"} fillOpacity={"0.55"}>
 </rect>
 {" "}
 </React.Fragment>))}
@@ -696,7 +689,7 @@ export default function WallView(props) {
 {" "}
 <div style={{ position: "absolute", left: `${nd?.lx}px`, top: "12px", width: "124px", height: "92px", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: nd?.align, textAlign: nd?.talign, gap: "2px" }}>
 {" "}
-<span style={{ fontSize: "13px", lineHeight: "1.3", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", lineHeight: "1.3", color: "var(--text-2)" }}>
 {nd?.label}
 </span>
 {" "}
@@ -704,7 +697,7 @@ export default function WallView(props) {
 {nd?.nLabel}
 </span>
 {" "}
-<span style={{ fontSize: "12px", fontStyle: "italic", color: "#98a2b3" }}>
+<span style={{ fontSize: "12px", fontStyle: "italic", color: "var(--text-2)" }}>
 {nd?.note}
 </span>
 {" "}
@@ -732,11 +725,11 @@ export default function WallView(props) {
 {" "}
 <div style={{ position: "absolute", left: "0", top: `${tb?.ly}px`, width: "158px", display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right", gap: "1px" }}>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3", whiteSpace: "nowrap" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)", whiteSpace: "nowrap" }}>
 {tb?.label}
 </span>
 {" "}
-<span style={{ fontSize: "15px", fontWeight: "600", color: "#d0d5dd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ fontSize: "15px", fontWeight: "600", color: "var(--text-strong2)", fontVariantNumeric: "tabular-nums" }}>
 {tb?.n}
 </span>
 {" "}
@@ -746,21 +739,21 @@ export default function WallView(props) {
 {" "}
 {(v?.rPools || []).map((pl, pl__i) => (<React.Fragment key={pl__i}>
 {" "}
-<div style={{ position: "absolute", left: `${pl?.retX}px`, top: "528px", fontSize: "13px", color: "#84caff", whiteSpace: "nowrap" }}>
+<div style={{ position: "absolute", left: `${pl?.retX}px`, top: "528px", fontSize: "13px", color: "var(--green-900)", whiteSpace: "nowrap" }}>
 {pl?.retLabel}
 </div>
 {" "}
 <div style={{ position: "absolute", left: `${pl?.tx}px`, top: `${pl?.titleY}px`, width: `${pl?.tw}px`, display: "flex", flexDirection: "column", gap: "2px" }}>
 {" "}
-<span style={{ fontSize: "15px", fontWeight: "600", color: "#fcfcfd" }}>
+<span style={{ fontSize: "15px", fontWeight: "600", color: "var(--text)" }}>
 {pl?.title}
 </span>
 {" "}
-<span style={{ fontSize: "13px", lineHeight: "1.35", color: "#d0d5dd" }}>
+<span style={{ fontSize: "13px", lineHeight: "1.35", color: "var(--text-strong2)" }}>
 {pl?.l2}
 </span>
 {" "}
-<span style={{ fontSize: "13px", lineHeight: "1.35", color: "#d0d5dd" }}>
+<span style={{ fontSize: "13px", lineHeight: "1.35", color: "var(--text-strong2)" }}>
 {pl?.l3}
 </span>
 {" "}
@@ -770,7 +763,7 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "24px", paddingTop: "12px", borderTop: "1px solid rgba(208,213,221,0.10)", fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "24px", paddingTop: "12px", borderTop: "1px solid var(--line)", fontSize: "13px", color: "var(--text-2)" }}>
 {" "}
 <span style={{ fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase" }}>
 {v?.riverCap}
@@ -788,21 +781,21 @@ export default function WallView(props) {
 {" "}
 {v?.isArrival ? (<>
 {" "}
-<section aria-label={"How sellers arrive"} style={{ flex: "1", minWidth: "0", background: "#1d2939", borderRadius: "8px", padding: "28px 32px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "12px" }}>
+<section aria-label={"How sellers arrive"} style={{ flex: "1", minWidth: "0", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "8px", padding: "28px 32px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "12px" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", height: "44px", flexShrink: "0" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
-<span style={{ fontSize: "22px", fontWeight: "600", color: "#fcfcfd" }}>
+<span style={{ fontSize: "22px", fontWeight: "600", color: "var(--text)" }}>
 {"1 \u00b7 How sellers arrive"}
 </span>
-<span style={{ fontSize: "14px", color: "#98a2b3" }}>
+<span style={{ fontSize: "14px", color: "var(--text-2)" }}>
 {"unique persons, this week \u00b7 bars: 9 weeks"}
 </span>
 </div>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-<span style={{ fontSize: "13px", color: "#98a2b3", marginRight: "4px" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)", marginRight: "4px" }}>
 {"Split by"}
 </span>
 {" "}
@@ -822,7 +815,7 @@ export default function WallView(props) {
 {" "}
 {(v?.lanes || []).map((ln, ln__i) => (<React.Fragment key={ln__i}>
 {" "}
-<div style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "center", gap: "32px", borderTop: "1px solid rgba(208,213,221,0.10)" }}>
+<div style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "center", gap: "32px", borderTop: "1px solid var(--line)" }}>
 {" "}
 <div style={{ width: "270px", flexShrink: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
 {" "}
@@ -830,11 +823,11 @@ export default function WallView(props) {
 {ln?.code}
 </span>
 {" "}
-<span style={{ fontSize: "20px", fontWeight: "600", lineHeight: "1.3", color: "#fcfcfd" }}>
+<span style={{ fontSize: "20px", fontWeight: "600", lineHeight: "1.3", color: "var(--text)" }}>
 {ln?.name}
 </span>
 {" "}
-<span style={{ fontSize: "14px", lineHeight: "1.4", color: "#98a2b3" }}>
+<span style={{ fontSize: "14px", lineHeight: "1.4", color: "var(--text-2)" }}>
 {ln?.desc}
 </span>
 {" "}
@@ -846,10 +839,10 @@ export default function WallView(props) {
 {" "}
 {sp?.hasArrow ? (<>
 <div style={{ width: "52px", flexShrink: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "2px" }}>
-<span style={{ fontSize: "13px", fontWeight: "600", color: "#d0d5dd" }}>
+<span style={{ fontSize: "13px", fontWeight: "600", color: "var(--text-strong2)" }}>
 {sp?.rate}
 </span>
-<span aria-hidden={"true"} style={{ fontSize: "18px", color: "#98a2b3" }}>
+<span aria-hidden={"true"} style={{ fontSize: "18px", color: "var(--text-2)" }}>
 {"\u2192"}
 </span>
 </div>
@@ -862,15 +855,15 @@ export default function WallView(props) {
 {" "}
 <div style={{ width: "104px", flexShrink: "0", display: "flex", flexDirection: "column", gap: "4px", opacity: sp?.op }}>
 {" "}
-<span style={{ fontSize: "26px", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ fontSize: "26px", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {sp?.n}
 </span>
 {" "}
-<span style={{ fontSize: "13px", lineHeight: "1.3", color: "#d0d5dd" }}>
+<span style={{ fontSize: "13px", lineHeight: "1.3", color: "var(--text-strong2)" }}>
 {sp?.label}
 </span>
 {" "}
-<span style={{ fontSize: "12px", fontStyle: "italic", color: "#98a2b3" }}>
+<span style={{ fontSize: "12px", fontStyle: "italic", color: "var(--text-2)" }}>
 {sp?.note}
 </span>
 {" "}
@@ -905,7 +898,7 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {ln?.cap}
 </span>
 {" "}
@@ -917,9 +910,9 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "24px", paddingTop: "14px", borderTop: "1px solid rgba(208,213,221,0.10)", fontSize: "15px", color: "#d0d5dd" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "24px", paddingTop: "14px", borderTop: "1px solid var(--line)", fontSize: "15px", color: "var(--text-strong2)" }}>
 {" "}
-<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-2)" }}>
 {v?.legendTitle}
 </span>
 {" "}
@@ -933,8 +926,8 @@ export default function WallView(props) {
 {" "}
 </React.Fragment>))}
 {" "}
-<div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#98a2b3" }}>
-<span aria-hidden={"true"} style={{ width: "10px", height: "16px", boxSizing: "border-box", border: "1.5px dashed rgba(208,213,221,0.7)", borderRadius: "2px", display: "inline-block" }}>
+<div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "var(--text-2)" }}>
+<span aria-hidden={"true"} style={{ width: "10px", height: "16px", boxSizing: "border-box", border: "1.5px dashed var(--line)", borderRadius: "2px", display: "inline-block" }}>
 </span>
 <span>
 {"1 bar = 1 week \u00b7 dashed = this week, outline at current pace"}
@@ -949,21 +942,21 @@ export default function WallView(props) {
 {" "}
 {v?.isSteps ? (<>
 {" "}
-<section aria-label={v?.stepsTitle} style={{ flex: "1", minWidth: "0", background: "#1d2939", borderRadius: "8px", padding: "28px 32px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "10px" }}>
+<section aria-label={v?.stepsTitle} style={{ flex: "1", minWidth: "0", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "8px", padding: "28px 32px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "10px" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", height: "44px", flexShrink: "0" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
-<span style={{ fontSize: "22px", fontWeight: "600", color: "#fcfcfd" }}>
+<span style={{ fontSize: "22px", fontWeight: "600", color: "var(--text)" }}>
 {v?.stepsTitle}
 </span>
-<span style={{ fontSize: "14px", color: "#98a2b3" }}>
+<span style={{ fontSize: "14px", color: "var(--text-2)" }}>
 {v?.stepsCap}
 </span>
 </div>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-<span style={{ fontSize: "13px", color: "#98a2b3", marginRight: "4px" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)", marginRight: "4px" }}>
 {"Split by"}
 </span>
 {" "}
@@ -979,7 +972,7 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "16px", height: "24px", flexShrink: "0", fontSize: "12px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "16px", height: "24px", flexShrink: "0", fontSize: "12px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-2)" }}>
 {" "}
 <span style={{ width: "270px" }}>
 {"Step"}
@@ -1003,7 +996,7 @@ export default function WallView(props) {
 {" "}
 {(v?.stepRows || []).map((sr, sr__i) => (<React.Fragment key={sr__i}>
 {" "}
-<div style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "center", gap: "16px", borderTop: "1px solid rgba(208,213,221,0.08)" }}>
+<div style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "center", gap: "16px", borderTop: "1px solid var(--line)" }}>
 {" "}
 <div style={{ width: "270px", flexShrink: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
 {" "}
@@ -1016,13 +1009,13 @@ export default function WallView(props) {
 </span>
 </div>
 {" "}
-<span className={"sos-mono"} style={{ fontSize: "12px", color: "#98a2b3" }}>
+<span className={"sos-mono"} style={{ fontSize: "12px", color: "var(--text-2)" }}>
 {sr?.event}
 </span>
 {" "}
 </div>
 {" "}
-<div style={{ width: "90px", flexShrink: "0", textAlign: "right", fontSize: "20px", fontWeight: "600", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<div style={{ width: "90px", flexShrink: "0", textAlign: "right", fontSize: "20px", fontWeight: "600", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {sr?.nLabel}
 </div>
 {" "}
@@ -1045,7 +1038,7 @@ export default function WallView(props) {
 {sr?.loss}
 </div>
 {" "}
-<div style={{ width: "330px", flexShrink: "0", display: "flex", gap: "14px", fontSize: "13px", color: "#d0d5dd" }}>
+<div style={{ width: "330px", flexShrink: "0", display: "flex", gap: "14px", fontSize: "13px", color: "var(--text-strong2)" }}>
 {" "}
 {(sr?.segLoss || []).map((sl, sl__i) => (<React.Fragment key={sl__i}>
 {" "}
@@ -1053,7 +1046,7 @@ export default function WallView(props) {
 <span style={{ width: "8px", height: "8px", borderRadius: "999px", background: sl?.color, display: "inline-block" }}>
 </span>
 {sl?.name}
-<span style={{ fontWeight: sl?.weight, color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ fontWeight: sl?.weight, color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {sl?.v}
 </span>
 </span>
@@ -1068,9 +1061,9 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "24px", paddingTop: "14px", borderTop: "1px solid rgba(208,213,221,0.10)", fontSize: "15px", color: "#d0d5dd" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "24px", paddingTop: "14px", borderTop: "1px solid var(--line)", fontSize: "15px", color: "var(--text-strong2)" }}>
 {" "}
-<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-2)" }}>
 {v?.legendTitle}
 </span>
 {" "}
@@ -1084,7 +1077,7 @@ export default function WallView(props) {
 {" "}
 </React.Fragment>))}
 {" "}
-<span style={{ marginLeft: "auto", fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ marginLeft: "auto", fontSize: "13px", color: "var(--text-2)" }}>
 {v?.stepsNote}
 </span>
 {" "}
@@ -1096,21 +1089,21 @@ export default function WallView(props) {
 {" "}
 {v?.isBack ? (<>
 {" "}
-<section aria-label={"Bring sellers back"} style={{ flex: "1", minWidth: "0", background: "#1d2939", borderRadius: "8px", padding: "28px 32px 24px", boxSizing: "border-box", display: "flex", gap: "32px" }}>
+<section aria-label={"Bring sellers back"} style={{ flex: "1", minWidth: "0", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "8px", padding: "28px 32px 24px", boxSizing: "border-box", display: "flex", gap: "32px" }}>
 {" "}
 <div style={{ width: "470px", flexShrink: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
 {" "}
 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
 {" "}
-<span style={{ alignSelf: "flex-start", fontSize: "13px", fontWeight: "600", color: "#84caff", border: "1px solid rgba(132,202,255,0.5)", borderRadius: "999px", padding: "2px 10px" }}>
+<span style={{ alignSelf: "flex-start", fontSize: "13px", fontWeight: "600", color: "var(--green-900)", border: "1px solid rgba(35,108,86,0.5)", borderRadius: "999px", padding: "2px 10px" }}>
 {"3a"}
 </span>
 {" "}
-<span style={{ fontSize: "22px", fontWeight: "600", color: "#fcfcfd" }}>
+<span style={{ fontSize: "22px", fontWeight: "600", color: "var(--text)" }}>
 {"Sell-In-Future (SIF)"}
 </span>
 {" "}
-<span style={{ fontSize: "14px", lineHeight: "1.4", color: "#98a2b3" }}>
+<span style={{ fontSize: "14px", lineHeight: "1.4", color: "var(--text-2)" }}>
 {"Sellers who chose to sell later and gave a planned sell date"}
 </span>
 {" "}
@@ -1126,11 +1119,11 @@ export default function WallView(props) {
 {ss?.n}
 </span>
 {" "}
-<span style={{ fontSize: "14px", lineHeight: "1.35", color: "#d0d5dd" }}>
+<span style={{ fontSize: "14px", lineHeight: "1.35", color: "var(--text-strong2)" }}>
 {ss?.label}
 </span>
 {" "}
-<span style={{ fontSize: "12px", fontStyle: "italic", color: "#98a2b3" }}>
+<span style={{ fontSize: "12px", fontStyle: "italic", color: "var(--text-2)" }}>
 {ss?.note}
 </span>
 {" "}
@@ -1140,9 +1133,9 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "10px", paddingTop: "18px", borderTop: "1px solid rgba(208,213,221,0.10)" }}>
+<div style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "10px", paddingTop: "18px", borderTop: "1px solid var(--line)" }}>
 {" "}
-<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-2)" }}>
 {v?.sifHistTitle}
 </span>
 {" "}
@@ -1152,14 +1145,14 @@ export default function WallView(props) {
 {" "}
 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
 {" "}
-<span style={{ fontSize: "12px", color: "#d0d5dd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ fontSize: "12px", color: "var(--text-strong2)", fontVariantNumeric: "tabular-nums" }}>
 {hb?.n}
 </span>
 {" "}
-<div style={{ width: "100%", height: `${hb?.h}px`, borderRadius: "3px 3px 0 0", background: "#84caff" }}>
+<div style={{ width: "100%", height: `${hb?.h}px`, borderRadius: "3px 3px 0 0", background: "var(--green-900)" }}>
 </div>
 {" "}
-<span style={{ fontSize: "12px", color: "#98a2b3" }}>
+<span style={{ fontSize: "12px", color: "var(--text-2)" }}>
 {hb?.m}
 </span>
 {" "}
@@ -1169,7 +1162,7 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<span className={"sos-mono"} style={{ fontSize: "12px", color: "#98a2b3" }}>
+<span className={"sos-mono"} style={{ fontSize: "12px", color: "var(--text-2)" }}>
 {"PostHog \u00b7 sell_when_date on valuation_remind_later"}
 </span>
 {" "}
@@ -1177,22 +1170,22 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div aria-hidden={"true"} style={{ width: "1px", flexShrink: "0", background: "rgba(208,213,221,0.10)" }}>
+<div aria-hidden={"true"} style={{ width: "1px", flexShrink: "0", background: "rgba(16,24,40,0.07)" }}>
 </div>
 {" "}
 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
 {" "}
 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
 {" "}
-<span style={{ alignSelf: "flex-start", fontSize: "13px", fontWeight: "600", color: "#84caff", border: "1px solid rgba(132,202,255,0.5)", borderRadius: "999px", padding: "2px 10px" }}>
+<span style={{ alignSelf: "flex-start", fontSize: "13px", fontWeight: "600", color: "var(--green-900)", border: "1px solid rgba(35,108,86,0.5)", borderRadius: "999px", padding: "2px 10px" }}>
 {"3b"}
 </span>
 {" "}
-<span style={{ fontSize: "22px", fontWeight: "600", color: "#fcfcfd" }}>
+<span style={{ fontSize: "22px", fontWeight: "600", color: "var(--text)" }}>
 {"Abandoned \u00b7 general retention pool"}
 </span>
 {" "}
-<span style={{ fontSize: "14px", lineHeight: "1.4", color: "#98a2b3" }}>
+<span style={{ fontSize: "14px", lineHeight: "1.4", color: "var(--text-2)" }}>
 {"Sellers who leave without a plan. Generic reminder emails for now."}
 </span>
 {" "}
@@ -1202,40 +1195,40 @@ export default function WallView(props) {
 {" "}
 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {v?.pool24Label}
 </span>
 {" "}
-<span style={{ fontSize: "32px", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ fontSize: "32px", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {v?.pool24}
 </span>
 {" "}
-<span style={{ fontSize: "12px", color: "#98a2b3" }}>
+<span style={{ fontSize: "12px", color: "var(--text-2)" }}>
 {"no M2 24 hours after the valuation"}
 </span>
 {" "}
 </div>
 {" "}
 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2px", padding: "0 8px" }}>
-<span style={{ fontSize: "13px", color: "#6ce9a6", whiteSpace: "nowrap" }}>
+<span style={{ fontSize: "13px", color: "var(--green-900)", whiteSpace: "nowrap" }}>
 {v?.poolMid}
 </span>
-<span aria-hidden={"true"} style={{ fontSize: "22px", color: "#98a2b3" }}>
+<span aria-hidden={"true"} style={{ fontSize: "22px", color: "var(--text-2)" }}>
 {"\u2192"}
 </span>
 </div>
 {" "}
 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {"7-day pool \u00b7 PostHog"}
 </span>
 {" "}
-<span style={{ fontSize: "32px", fontWeight: "600", letterSpacing: "-0.02em", color: "#84caff", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ fontSize: "32px", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--green-900)", fontVariantNumeric: "tabular-nums" }}>
 {v?.pool7}
 </span>
 {" "}
-<span style={{ fontSize: "12px", color: "#98a2b3" }}>
+<span style={{ fontSize: "12px", color: "var(--text-2)" }}>
 {"the base for Key Metric 2"}
 </span>
 {" "}
@@ -1243,13 +1236,13 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "18px", borderTop: "1px solid rgba(208,213,221,0.10)" }}>
+<div style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "18px", borderTop: "1px solid var(--line)" }}>
 {" "}
-<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3", marginBottom: "4px" }}>
+<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-2)", marginBottom: "4px" }}>
 {"Back as the same seller, by cohort month of the 7-day pool"}
 </span>
 {" "}
-<div style={{ display: "grid", gridTemplateColumns: "120px repeat(4, minmax(0, 1fr))", gap: "4px", fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ display: "grid", gridTemplateColumns: "120px repeat(4, minmax(0, 1fr))", gap: "4px", fontSize: "13px", color: "var(--text-2)" }}>
 {" "}
 <span>
 </span>
@@ -1262,7 +1255,7 @@ export default function WallView(props) {
 <span style={{ textAlign: "center" }}>
 {"6 months"}
 </span>
-<span style={{ textAlign: "center", color: "#84caff", fontWeight: "600" }}>
+<span style={{ textAlign: "center", color: "var(--green-900)", fontWeight: "600" }}>
 {"12 months \u00b7 KM2"}
 </span>
 {" "}
@@ -1272,13 +1265,13 @@ export default function WallView(props) {
 {" "}
 <div style={{ display: "grid", gridTemplateColumns: "120px repeat(4, minmax(0, 1fr))", gap: "4px" }}>
 {" "}
-<span style={{ fontSize: "13px", color: "#d0d5dd", display: "flex", alignItems: "center" }}>
+<span style={{ fontSize: "13px", color: "var(--text-strong2)", display: "flex", alignItems: "center" }}>
 {mr?.label}
 </span>
 {" "}
 {(mr?.cells || []).map((mc, mc__i) => (<React.Fragment key={mc__i}>
 {" "}
-<div style={{ height: "26px", boxSizing: "border-box", borderRadius: "4px", background: mc?.bg, border: mc?.border, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "500", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<div style={{ height: "26px", boxSizing: "border-box", borderRadius: "4px", background: mc?.bg, border: mc?.border, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "500", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {mc?.v}
 </div>
 {" "}
@@ -1288,7 +1281,7 @@ export default function WallView(props) {
 {" "}
 </React.Fragment>))}
 {" "}
-<span style={{ marginTop: "auto", fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ marginTop: "auto", fontSize: "13px", color: "var(--text-2)" }}>
 {"Dashed: not old enough yet \u00b7 reminder email opens and clicks pending (email tool to confirm)"}
 </span>
 {" "}
@@ -1302,13 +1295,13 @@ export default function WallView(props) {
 {" "}
 {v?.isSale ? (<>
 {" "}
-<section aria-label={"After the forms, to the sale"} style={{ flex: "1", minWidth: "0", background: "#1d2939", borderRadius: "8px", padding: "28px 32px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px" }}>
+<section aria-label={"After the forms, to the sale"} style={{ flex: "1", minWidth: "0", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "8px", padding: "28px 32px 20px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "baseline", gap: "12px", height: "44px", flexShrink: "0" }}>
-<span style={{ fontSize: "22px", fontWeight: "600", color: "#fcfcfd" }}>
+<span style={{ fontSize: "22px", fontWeight: "600", color: "var(--text)" }}>
 {"4 \u00b7 After the forms, to the sale"}
 </span>
-<span style={{ fontSize: "14px", color: "#98a2b3" }}>
+<span style={{ fontSize: "14px", color: "var(--text-2)" }}>
 {v?.saleSub}
 </span>
 </div>
@@ -1321,7 +1314,7 @@ export default function WallView(props) {
 {" "}
 <div style={{ width: "48px", flexShrink: "0", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", gap: "6px", paddingBottom: "56px", opacity: st?.op }}>
 {" "}
-<span style={{ fontSize: "13px", fontWeight: "600", color: "#d0d5dd" }}>
+<span style={{ fontSize: "13px", fontWeight: "600", color: "var(--text-strong2)" }}>
 {st?.conv}
 </span>
 {" "}
@@ -1334,7 +1327,7 @@ export default function WallView(props) {
 {" "}
 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "8px", opacity: st?.op }}>
 {" "}
-<div style={{ fontSize: "32px", lineHeight: "1.1", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<div style={{ fontSize: "32px", lineHeight: "1.1", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {st?.nLabel}
 </div>
 {" "}
@@ -1379,9 +1372,9 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "10px", paddingTop: "16px", borderTop: "1px solid rgba(208,213,221,0.10)" }}>
+<div style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "10px", paddingTop: "16px", borderTop: "1px solid var(--line)" }}>
 {" "}
-<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-2)" }}>
 {v?.sinTitle}
 </span>
 {" "}
@@ -1389,11 +1382,11 @@ export default function WallView(props) {
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "16px", height: "34px" }}>
 {" "}
-<span style={{ width: "220px", flexShrink: "0", fontSize: "16px", color: "#eaecf0" }}>
+<span style={{ width: "220px", flexShrink: "0", fontSize: "16px", color: "var(--text)" }}>
 {sn?.name}
 </span>
 {" "}
-<span style={{ width: "60px", flexShrink: "0", textAlign: "right", fontSize: "18px", fontWeight: "600", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ width: "60px", flexShrink: "0", textAlign: "right", fontSize: "18px", fontWeight: "600", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {sn?.n}
 </span>
 {" "}
@@ -1412,9 +1405,9 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "8px", paddingTop: "12px", borderTop: "1px solid rgba(208,213,221,0.10)", fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "8px", paddingTop: "12px", borderTop: "1px solid var(--line)", fontSize: "13px", color: "var(--text-2)" }}>
 {" "}
-<span aria-hidden={"true"} style={{ width: "10px", height: "16px", boxSizing: "border-box", border: "1.5px dashed rgba(208,213,221,0.7)", borderRadius: "2px", display: "inline-block" }}>
+<span aria-hidden={"true"} style={{ width: "10px", height: "16px", boxSizing: "border-box", border: "1.5px dashed var(--line)", borderRadius: "2px", display: "inline-block" }}>
 </span>
 <span>
 {v?.saleFoot}
@@ -1426,13 +1419,13 @@ export default function WallView(props) {
 {" "}
 </>) : null}
 {" "}
-<aside aria-label={"Spotlight"} style={{ width: "460px", flexShrink: "0", background: "#1d2939", borderRadius: "8px", padding: "32px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+<aside aria-label={"Spotlight"} style={{ width: "460px", flexShrink: "0", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "8px", padding: "32px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
 {" "}
 {v?.isOverview ? (<>
 {" "}
 <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "18px" }}>
 {" "}
-<div style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-2)" }}>
 {"Key metrics"}
 </div>
 {" "}
@@ -1442,13 +1435,13 @@ export default function WallView(props) {
 <span style={{ fontSize: "52px", lineHeight: "1.1", fontWeight: "600", letterSpacing: "-0.02em", color: "#3ec099" }}>
 {v?.ovKm1}
 </span>
-<span style={{ fontSize: "14px", fontWeight: "600", color: "#6ce9a6" }}>
+<span style={{ fontSize: "14px", fontWeight: "600", color: "var(--green-900)" }}>
 {v?.ovKm1d}
 </span>
 </div>
 {" "}
-<div style={{ fontSize: "16px", lineHeight: "1.4", color: "#d0d5dd" }}>
-<span style={{ fontWeight: "600", color: "#fcfcfd" }}>
+<div style={{ fontSize: "16px", lineHeight: "1.4", color: "var(--text-strong2)" }}>
+<span style={{ fontWeight: "600", color: "var(--text)" }}>
 {"Key Metric 1"}
 </span>
 {" \u00b7 "}
@@ -1460,16 +1453,16 @@ export default function WallView(props) {
 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
-<span style={{ fontSize: "52px", lineHeight: "1.1", fontWeight: "600", letterSpacing: "-0.02em", color: "#84caff" }}>
+<span style={{ fontSize: "52px", lineHeight: "1.1", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--green-900)" }}>
 {v?.ovKm2}
 </span>
-<span style={{ fontSize: "14px", fontWeight: "600", color: "#98a2b3" }}>
+<span style={{ fontSize: "14px", fontWeight: "600", color: "var(--text-2)" }}>
 {v?.ovKm2d}
 </span>
 </div>
 {" "}
-<div style={{ fontSize: "16px", lineHeight: "1.4", color: "#d0d5dd" }}>
-<span style={{ fontWeight: "600", color: "#fcfcfd" }}>
+<div style={{ fontSize: "16px", lineHeight: "1.4", color: "var(--text-strong2)" }}>
+<span style={{ fontWeight: "600", color: "var(--text)" }}>
 {"Key Metric 2"}
 </span>
 {" \u00b7 "}
@@ -1478,11 +1471,11 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ fontSize: "13px", lineHeight: "1.4", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", lineHeight: "1.4", color: "var(--text-2)" }}>
 {"Every project counts only if it moves one or both."}
 </div>
 {" "}
-<div style={{ height: "1px", background: "rgba(208,213,221,0.10)" }}>
+<div style={{ height: "1px", background: "rgba(16,24,40,0.07)" }}>
 </div>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", fontWeight: "600", letterSpacing: "0.06em", textTransform: "uppercase", color: "#3ec099" }}>
@@ -1494,19 +1487,19 @@ export default function WallView(props) {
 {"AI insight"}
 </div>
 {" "}
-<p style={{ margin: "0", fontSize: "19px", lineHeight: "1.45", color: "#eaecf0" }}>
+<p style={{ margin: "0", fontSize: "19px", lineHeight: "1.45", color: "var(--text)" }}>
 {v?.ovInsight}
 </p>
 {" "}
-<div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "10px", paddingTop: "16px", borderTop: "1px solid rgba(208,213,221,0.10)", fontSize: "16px", color: "#d0d5dd" }}>
+<div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "10px", paddingTop: "16px", borderTop: "1px solid var(--line)", fontSize: "16px", color: "var(--text-strong2)" }}>
 {" "}
-<span className={"sos-live"} style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#fec84b", display: "inline-block" }}>
+<span className={"sos-live"} style={{ width: "8px", height: "8px", borderRadius: "999px", background: "var(--warn-dot)", display: "inline-block" }}>
 </span>
 {" "}
 <span>
 {"Biggest leak:"}
 </span>
-<span style={{ fontWeight: "600", color: "#fec84b" }}>
+<span style={{ fontWeight: "600", color: "var(--warn)" }}>
 {v?.ovLeak}
 </span>
 {" "}
@@ -1522,14 +1515,14 @@ export default function WallView(props) {
 {" "}
 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
 {" "}
-<div style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-2)" }}>
 {v?.p?.eyebrow}
 </div>
 {" "}
 {v?.alert ? (<>
 {" "}
-<span style={{ flexShrink: "0", display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", fontWeight: "600", color: "#fec84b" }}>
-<span className={"sos-live"} style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#fec84b", display: "inline-block" }}>
+<span style={{ flexShrink: "0", display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", fontWeight: "600", color: "var(--warn)" }}>
+<span className={"sos-live"} style={{ width: "8px", height: "8px", borderRadius: "999px", background: "var(--warn-dot)", display: "inline-block" }}>
 </span>
 {"Worth a look"}
 </span>
@@ -1538,7 +1531,7 @@ export default function WallView(props) {
 {" "}
 </div>
 {" "}
-<span style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#d0d5dd", border: "1px solid rgba(208,213,221,0.16)", borderRadius: "999px", padding: "4px 12px" }}>
+<span style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "var(--text-strong2)", border: "1px solid var(--line)", borderRadius: "999px", padding: "4px 12px" }}>
 <span style={{ width: "8px", height: "8px", borderRadius: "999px", background: v?.p?.kmColor, display: "inline-block" }}>
 </span>
 {v?.p?.km}
@@ -1550,13 +1543,13 @@ export default function WallView(props) {
 {v?.p?.big}
 </div>
 {" "}
-<div style={{ fontSize: "16px", lineHeight: "1.4", color: "#98a2b3" }}>
+<div style={{ fontSize: "16px", lineHeight: "1.4", color: "var(--text-2)" }}>
 {v?.p?.cap}
 </div>
 {" "}
 </div>
 {" "}
-<div style={{ height: "1px", background: "rgba(208,213,221,0.10)" }}>
+<div style={{ height: "1px", background: "rgba(16,24,40,0.07)" }}>
 </div>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", fontWeight: "600", letterSpacing: "0.06em", textTransform: "uppercase", color: "#3ec099" }}>
@@ -1568,7 +1561,7 @@ export default function WallView(props) {
 {"AI insight"}
 </div>
 {" "}
-<p style={{ margin: "0", fontSize: "19px", lineHeight: "1.45", color: "#eaecf0" }}>
+<p style={{ margin: "0", fontSize: "19px", lineHeight: "1.45", color: "var(--text)" }}>
 {v?.p?.insight}
 </p>
 {" "}
@@ -1583,19 +1576,19 @@ export default function WallView(props) {
 </circle>
 </svg>
 {" "}
-<div style={{ fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {v?.p?.sparkCap}
 </div>
 {" "}
 </div>
 {" "}
-<div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "16px", borderTop: "1px solid rgba(208,213,221,0.10)" }}>
+<div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "16px", borderTop: "1px solid var(--line)" }}>
 {" "}
-<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", fontWeight: "500", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-2)" }}>
 {"Tracked with"}
 </span>
 {" "}
-<span className={"sos-mono"} style={{ fontSize: "13px", lineHeight: "1.5", color: "#d0d5dd" }}>
+<span className={"sos-mono"} style={{ fontSize: "13px", lineHeight: "1.5", color: "var(--text-strong2)" }}>
 {v?.p?.data}
 </span>
 {" "}

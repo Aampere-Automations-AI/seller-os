@@ -76,6 +76,8 @@ Rates are always shown next to a count (for example, paid-out sellers per week),
 
 Newest first. Add a line for every decision.
 
+- 2026-12-23: Seller OS moves from the dark wall look to a light, calm glass design (Alex approved the mockups). It is based on the Featherless glass prompt but toned down for readability: whiter panels with visible borders, less blur, colour shapes only at the edges. Brand data shades replace blue. The left nav is dark Gray 800 with the original white Aampere logo. MSCHN is held back until brand@aampere.io confirms the licence covers a web app.
+
 - 2026-12-23: The left nav is now part of the app frame, so it shows on Home and on every wall view and sits flush left. It collapses to an icon rail; `/wall?kiosk=1` hides it for the office TV.
 
 - 2026-12-23: Wall header simplified to the logo and the clock. The key metric pills, the live/updated line and the data pill are gone from the top; the key metrics stay in the side panels, and the data status moved to one quiet line in the bottom-right corner.

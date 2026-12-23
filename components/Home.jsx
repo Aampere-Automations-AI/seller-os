@@ -4,10 +4,10 @@
 import React from 'react';
 import { DCLogic, useDC } from '../lib/dc';
 
-const CSS = "html body{margin:0;padding:0;background:#101828}\n@keyframes sosIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n.sos-in{animation:sosIn .6s ease-out both}\n.sos-d0{animation-delay:.05s}.sos-d1{animation-delay:.12s}.sos-d2{animation-delay:.2s}.sos-d3{animation-delay:.28s}.sos-d4{animation-delay:.34s}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-noanim .sos-in{animation:none}\n.sos-search:focus-within{border-color:#3ec099}\n.sos-search input::placeholder{color:#98a2b3}\n.sos-chip:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-row:hover{background:rgba(208,213,221,0.06)}\n.sos-nav:hover{color:#fcfcfd;background:rgba(208,213,221,0.08)}\n.sos-mono{font-family:var(--font-mono)}\n.sos-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n.sos-ext{color:#98a2b3}.sos-row:hover .sos-ext{color:#3ec099}\n.sos-ins{display:block;width:calc(100% + 20px);text-align:left;font-family:var(--font-sans);background:transparent;border:0;cursor:pointer}\n.sos-close:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n@media (prefers-reduced-motion: reduce){.sos-in,.sos-live{animation:none}}";
+const CSS = "html body{margin:0;padding:0;background:#fcfcfd}\n.sos-light{\n  --green:#3ec099;--green-700:#37a987;--green-900:#236c56;--green-300:#a3e1ce;--green-50:#e0f5ef;--green-25:#f0faf7;\n  --bg:#fcfcfd;--text:#101828;--text-strong2:#344054;--text-2:#475467;--text-3:#667085;--line:#eaecf0;--gray-400:#98a2b3;--gray-300:#d0d5dd;\n  --warn:#b54708;--warn-dot:#f79009;--bad:#d92d20;\n  /* Calm glass (recommended): whiter, less see-through, less blur, softer colour shapes kept to the edges */\n  --glass:rgb(255 255 255 / 0.74);--glass-blur:blur(24px) saturate(140%);--glass-border:#d0d5dd;\n  --glass-shadow:inset 0 1px 0 rgb(255 255 255 / 0.9),0 1px 3px rgb(16 24 40 / 0.04),0 12px 32px rgb(16 24 40 / 0.06);\n  --tile:rgb(255 255 255 / 0.7);--scrim:rgb(16 24 40 / 0.28);\n  --blobs:\n    radial-gradient(calc(1440px*0.34) calc(1440px*0.34) at 0% 0%, rgb(163 225 206 / 0.55), transparent 62%),\n    radial-gradient(calc(1440px*0.30) calc(1440px*0.30) at 100% 8%, rgb(62 192 153 / 0.22), transparent 62%),\n    radial-gradient(calc(1440px*0.30) calc(1440px*0.30) at 85% 105%, rgb(35 108 86 / 0.14), transparent 62%),\n    radial-gradient(calc(1440px*0.28) calc(1440px*0.28) at 5% 100%, rgb(152 162 179 / 0.22), transparent 62%);\n  background:var(--blobs),#fcfcfd !important;color:var(--text);\n}\n.sos-light .sos-mono{color:inherit}\n.sos-light.sos-embedded{background:transparent !important}\n\n/* Dark left nav (Gray 800), so it stands apart from the light page */\n.sos-light .sos-navpanel{\n  --glass:#1d2939;--glass-blur:none;--glass-shadow:none;--glass-border:#1d2939;\n  --text:#fcfcfd;--text-strong2:#d0d5dd;--text-2:#98a2b3;--text-3:#98a2b3;--warn:#fec84b;--line:rgba(208,213,221,0.12);\n}\n.sos-light .sos-navpanel .sos-nav:hover{background:rgba(255,255,255,0.06) !important}\n\n@keyframes sosIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n.sos-in{animation:sosIn .6s ease-out both}\n.sos-d0{animation-delay:.05s}.sos-d1{animation-delay:.12s}.sos-d2{animation-delay:.2s}.sos-d3{animation-delay:.28s}.sos-d4{animation-delay:.34s}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-noanim .sos-in{animation:none}\n.sos-search:focus-within{border-color:#3ec099}\n.sos-search input::placeholder{color:#98a2b3}\n.sos-chip:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-row:hover{background:rgba(208,213,221,0.06)}\n.sos-nav:hover{color:#fcfcfd;background:rgba(208,213,221,0.08)}\n.sos-mono{font-family:var(--font-mono)}\n.sos-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n.sos-ext{color:#98a2b3}.sos-row:hover .sos-ext{color:#3ec099}\n.sos-ins{display:block;width:calc(100% + 20px);text-align:left;font-family:var(--font-sans);background:transparent;border:0;cursor:pointer}\n.sos-close:hover{border-color:#3ec099;color:#fcfcfd}\n.sos-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n@media (prefers-reduced-motion: reduce){.sos-in,.sos-live{animation:none}}";
 const DEFAULTS = {"playIntro": true, "embedded": false};
 
-var MINT = '#3ec099', AMBER = '#fec84b', BLUE = '#84caff', GREY = '#98a2b3';
+var MINT = '#3ec099', AMBER = '#b54708', BLUE = '#236c56', GREY = '#667085';
 var VIEWS = ['Overview', '1 · Arrival', '2a · M1', '2b · M2', '3 · Bring back', '4 · To the sale'];
 var VIEW_IDS = ['overview', 'arrival', 'm1', 'm2', 'back', 'sale'];
 // In the app, links open the wall display on the right tab (/wall?tab=m2); on the design canvas they open the wall artboard.
@@ -15,7 +15,7 @@ function wallLink(id) { var app = typeof globalThis !== 'undefined' && globalThi
 function viewIdOf(label) { var t = String(label || ''); var i = VIEWS.indexOf(t); if (i >= 0) return VIEW_IDS[i];
   var c = t.split(' ')[0]; return c === '4' ? 'sale' : c === '2a' ? 'm1' : c === '2b' ? 'm2' : c.charAt(0) === '3' ? 'back' : c.charAt(0) === '1' ? 'arrival' : 'overview'; }
 // Home shows only insights with Status New or Watching in the Insights Repository (sample content for now).
-var STATUS_COLORS = { New: { sColor: '#84caff', sBorder: 'rgba(132,202,255,0.45)' }, Watching: { sColor: '#d6bbfb', sBorder: 'rgba(214,187,251,0.45)' } };
+var STATUS_COLORS = { New: { sColor: '#236c56', sBorder: 'rgba(35,108,86,0.45)' }, Watching: { sColor: '#98a2b3', sBorder: 'rgba(152,162,179,0.45)' } };
 var INSIGHTS = [
   { tag: '2b · M2', km: 'Key Metric 1', status: 'New', alert: true, color: AMBER, title: 'Exterior photos lose 36% of M2 sellers', detail: 'The biggest single leak in the journey. Mobile is worst at 42%.' },
   { tag: '4 · To the sale', km: 'Key Metric 1', status: 'New', alert: true, color: AMBER, title: '340 sellers stuck in Seller Info Needed', detail: 'Most wait on a registration document, a median of 3.5 days.' },
@@ -83,10 +83,10 @@ var SUGGESTIONS = [
     why: 'The data no longer shows Tesla sellers struggling at vehicle selection: they pass it at the same rate as everyone else, and no related errors have fired in 8 weeks. The ticket has had no status since 7 September.',
     url: 'https://app.notion.com/p/3970f25d6c71817db2b4c981a3523bc9' }
 ];
-var PRIO_COLORS = { P0: ['#fda29b', 'rgba(253,162,155,0.5)'], P1: ['#fec84b', 'rgba(254,200,75,0.45)'], P2: ['#84caff', 'rgba(132,202,255,0.45)'], P3: ['#98a2b3', 'rgba(152,162,179,0.4)'], P9: ['#98a2b3', 'rgba(152,162,179,0.4)'] };
+var PRIO_COLORS = { P0: ['#d92d20', 'rgba(217,45,32,0.5)'], P1: ['#b54708', 'rgba(220,104,3,0.45)'], P2: ['#236c56', 'rgba(35,108,86,0.45)'], P3: ['#667085', 'rgba(152,162,179,0.6400000000000001)'], P9: ['#667085', 'rgba(152,162,179,0.6400000000000001)'] };
 var KMS = [
   { label: 'Key Metric 1', dot: MINT, value: '4.4%', delta: '+0.3 pts', up: 1, cap: 'Valuations sold within 14 days' },
-  { label: 'Key Metric 2', dot: '#2e90fa', value: '22%', delta: '+1.1 pts', up: 1, cap: '7-day pool back within 12 months' }
+  { label: 'Key Metric 2', dot: '#236c56', value: '22%', delta: '+1.1 pts', up: 1, cap: '7-day pool back within 12 months' }
 ];
 // [code, label, value, delta, direction: 1 up, -1 down (flagged), 0 flat, pending]
 var NUMS = [
@@ -116,7 +116,7 @@ if (LIVE) {
   var pace = TW.sfDrPace;
   KMS = [
     { label: 'Key Metric 1', dot: MINT, value: '–', delta: '', up: 0, cap: 'Sale within 14 days · needs the Pipedrive sync' },
-    { label: 'Key Metric 2', dot: '#2e90fa', value: fmtP(RET.back90.rate), delta: '90-day signal', up: 0, cap: '12-month figure measurable from ' + RET.firstFullYear }
+    { label: 'Key Metric 2', dot: '#236c56', value: fmtP(RET.back90.rate), delta: '90-day signal', up: 0, cap: '12-month figure measurable from ' + RET.firstFullYear }
   ];
   NUMS = [
     ['1a', 'Landing page → Seller Funnel', fmtP(TW.lpRate), d1a[0], d1a[1]],
@@ -239,7 +239,7 @@ class Component extends DCLogic {
     var trend = d.trend.map(function (v, j) {
       var h = Math.max(6, Math.round(v / hi * 84)), x = j * step, now = weekly && j === n - 1;
       return { x: x, cx: x + 26, y: 110 - h, h: h, ty: 104 - h, v: fmt(v, d.unit), w: now ? 'this wk' : labels[j] || '',
-        fill: now ? 'rgba(208,213,221,0.04)' : it.color, stroke: now ? it.color : 'none', dash: now ? '4 3' : '0' };
+        fill: now ? 'rgba(16,24,40,0.04)' : it.color, stroke: now ? it.color : 'none', dash: now ? '4 3' : '0' };
     });
     var bmax = Math.max.apply(null, d.breakdown.map(function (b) { return b[1]; }).concat([0.0001]));
     return { status: it.status, sColor: (STATUS_COLORS[it.status] || STATUS_COLORS.New).sColor, sBorder: (STATUS_COLORS[it.status] || STATUS_COLORS.New).sBorder, tag: it.tag, km: it.km, title: it.title, color: it.color, dotCls: it.alert ? 'sos-live' : '',
@@ -257,11 +257,11 @@ class Component extends DCLogic {
     if (d === 'changed') chip = '✓ ' + g.to + ' set';
     if (d === 'kept') chip = 'Kept ' + g.from;
     var v = { id: g.id, title: g.title, reason: g.reason, chip: chip,
-      chipColor: d === 'kept' ? GREY : col, chipBorder: d === 'kept' ? 'rgba(152,162,179,0.4)' : (g.dir > 0 ? 'rgba(62,192,153,0.5)' : 'rgba(132,202,255,0.5)'),
+      chipColor: d === 'kept' ? GREY : col, chipBorder: d === 'kept' ? 'rgba(152,162,179,0.6400000000000001)' : (g.dir > 0 ? 'rgba(62,192,153,0.5)' : 'rgba(35,108,86,0.5)'),
       open: function () { self.setState({ sug: i }); } };
     if (!full) return v;
     var rc = riceOf(g);
-    return Object.assign(v, { rice: rc === null ? 'no RICE fields' : 'RICE ' + rc, type: g.type, typeColor: g.type === 'Incident' ? '#fda29b' : BLUE, status: g.status, from: g.from, to: g.to, est: g.est, why: g.why, url: g.url,
+    return Object.assign(v, { rice: rc === null ? 'no RICE fields' : 'RICE ' + rc, type: g.type, typeColor: g.type === 'Incident' ? '#d92d20' : BLUE, status: g.status, from: g.from, to: g.to, est: g.est, why: g.why, url: g.url,
       chipColor: col, dirText: g.dir > 0 ? 'Seller OS suggests raising the priority.' : 'Seller OS suggests lowering the priority.',
       tiles: g.tiles.map(function (t) { return { v: t[0], l: t[1] }; }),
       open: d === '',
@@ -288,6 +288,7 @@ class Component extends DCLogic {
     var mk = function (q) { return { q: q, ask: function () { self.ask(q); } }; };
     return {
       rootCls: intro && !s.introDone ? '' : 'sos-noanim',
+      embCls: this.props.embedded ? 'sos-embedded' : '',
       showNav: !this.props.embedded, rootW: this.props.embedded ? 1192 : 1440,
       ansLabel: s.remote ? 'Claude · answer from live Seller OS data' : 'Claude · answer from sample data',
       asideNote: LIVE_ALL ? 'Claude answers from the same numbers as the dashboard (PostHog, the daily Pipedrive join, Notion), read-only. Check important numbers on the dashboard view.' : 'In the live version this runs Claude with read-only access to PostHog, Pipedrive and Notion, and answers any question, not only these.',
@@ -316,7 +317,7 @@ class Component extends DCLogic {
       insights: INSIGHTS.slice(0, 4).map(function (it, i) { return Object.assign({}, it, STATUS_COLORS[it.status], { dot: it.color, dotCls: it.alert ? 'sos-live' : '', open: function () { self.setState({ modal: i }); } }); }),
       hasModal: s.modal >= 0, md: self.modalVals(s.modal),
       closeModal: function () { self.setState({ modal: -1 }); },
-      priorities: PRIORITIES.slice(0, 4).map(function (p, i) { var c = PRIO_COLORS[p.prio], rc = riceOf(p); return Object.assign({}, p, { rice: rc === null ? 'no RICE' : 'RICE ' + rc, rank: i + 1, pColor: c[0], pBorder: c[1], typeColor: p.type === 'Incident' ? '#fda29b' : BLUE }); }),
+      priorities: PRIORITIES.slice(0, 4).map(function (p, i) { var c = PRIO_COLORS[p.prio], rc = riceOf(p); return Object.assign({}, p, { rice: rc === null ? 'no RICE' : 'RICE ' + rc, rank: i + 1, pColor: c[0], pBorder: c[1], typeColor: p.type === 'Incident' ? '#d92d20' : BLUE }); }),
       suggestions: SUGGESTIONS.map(function (g, i) { return self.sugVals(i, false); }),
       hasSug: s.sug >= 0, sg: s.sug >= 0 ? self.sugVals(s.sug, true) : { tiles: [] },
       closeSug: function () { self.setState({ sug: -1 }); },
@@ -327,7 +328,7 @@ class Component extends DCLogic {
       onType: function (e) { self.setState({ q: e.target.value }); },
       submit: function (e) { if (e && e.preventDefault) e.preventDefault(); var t = (self.state.q || '').trim(); if (t) self.ask(t); },
       back: function () { clearTimeout(self.t2); self.setState({ mode: 'home', q: '', ai: -1, remote: null, remoteErr: '', modal: -1, sug: -1 }); },
-      homeCurrent: s.mode === 'home' ? 'page' : 'false', homeBd: s.mode === 'home' ? 'rgba(62,192,153,0.5)' : 'rgba(208,213,221,0.16)', homeFg: s.mode === 'home' ? '#fcfcfd' : '#d0d5dd',
+      homeCurrent: s.mode === 'home' ? 'page' : 'false', homeBd: s.mode === 'home' ? 'rgba(62,192,153,0.5)' : 'rgba(16,24,40,0.07)', homeFg: s.mode === 'home' ? '#101828' : '#475467',
       replay: function () {
         clearTimeout(self.t1); clearTimeout(self.t2);
         self.setState({ show: false, introDone: false, mode: 'home', ai: -1, q: '', modal: -1, sug: -1 });
@@ -343,31 +344,21 @@ export default function HomeView(props) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-<div className={v?.rootCls} style={{ width: `${v?.rootW}px`, height: "900px", boxSizing: "border-box", background: "#101828", color: "#f2f4f7", fontFamily: "var(--font-sans)", display: "flex", overflow: "hidden", position: "relative" }}>
+<div className={`${v?.rootCls} sos-light ${v?.embCls}`} style={{ width: `${v?.rootW}px`, height: "900px", boxSizing: "border-box", background: "transparent", color: "var(--text)", fontFamily: "var(--font-sans)", display: "flex", overflow: "hidden", position: "relative" }}>
 {" "}
 {v?.show ? (<>
 {" "}
 {v?.showNav ? (<>
 {" "}
-<aside aria-label={"Seller OS navigation"} style={{ width: "248px", flexShrink: "0", boxSizing: "border-box", padding: "28px 16px 24px", background: "#0c111d", borderRight: "1px solid rgba(208,213,221,0.08)", display: "flex", flexDirection: "column" }}>
+<aside aria-label={"Seller OS navigation"} className={"sos-navpanel"} style={{ width: "248px", flexShrink: "0", boxSizing: "border-box", padding: "28px 16px 24px", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRight: "1px solid var(--line)", display: "flex", flexDirection: "column" }}>
 {" "}
-<button onClick={v?.back} aria-label={"Seller OS, go to Home"} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "4px 10px", border: "0", background: "transparent", color: "inherit", fontFamily: "var(--font-sans)", cursor: "pointer", textAlign: "left" }}>
+<button onClick={v?.back} aria-label={"Seller OS, go to Home"} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "14px", padding: "4px 10px", border: "0", background: "transparent", color: "inherit", fontFamily: "var(--font-sans)", cursor: "pointer", textAlign: "left" }}>
 {" "}
-<svg aria-hidden={"true"} width={"30"} height={"30"} viewBox={"0 0 60 60"} fill={"none"} strokeLinecap={"round"}>
-<path d={"M5 13 C 27 13, 31 30, 55 30"} stroke={"#84caff"} strokeWidth={"6"}>
-</path>
-<path d={"M5 47 C 27 47, 31 30, 55 30"} stroke={"#a6f4c5"} strokeWidth={"6"}>
-</path>
-<path d={"M5 30 H 55"} stroke={"#3ec099"} strokeWidth={"7"}>
-</path>
-</svg>
+<img src={"/_blob/f090c18e74f5e10f2485669884fd1b70"} alt={"Aampere"} style={{ height: "30px", width: "auto", display: "block" }} />
 {" "}
 <span style={{ display: "flex", flexDirection: "column" }}>
-<span style={{ fontSize: "19px", lineHeight: "24px", fontWeight: "600", letterSpacing: "-0.01em", color: "#fcfcfd" }}>
+<span style={{ fontSize: "19px", lineHeight: "24px", fontWeight: "600", letterSpacing: "-0.01em", color: "var(--text)" }}>
 {"Seller OS"}
-</span>
-<span style={{ fontSize: "12px", lineHeight: "16px", color: "#98a2b3" }}>
-{"Aampere"}
 </span>
 </span>
 {" "}
@@ -375,7 +366,7 @@ export default function HomeView(props) {
 {" "}
 <nav aria-label={"Pages"} style={{ marginTop: "32px", display: "flex", flexDirection: "column", gap: "2px" }}>
 {" "}
-<button className={"sos-nav"} onClick={v?.back} aria-current={"page"} style={{ height: "40px", display: "flex", alignItems: "center", gap: "10px", padding: "0 10px", border: "0", borderRadius: "8px", background: "rgba(62,192,153,0.12)", fontFamily: "var(--font-sans)", fontSize: "14px", fontWeight: "600", color: "#fcfcfd", cursor: "pointer", textAlign: "left" }}>
+<button className={"sos-nav"} onClick={v?.back} aria-current={"page"} style={{ height: "40px", display: "flex", alignItems: "center", gap: "10px", padding: "0 10px", border: "0", borderRadius: "8px", background: "rgba(62,192,153,0.12)", fontFamily: "var(--font-sans)", fontSize: "14px", fontWeight: "600", color: "var(--text)", cursor: "pointer", textAlign: "left" }}>
 {" "}
 <svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#3ec099"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
 <path d={"M3 11l9-7 9 7"}>
@@ -388,15 +379,15 @@ export default function HomeView(props) {
 {"Home"}
 </button>
 {" "}
-<div style={{ margin: "22px 10px 8px", fontSize: "11px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "#667085" }}>
+<div style={{ margin: "22px 10px 8px", fontSize: "11px", fontWeight: "600", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-3)" }}>
 {"Dashboard"}
 </div>
 {" "}
 {(v?.navViews || []).map((vw, vw__i) => (<React.Fragment key={vw__i}>
 {" "}
-<a className={"sos-nav"} href={vw?.href} style={{ height: "38px", display: "flex", alignItems: "center", gap: "10px", padding: "0 10px", borderRadius: "8px", fontSize: "14px", color: "#d0d5dd", textDecoration: "none" }}>
+<a className={"sos-nav"} href={vw?.href} style={{ height: "38px", display: "flex", alignItems: "center", gap: "10px", padding: "0 10px", borderRadius: "8px", fontSize: "14px", color: "var(--text-strong2)", textDecoration: "none" }}>
 {" "}
-<span className={"sos-mono"} style={{ width: "20px", fontSize: "12px", color: "#667085" }}>
+<span className={"sos-mono"} style={{ width: "20px", fontSize: "12px", color: "var(--text-3)" }}>
 {vw?.code}
 </span>
 <span style={{ flex: "1" }}>
@@ -404,7 +395,7 @@ export default function HomeView(props) {
 </span>
 {" "}
 {vw?.alert ? (<>
-<span aria-label={"worth a look"} style={{ width: "6px", height: "6px", borderRadius: "999px", background: "#fec84b", display: "inline-block" }}>
+<span aria-label={"worth a look"} style={{ width: "6px", height: "6px", borderRadius: "999px", background: "var(--warn-dot)", display: "inline-block" }}>
 </span>
 </>) : null}
 {" "}
@@ -412,9 +403,9 @@ export default function HomeView(props) {
 {" "}
 </React.Fragment>))}
 {" "}
-<a className={"sos-nav"} href={v?.wallHref} style={{ marginTop: "14px", height: "38px", display: "flex", alignItems: "center", gap: "10px", padding: "0 10px", borderRadius: "8px", fontSize: "14px", color: "#d0d5dd", textDecoration: "none" }}>
+<a className={"sos-nav"} href={v?.wallHref} style={{ marginTop: "14px", height: "38px", display: "flex", alignItems: "center", gap: "10px", padding: "0 10px", borderRadius: "8px", fontSize: "14px", color: "var(--text-strong2)", textDecoration: "none" }}>
 {" "}
-<svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"#98a2b3"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+<svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--text-2)"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
 <rect x={"3"} y={"4"} width={"18"} height={"12"} rx={"2"}>
 </rect>
 <path d={"M8 20h8M12 16v4"}>
@@ -427,13 +418,13 @@ export default function HomeView(props) {
 {" "}
 <div style={{ marginTop: "auto", padding: "0 10px", display: "flex", flexDirection: "column", gap: "8px" }}>
 {" "}
-<span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#d0d5dd" }}>
+<span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "var(--text-strong2)" }}>
 <span className={"sos-live"} style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#3ec099", display: "inline-block" }}>
 </span>
 {v?.updatedLabel}
 </span>
 {" "}
-<span style={{ fontSize: "12px", color: "#fec84b" }}>
+<span style={{ fontSize: "12px", color: "var(--warn)" }}>
 {v?.dataChip}
 </span>
 {" "}
@@ -447,11 +438,11 @@ export default function HomeView(props) {
 {" "}
 <div className={"sos-in sos-d0"} style={{ flexShrink: "0" }}>
 {" "}
-<div style={{ fontSize: "14px", color: "#98a2b3" }}>
+<div style={{ fontSize: "14px", color: "var(--text-2)" }}>
 {v?.dateLabel}
 </div>
 {" "}
-<h1 style={{ margin: "4px 0 0", fontSize: "32px", lineHeight: "40px", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd" }}>
+<h1 style={{ margin: "4px 0 0", fontSize: "32px", lineHeight: "40px", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--text)" }}>
 {"What do you want to know about your sellers?"}
 </h1>
 {" "}
@@ -459,7 +450,7 @@ export default function HomeView(props) {
 {" "}
 <div className={"sos-in sos-d1"} style={{ marginTop: "20px", flexShrink: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
 {" "}
-<form onSubmit={v?.submit} className={"sos-search"} style={{ height: "60px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "12px", padding: "0 8px 0 20px", background: "#1d2939", border: "1px solid rgba(208,213,221,0.2)", borderRadius: "14px", transition: "border-color 200ms" }}>
+<form onSubmit={v?.submit} className={"sos-search"} style={{ height: "60px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: "12px", padding: "0 8px 0 20px", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", border: "1px solid var(--line)", borderRadius: "14px", transition: "border-color 200ms" }}>
 {" "}
 <svg aria-hidden={"true"} width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
 <path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
@@ -472,7 +463,7 @@ export default function HomeView(props) {
 {"Ask Seller OS a question"}
 </label>
 {" "}
-<input id={"sos-q"} type={"text"} autoComplete={"off"} value={v?.q} onChange={v?.onType} placeholder={"Ask anything about your sellers\u2026"} style={{ flex: "1", minWidth: "0", height: "100%", background: "transparent", border: "0", outline: "none", color: "#fcfcfd", fontFamily: "var(--font-sans)", fontSize: "17px" }} />
+<input id={"sos-q"} type={"text"} autoComplete={"off"} value={v?.q} onChange={v?.onType} placeholder={"Ask anything about your sellers\u2026"} style={{ flex: "1", minWidth: "0", height: "100%", background: "transparent", border: "0", outline: "none", color: "var(--text)", fontFamily: "var(--font-sans)", fontSize: "17px" }} />
 {" "}
 <button type={"submit"} aria-label={"Ask"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "10px", border: "0", background: "#3ec099", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
 {" "}
@@ -490,7 +481,7 @@ export default function HomeView(props) {
 {" "}
 {(v?.chips || []).map((ch, ch__i) => (<React.Fragment key={ch__i}>
 {" "}
-<button className={"sos-chip"} onClick={ch?.ask} style={{ height: "36px", padding: "0 14px", borderRadius: "999px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "13px", cursor: "pointer", transition: "border-color 200ms, color 200ms" }}>
+<button className={"sos-chip"} onClick={ch?.ask} style={{ height: "36px", padding: "0 14px", borderRadius: "999px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", fontFamily: "var(--font-sans)", fontSize: "13px", cursor: "pointer", transition: "border-color 200ms, color 200ms" }}>
 {ch?.q}
 </button>
 {" "}
@@ -508,15 +499,15 @@ export default function HomeView(props) {
 {" "}
 {(v?.kms || []).map((km, km__i) => (<React.Fragment key={km__i}>
 {" "}
-<div style={{ background: "#1d2939", borderRadius: "12px", padding: "16px 20px", display: "flex", alignItems: "center", gap: "18px" }}>
+<div style={{ background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "12px", padding: "16px 20px", display: "flex", alignItems: "center", gap: "18px" }}>
 {" "}
-<span style={{ fontSize: "36px", lineHeight: "42px", fontWeight: "600", letterSpacing: "-0.02em", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ fontSize: "36px", lineHeight: "42px", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {km?.value}
 </span>
 {" "}
 <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
 {" "}
-<span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", fontWeight: "500", color: "#eaecf0" }}>
+<span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", fontWeight: "500", color: "var(--text)" }}>
 <span style={{ width: "8px", height: "8px", borderRadius: "999px", background: km?.dot, display: "inline-block" }}>
 </span>
 {km?.label}
@@ -525,7 +516,7 @@ export default function HomeView(props) {
 </span>
 </span>
 {" "}
-<span style={{ fontSize: "13px", lineHeight: "18px", color: "#98a2b3", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+<span style={{ fontSize: "13px", lineHeight: "18px", color: "var(--text-2)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
 {km?.cap}
 </span>
 {" "}
@@ -535,7 +526,7 @@ export default function HomeView(props) {
 {" "}
 </React.Fragment>))}
 {" "}
-<button className={"sos-close"} onClick={v?.openNums} aria-haspopup={"dialog"} style={{ height: "100%", minHeight: "72px", padding: "0 20px", borderRadius: "12px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px" }}>
+<button className={"sos-close"} onClick={v?.openNums} aria-haspopup={"dialog"} style={{ height: "100%", minHeight: "72px", padding: "0 20px", borderRadius: "12px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px" }}>
 {"All numbers"}
 <span aria-hidden={"true"} style={{ color: "#3ec099" }}>
 {"\u2192"}
@@ -546,15 +537,15 @@ export default function HomeView(props) {
 {" "}
 <main style={{ marginTop: "16px", flex: "1", minHeight: "0", display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "16px" }}>
 {" "}
-<section aria-labelledby={"h-ins"} className={"sos-in sos-d3"} style={{ background: "#1d2939", borderRadius: "12px", padding: "22px 24px 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
+<section aria-labelledby={"h-ins"} className={"sos-in sos-d3"} style={{ background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "12px", padding: "22px 24px 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
 {" "}
-<h2 id={"h-ins"} style={{ margin: "0", fontSize: "18px", lineHeight: "24px", fontWeight: "600", color: "#fcfcfd" }}>
+<h2 id={"h-ins"} style={{ margin: "0", fontSize: "18px", lineHeight: "24px", fontWeight: "600", color: "var(--text)" }}>
 {"Top insights"}
 </h2>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {v?.insCount}
 </span>
 {" "}
@@ -564,18 +555,18 @@ export default function HomeView(props) {
 {" "}
 {(v?.insights || []).map((it, it__i) => (<React.Fragment key={it__i}>
 {" "}
-<button className={"sos-row sos-ins"} onClick={it?.open} aria-haspopup={"dialog"} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "15px 10px", margin: "0 -10px", borderTop: "1px solid rgba(208,213,221,0.08)", borderRadius: "6px", color: "inherit" }}>
+<button className={"sos-row sos-ins"} onClick={it?.open} aria-haspopup={"dialog"} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "15px 10px", margin: "0 -10px", borderTop: "1px solid var(--line)", borderRadius: "6px", color: "inherit" }}>
 {" "}
 <span className={it?.dotCls} style={{ width: "8px", height: "8px", borderRadius: "999px", background: it?.dot, display: "inline-block", flexShrink: "0" }}>
 </span>
 {" "}
 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
 {" "}
-<span style={{ fontSize: "16px", lineHeight: "22px", fontWeight: "500", color: "#fcfcfd", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+<span style={{ fontSize: "16px", lineHeight: "22px", fontWeight: "500", color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
 {it?.title}
 </span>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)" }}>
 <span className={"sos-mono"}>
 {it?.tag}
 </span>
@@ -595,7 +586,7 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ marginTop: "auto", paddingTop: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: "#667085" }}>
+<div style={{ marginTop: "auto", paddingTop: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: "var(--text-3)" }}>
 {" "}
 <span>
 {v?.insFoot}
@@ -609,21 +600,21 @@ export default function HomeView(props) {
 {" "}
 </section>
 {" "}
-<section aria-labelledby={"h-pri"} className={"sos-in sos-d4"} style={{ background: "#1d2939", borderRadius: "12px", padding: "22px 24px 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
+<section aria-labelledby={"h-pri"} className={"sos-in sos-d4"} style={{ background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "12px", padding: "22px 24px 16px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
 {" "}
-<h2 id={"h-pri"} style={{ margin: "0", fontSize: "18px", lineHeight: "24px", fontWeight: "600", color: "#fcfcfd" }}>
+<h2 id={"h-pri"} style={{ margin: "0", fontSize: "18px", lineHeight: "24px", fontWeight: "600", color: "var(--text)" }}>
 {"Top priorities"}
 </h2>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {"Seller Funnel"}
 </span>
 {" "}
 {v?.hasSuggestions ? (<>
 {" "}
-<button className={"sos-close"} onClick={v?.openFirstSug} aria-haspopup={"dialog"} style={{ marginLeft: "auto", height: "30px", display: "flex", alignItems: "center", gap: "6px", padding: "0 12px", borderRadius: "999px", border: "1px solid rgba(62,192,153,0.4)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "12px", cursor: "pointer" }}>
+<button className={"sos-close"} onClick={v?.openFirstSug} aria-haspopup={"dialog"} style={{ marginLeft: "auto", height: "30px", display: "flex", alignItems: "center", gap: "6px", padding: "0 12px", borderRadius: "999px", border: "1px solid rgba(62,192,153,0.4)", background: "transparent", color: "var(--text-strong2)", fontFamily: "var(--font-sans)", fontSize: "12px", cursor: "pointer" }}>
 {" "}
 <svg aria-hidden={"true"} width={"12"} height={"12"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
 <path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
@@ -640,7 +631,7 @@ export default function HomeView(props) {
 {" "}
 {(v?.priorities || []).map((pr, pr__i) => (<React.Fragment key={pr__i}>
 {" "}
-<a className={"sos-row"} href={pr?.url} target={"_blank"} rel={"noopener"} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "15px 10px", margin: "0 -10px", borderTop: "1px solid rgba(208,213,221,0.08)", borderRadius: "6px", textDecoration: "none", color: "inherit" }}>
+<a className={"sos-row"} href={pr?.url} target={"_blank"} rel={"noopener"} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "15px 10px", margin: "0 -10px", borderTop: "1px solid var(--line)", borderRadius: "6px", textDecoration: "none", color: "inherit" }}>
 {" "}
 <span style={{ width: "30px", flexShrink: "0", textAlign: "center", fontSize: "12px", fontWeight: "600", color: pr?.pColor, border: `1px solid ${pr?.pBorder}`, borderRadius: "6px", padding: "2px 0" }}>
 {pr?.prio}
@@ -648,11 +639,11 @@ export default function HomeView(props) {
 {" "}
 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
 {" "}
-<span style={{ fontSize: "16px", lineHeight: "22px", fontWeight: "500", color: "#fcfcfd", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+<span style={{ fontSize: "16px", lineHeight: "22px", fontWeight: "500", color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
 {pr?.title}
 </span>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)" }}>
 <span className={"sos-mono"}>
 {"AA-"}
 {pr?.id}
@@ -679,7 +670,7 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ marginTop: "auto", paddingTop: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: "#667085" }}>
+<div style={{ marginTop: "auto", paddingTop: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: "var(--text-3)" }}>
 {" "}
 <span>
 {v?.priFoot}
@@ -701,11 +692,11 @@ export default function HomeView(props) {
 {" "}
 <main style={{ marginTop: "24px", flex: "1", minHeight: "0", display: "grid", gridTemplateColumns: "2fr 1fr", gap: "24px" }}>
 {" "}
-<section aria-live={"polite"} style={{ background: "#1d2939", borderRadius: "12px", padding: "28px 32px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
+<section aria-live={"polite"} style={{ background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "12px", padding: "28px 32px", boxSizing: "border-box", display: "flex", flexDirection: "column", minHeight: "0" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
 {" "}
-<span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "var(--text-2)" }}>
 {" "}
 <svg aria-hidden={"true"} width={"16"} height={"16"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
 <path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
@@ -714,13 +705,13 @@ export default function HomeView(props) {
 {v?.ansLabel}
 </span>
 {" "}
-<button onClick={v?.back} style={{ height: "44px", padding: "0 14px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
+<button onClick={v?.back} style={{ height: "44px", padding: "0 14px", borderRadius: "8px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
 {"\u2190 Back to home"}
 </button>
 {" "}
 </div>
 {" "}
-<h2 style={{ margin: "12px 0 0", fontSize: "26px", lineHeight: "34px", fontWeight: "600", letterSpacing: "-0.01em", color: "#fcfcfd" }}>
+<h2 style={{ margin: "12px 0 0", fontSize: "26px", lineHeight: "34px", fontWeight: "600", letterSpacing: "-0.01em", color: "var(--text)" }}>
 {v?.asked}
 </h2>
 {" "}
@@ -730,7 +721,7 @@ export default function HomeView(props) {
 {" "}
 {(v?.steps || []).map((st, st__i) => (<React.Fragment key={st__i}>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "16px", color: "#d0d5dd" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "16px", color: "var(--text-strong2)" }}>
 <span className={"sos-live"} style={{ width: "10px", height: "10px", borderRadius: "999px", background: "#3ec099", display: "inline-block" }}>
 </span>
 {st}
@@ -744,13 +735,13 @@ export default function HomeView(props) {
 {" "}
 {v?.isAnswer ? (<>
 {" "}
-<p style={{ margin: "14px 0 0", fontSize: "19px", lineHeight: "28px", color: "#eaecf0", maxWidth: "820px" }}>
+<p style={{ margin: "14px 0 0", fontSize: "19px", lineHeight: "28px", color: "var(--text)", maxWidth: "820px" }}>
 {v?.ans?.lead}
 </p>
 {" "}
 {v?.ans?.hasFig ? (<>
 {" "}
-<div style={{ marginTop: "24px", fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ marginTop: "24px", fontSize: "13px", color: "var(--text-2)" }}>
 {v?.ans?.figTitle}
 </div>
 {" "}
@@ -760,16 +751,16 @@ export default function HomeView(props) {
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
 {" "}
-<span style={{ width: "210px", flexShrink: "0", fontSize: "15px", color: "#d0d5dd" }}>
+<span style={{ width: "210px", flexShrink: "0", fontSize: "15px", color: "var(--text-strong2)" }}>
 {f?.label}
 </span>
 {" "}
-<span style={{ flex: "1", height: "22px", background: "rgba(208,213,221,0.06)", borderRadius: "4px", position: "relative" }}>
+<span style={{ flex: "1", height: "22px", background: "rgba(16,24,40,0.04)", borderRadius: "4px", position: "relative" }}>
 <span style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: `${f?.w}%`, borderRadius: "4px", background: f?.color }}>
 </span>
 </span>
 {" "}
-<span style={{ width: "70px", textAlign: "right", fontSize: "16px", fontWeight: "600", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ width: "70px", textAlign: "right", fontSize: "16px", fontWeight: "600", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {f?.value}
 </span>
 {" "}
@@ -779,7 +770,7 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
-<ul style={{ margin: "24px 0 0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "16px", lineHeight: "24px", color: "#d0d5dd" }}>
+<ul style={{ margin: "24px 0 0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "16px", lineHeight: "24px", color: "var(--text-strong2)" }}>
 {" "}
 {(v?.ans?.bullets || []).map((b, b__i) => (<React.Fragment key={b__i}>
 <li>
@@ -791,7 +782,7 @@ export default function HomeView(props) {
 {" "}
 </>) : null}
 {" "}
-<div className={"sos-mono"} style={{ marginTop: "auto", paddingTop: "16px", borderTop: "1px solid rgba(208,213,221,0.1)", fontSize: "12px", lineHeight: "18px", color: "#98a2b3" }}>
+<div className={"sos-mono"} style={{ marginTop: "auto", paddingTop: "16px", borderTop: "1px solid var(--line)", fontSize: "12px", lineHeight: "18px", color: "var(--text-2)" }}>
 {v?.ans?.sources}
 </div>
 {" "}
@@ -799,15 +790,15 @@ export default function HomeView(props) {
 {" "}
 </section>
 {" "}
-<aside aria-label={"Next steps"} style={{ background: "#1d2939", borderRadius: "12px", padding: "24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px", minHeight: "0" }}>
+<aside aria-label={"Next steps"} style={{ background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", borderRadius: "12px", padding: "24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px", minHeight: "0" }}>
 {" "}
 {v?.ans?.hasView ? (<>
 {" "}
-<div style={{ fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {"See it on the dashboard"}
 </div>
 {" "}
-<a href={v?.ans?.viewHref} style={{ height: "48px", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", borderRadius: "8px", border: "1px solid #3ec099", color: "#fcfcfd", fontSize: "15px", fontWeight: "500", textDecoration: "none" }}>
+<a href={v?.ans?.viewHref} style={{ height: "48px", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", borderRadius: "8px", border: "1px solid #3ec099", color: "var(--text)", fontSize: "15px", fontWeight: "500", textDecoration: "none" }}>
 <span>
 {"Open "}
 {v?.ans?.view}
@@ -819,19 +810,19 @@ export default function HomeView(props) {
 {" "}
 </>) : null}
 {" "}
-<div style={{ marginTop: "8px", fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ marginTop: "8px", fontSize: "13px", color: "var(--text-2)" }}>
 {"Ask next"}
 </div>
 {" "}
 {(v?.followUps || []).map((fu, fu__i) => (<React.Fragment key={fu__i}>
 {" "}
-<button className={"sos-chip"} onClick={fu?.ask} style={{ minHeight: "44px", padding: "10px 14px", textAlign: "left", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.18)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", lineHeight: "20px", cursor: "pointer" }}>
+<button className={"sos-chip"} onClick={fu?.ask} style={{ minHeight: "44px", padding: "10px 14px", textAlign: "left", borderRadius: "8px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", fontFamily: "var(--font-sans)", fontSize: "14px", lineHeight: "20px", cursor: "pointer" }}>
 {fu?.q}
 </button>
 {" "}
 </React.Fragment>))}
 {" "}
-<div style={{ marginTop: "auto", fontSize: "13px", lineHeight: "20px", color: "#98a2b3" }}>
+<div style={{ marginTop: "auto", fontSize: "13px", lineHeight: "20px", color: "var(--text-2)" }}>
 {v?.asideNote}
 </div>
 {" "}
@@ -847,26 +838,26 @@ export default function HomeView(props) {
 {" "}
 <div style={{ position: "absolute", inset: "0", zIndex: "20", display: "flex", alignItems: "center", justifyContent: "center" }}>
 {" "}
-<button onClick={v?.closeNums} aria-label={"Close numbers"} tabIndex={"-1"} style={{ position: "absolute", inset: "0", border: "0", padding: "0", background: "rgba(16,24,40,0.78)", cursor: "default" }}>
+<button onClick={v?.closeNums} aria-label={"Close numbers"} tabIndex={"-1"} style={{ position: "absolute", inset: "0", border: "0", padding: "0", background: "var(--scrim)", cursor: "default" }}>
 </button>
 {" "}
-<div role={"dialog"} aria-modal={"true"} aria-labelledby={"sos-num-title"} style={{ position: "relative", width: "720px", boxSizing: "border-box", background: "#1d2939", border: "1px solid rgba(208,213,221,0.16)", borderRadius: "16px", padding: "28px 32px 24px", boxShadow: "0 24px 64px rgba(0,0,0,0.45)", display: "flex", flexDirection: "column", gap: "16px" }}>
+<div role={"dialog"} aria-modal={"true"} aria-labelledby={"sos-num-title"} style={{ position: "relative", width: "720px", boxSizing: "border-box", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", border: "1px solid var(--line)", borderRadius: "16px", padding: "28px 32px 24px", boxShadow: "0 24px 64px rgba(16,24,40,0.12)", display: "flex", flexDirection: "column", gap: "16px" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "24px" }}>
 {" "}
 <div>
 {" "}
-<h2 id={"sos-num-title"} style={{ margin: "0", fontSize: "24px", lineHeight: "32px", fontWeight: "600", letterSpacing: "-0.01em", color: "#fcfcfd" }}>
+<h2 id={"sos-num-title"} style={{ margin: "0", fontSize: "24px", lineHeight: "32px", fontWeight: "600", letterSpacing: "-0.01em", color: "var(--text)" }}>
 {"All numbers"}
 </h2>
 {" "}
-<div style={{ marginTop: "4px", fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ marginTop: "4px", fontSize: "13px", color: "var(--text-2)" }}>
 {v?.numsCap}
 </div>
 {" "}
 </div>
 {" "}
-<button className={"sos-close"} onClick={v?.closeNums} aria-label={"Close"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "10px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+<button className={"sos-close"} onClick={v?.closeNums} aria-label={"Close"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "10px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
 {" "}
 <svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"}>
 <path d={"M6 6l12 12M18 6L6 18"}>
@@ -880,17 +871,17 @@ export default function HomeView(props) {
 {" "}
 {(v?.nums || []).map((n, n__i) => (<React.Fragment key={n__i}>
 {" "}
-<a className={"sos-row"} href={n?.href} style={{ display: "flex", alignItems: "center", gap: "12px", height: "44px", padding: "0 10px", margin: "0 -10px", borderTop: "1px solid rgba(208,213,221,0.08)", borderRadius: "6px", textDecoration: "none", color: "inherit", opacity: n?.op }}>
+<a className={"sos-row"} href={n?.href} style={{ display: "flex", alignItems: "center", gap: "12px", height: "44px", padding: "0 10px", margin: "0 -10px", borderTop: "1px solid var(--line)", borderRadius: "6px", textDecoration: "none", color: "inherit", opacity: n?.op }}>
 {" "}
-<span className={"sos-mono"} style={{ width: "26px", flexShrink: "0", fontSize: "12px", color: "#98a2b3" }}>
+<span className={"sos-mono"} style={{ width: "26px", flexShrink: "0", fontSize: "12px", color: "var(--text-2)" }}>
 {n?.code}
 </span>
 {" "}
-<span style={{ flex: "1", minWidth: "0", fontSize: "15px", color: "#d0d5dd" }}>
+<span style={{ flex: "1", minWidth: "0", fontSize: "15px", color: "var(--text-strong2)" }}>
 {n?.label}
 </span>
 {" "}
-<span style={{ fontSize: "17px", fontWeight: "600", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ fontSize: "17px", fontWeight: "600", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {n?.value}
 </span>
 {" "}
@@ -914,16 +905,16 @@ export default function HomeView(props) {
 {" "}
 <div style={{ position: "absolute", inset: "0", zIndex: "20", display: "flex", alignItems: "center", justifyContent: "center" }}>
 {" "}
-<button onClick={v?.closeSug} aria-label={"Close suggestion"} tabIndex={"-1"} style={{ position: "absolute", inset: "0", border: "0", padding: "0", background: "rgba(16,24,40,0.78)", cursor: "default" }}>
+<button onClick={v?.closeSug} aria-label={"Close suggestion"} tabIndex={"-1"} style={{ position: "absolute", inset: "0", border: "0", padding: "0", background: "var(--scrim)", cursor: "default" }}>
 </button>
 {" "}
-<div role={"dialog"} aria-modal={"true"} aria-labelledby={"sos-sg-title"} style={{ position: "relative", width: "820px", boxSizing: "border-box", background: "#1d2939", border: "1px solid rgba(208,213,221,0.16)", borderRadius: "16px", padding: "28px 32px 24px", boxShadow: "0 24px 64px rgba(0,0,0,0.45)", display: "flex", flexDirection: "column", gap: "20px" }}>
+<div role={"dialog"} aria-modal={"true"} aria-labelledby={"sos-sg-title"} style={{ position: "relative", width: "820px", boxSizing: "border-box", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", border: "1px solid var(--line)", borderRadius: "16px", padding: "28px 32px 24px", boxShadow: "0 24px 64px rgba(16,24,40,0.12)", display: "flex", flexDirection: "column", gap: "20px" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "24px" }}>
 {" "}
 <div>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "var(--text-2)" }}>
 {" "}
 <svg aria-hidden={"true"} width={"15"} height={"15"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
 <path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
@@ -931,7 +922,7 @@ export default function HomeView(props) {
 </svg>
 {"Seller OS suggests a priority change "}
 {v?.sg?.isSample ? (<>
-<span style={{ fontSize: "12px", fontWeight: "500", color: "#fec84b", border: "1px solid rgba(254,200,75,0.4)", borderRadius: "999px", padding: "2px 10px", marginLeft: "6px" }}>
+<span style={{ fontSize: "12px", fontWeight: "500", color: "var(--warn)", border: "1px solid rgba(220,104,3,0.4)", borderRadius: "999px", padding: "2px 10px", marginLeft: "6px" }}>
 {"Sample evidence"}
 </span>
 </>) : null}
@@ -941,11 +932,11 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
-<h2 id={"sos-sg-title"} style={{ margin: "8px 0 0", fontSize: "24px", lineHeight: "32px", fontWeight: "600", letterSpacing: "-0.01em", color: "#fcfcfd" }}>
+<h2 id={"sos-sg-title"} style={{ margin: "8px 0 0", fontSize: "24px", lineHeight: "32px", fontWeight: "600", letterSpacing: "-0.01em", color: "var(--text)" }}>
 {v?.sg?.title}
 </h2>
 {" "}
-<div style={{ marginTop: "4px", fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ marginTop: "4px", fontSize: "13px", color: "var(--text-2)" }}>
 <span style={{ color: v?.sg?.typeColor, fontWeight: "500" }}>
 {v?.sg?.type}
 </span>
@@ -964,7 +955,7 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
-<button className={"sos-close"} onClick={v?.closeSug} aria-label={"Close"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "10px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+<button className={"sos-close"} onClick={v?.closeSug} aria-label={"Close"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "10px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
 {" "}
 <svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"}>
 <path d={"M6 6l12 12M18 6L6 18"}>
@@ -978,7 +969,7 @@ export default function HomeView(props) {
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
 {" "}
-<span style={{ fontSize: "30px", fontWeight: "600", color: "#98a2b3", border: "1px solid rgba(208,213,221,0.24)", borderRadius: "10px", padding: "6px 16px" }}>
+<span style={{ fontSize: "30px", fontWeight: "600", color: "var(--text-2)", border: "1px solid var(--line)", borderRadius: "10px", padding: "6px 16px" }}>
 {v?.sg?.from}
 </span>
 {" "}
@@ -999,11 +990,11 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ fontSize: "14px", lineHeight: "20px", color: "#d0d5dd" }}>
+<div style={{ fontSize: "14px", lineHeight: "20px", color: "var(--text-strong2)" }}>
 {v?.sg?.dirText}
 {v?.sg?.hasEst ? (<>
 <br  />
-<span style={{ color: "#98a2b3" }}>
+<span style={{ color: "var(--text-2)" }}>
 {"Estimated impact: "}
 {v?.sg?.est}
 {" extra sales a month per person-week"}
@@ -1017,13 +1008,13 @@ export default function HomeView(props) {
 {" "}
 {(v?.sg?.tiles || []).map((tl, tl__i) => (<React.Fragment key={tl__i}>
 {" "}
-<div style={{ background: "rgba(16,24,40,0.55)", borderRadius: "8px", padding: "12px 14px" }}>
+<div style={{ background: "var(--tile)", borderRadius: "8px", padding: "12px 14px" }}>
 {" "}
-<div style={{ fontSize: "26px", lineHeight: "32px", fontWeight: "600", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<div style={{ fontSize: "26px", lineHeight: "32px", fontWeight: "600", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {tl?.v}
 </div>
 {" "}
-<div style={{ marginTop: "2px", fontSize: "13px", lineHeight: "18px", color: "#d0d5dd" }}>
+<div style={{ marginTop: "2px", fontSize: "13px", lineHeight: "18px", color: "var(--text-strong2)" }}>
 {tl?.l}
 </div>
 {" "}
@@ -1035,25 +1026,25 @@ export default function HomeView(props) {
 {" "}
 <div>
 {" "}
-<div style={{ fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {"Why"}
 </div>
 {" "}
-<p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "22px", color: "#eaecf0" }}>
+<p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "22px", color: "var(--text)" }}>
 {v?.sg?.why}
 </p>
 {" "}
 </div>
 {" "}
-<div style={{ paddingTop: "16px", borderTop: "1px solid rgba(208,213,221,0.1)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
+<div style={{ paddingTop: "16px", borderTop: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
 {" "}
-<div style={{ flex: "1", fontSize: "13px", lineHeight: "19px", color: "#98a2b3" }}>
+<div style={{ flex: "1", fontSize: "13px", lineHeight: "19px", color: "var(--text-2)" }}>
 {v?.sg?.footnote}
 </div>
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: "0" }}>
 {" "}
-<a className={"sos-close"} href={v?.sg?.url} target={"_blank"} rel={"noopener"} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 14px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", color: "#d0d5dd", fontSize: "14px", textDecoration: "none" }}>
+<a className={"sos-close"} href={v?.sg?.url} target={"_blank"} rel={"noopener"} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 14px", borderRadius: "8px", border: "1px solid var(--line)", color: "var(--text-strong2)", fontSize: "14px", textDecoration: "none" }}>
 {"Open in Notion "}
 <svg aria-hidden={"true"} width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
 <path d={"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"}>
@@ -1066,7 +1057,7 @@ export default function HomeView(props) {
 {" "}
 {v?.sg?.hasNext ? (<>
 {" "}
-<button className={"sos-close"} onClick={v?.nextSug} style={{ height: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
+<button className={"sos-close"} onClick={v?.nextSug} style={{ height: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
 {"Next \u2192"}
 </button>
 {" "}
@@ -1074,7 +1065,7 @@ export default function HomeView(props) {
 {" "}
 {v?.sg?.open ? (<>
 {" "}
-<button className={"sos-close"} onClick={v?.keepSug} style={{ height: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
+<button className={"sos-close"} onClick={v?.keepSug} style={{ height: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", fontFamily: "var(--font-sans)", fontSize: "14px", cursor: "pointer" }}>
 {"Keep "}
 {v?.sg?.from}
 </button>
@@ -1101,10 +1092,10 @@ export default function HomeView(props) {
 {" "}
 <div style={{ position: "absolute", inset: "0", zIndex: "20", display: "flex", alignItems: "center", justifyContent: "center" }}>
 {" "}
-<button onClick={v?.closeModal} aria-label={"Close details"} tabIndex={"-1"} style={{ position: "absolute", inset: "0", border: "0", padding: "0", background: "rgba(16,24,40,0.78)", cursor: "default" }}>
+<button onClick={v?.closeModal} aria-label={"Close details"} tabIndex={"-1"} style={{ position: "absolute", inset: "0", border: "0", padding: "0", background: "var(--scrim)", cursor: "default" }}>
 </button>
 {" "}
-<div role={"dialog"} aria-modal={"true"} aria-labelledby={"sos-md-title"} style={{ position: "relative", width: "1000px", boxSizing: "border-box", background: "#1d2939", border: "1px solid rgba(208,213,221,0.16)", borderRadius: "16px", padding: "28px 32px 24px", boxShadow: "0 24px 64px rgba(0,0,0,0.45)", display: "flex", flexDirection: "column", gap: "22px" }}>
+<div role={"dialog"} aria-modal={"true"} aria-labelledby={"sos-md-title"} style={{ position: "relative", width: "1000px", boxSizing: "border-box", background: "var(--glass)", backdropFilter: "var(--glass-blur)", WebkitBackdropFilter: "var(--glass-blur)", boxShadow: "var(--glass-shadow)", outline: "1px solid var(--glass-border)", outlineOffset: "-1px", border: "1px solid var(--line)", borderRadius: "16px", padding: "28px 32px 24px", boxShadow: "0 24px 64px rgba(16,24,40,0.12)", display: "flex", flexDirection: "column", gap: "22px" }}>
 {" "}
 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "24px" }}>
 {" "}
@@ -1115,11 +1106,11 @@ export default function HomeView(props) {
 <span className={v?.md?.dotCls} style={{ width: "8px", height: "8px", borderRadius: "999px", background: v?.md?.color, display: "inline-block" }}>
 </span>
 {" "}
-<span className={"sos-mono"} style={{ fontSize: "13px", color: "#d0d5dd" }}>
+<span className={"sos-mono"} style={{ fontSize: "13px", color: "var(--text-strong2)" }}>
 {v?.md?.tag}
 </span>
 {" "}
-<span style={{ fontSize: "13px", color: "#98a2b3" }}>
+<span style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {"\u00b7 serves "}
 {v?.md?.km}
 </span>
@@ -1129,20 +1120,20 @@ export default function HomeView(props) {
 </span>
 {" "}
 {v?.md?.isSample ? (<>
-<span style={{ fontSize: "12px", fontWeight: "500", color: "#fec84b", border: "1px solid rgba(254,200,75,0.4)", borderRadius: "999px", padding: "2px 10px", marginLeft: "6px" }}>
+<span style={{ fontSize: "12px", fontWeight: "500", color: "var(--warn)", border: "1px solid rgba(220,104,3,0.4)", borderRadius: "999px", padding: "2px 10px", marginLeft: "6px" }}>
 {"Sample data"}
 </span>
 </>) : null}
 {" "}
 </div>
 {" "}
-<h2 id={"sos-md-title"} style={{ margin: "8px 0 0", fontSize: "26px", lineHeight: "34px", fontWeight: "600", letterSpacing: "-0.01em", color: "#fcfcfd" }}>
+<h2 id={"sos-md-title"} style={{ margin: "8px 0 0", fontSize: "26px", lineHeight: "34px", fontWeight: "600", letterSpacing: "-0.01em", color: "var(--text)" }}>
 {v?.md?.title}
 </h2>
 {" "}
 </div>
 {" "}
-<button className={"sos-close"} onClick={v?.closeModal} aria-label={"Close"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "10px", border: "1px solid rgba(208,213,221,0.16)", background: "transparent", color: "#d0d5dd", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+<button className={"sos-close"} onClick={v?.closeModal} aria-label={"Close"} style={{ width: "44px", height: "44px", flexShrink: "0", borderRadius: "10px", border: "1px solid var(--line)", background: "transparent", color: "var(--text-strong2)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
 {" "}
 <svg aria-hidden={"true"} width={"18"} height={"18"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"}>
 <path d={"M6 6l12 12M18 6L6 18"}>
@@ -1160,7 +1151,7 @@ export default function HomeView(props) {
 {v?.md?.big}
 </div>
 {" "}
-<div style={{ marginTop: "6px", fontSize: "15px", lineHeight: "22px", color: "#d0d5dd" }}>
+<div style={{ marginTop: "6px", fontSize: "15px", lineHeight: "22px", color: "var(--text-strong2)" }}>
 {v?.md?.bigCap}
 </div>
 {" "}
@@ -1174,7 +1165,7 @@ export default function HomeView(props) {
 {" "}
 {v?.md?.hasTrend ? (<>
 {" "}
-<div style={{ fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {v?.md?.trendTitle}
 </div>
 {" "}
@@ -1188,11 +1179,11 @@ export default function HomeView(props) {
 <rect x={tb?.x} y={tb?.y} width={"52"} height={tb?.h} rx={"3"} fill={tb?.fill} stroke={tb?.stroke} strokeWidth={"1.5"} strokeDasharray={tb?.dash}>
 </rect>
 {" "}
-<text x={tb?.cx} y={tb?.ty} textAnchor={"middle"} fontSize={"12"} fill={"#d0d5dd"} fontFamily={"var(--font-sans)"}>
+<text x={tb?.cx} y={tb?.ty} textAnchor={"middle"} fontSize={"12"} fill={"var(--gray-300)"} fontFamily={"var(--font-sans)"}>
 {tb?.v}
 </text>
 {" "}
-<text x={tb?.cx} y={"127"} textAnchor={"middle"} fontSize={"11"} fill={"#98a2b3"} fontFamily={"var(--font-sans)"}>
+<text x={tb?.cx} y={"127"} textAnchor={"middle"} fontSize={"11"} fill={"var(--gray-400)"} fontFamily={"var(--font-sans)"}>
 {tb?.w}
 </text>
 {" "}
@@ -1206,13 +1197,13 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", paddingTop: "20px", borderTop: "1px solid rgba(208,213,221,0.1)" }}>
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", paddingTop: "20px", borderTop: "1px solid var(--line)" }}>
 {" "}
 <div>
 {" "}
 {v?.md?.hasBreak ? (<>
 {" "}
-<div style={{ fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {v?.md?.breakTitle}
 </div>
 {" "}
@@ -1222,16 +1213,16 @@ export default function HomeView(props) {
 {" "}
 <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
 {" "}
-<span style={{ width: "168px", flexShrink: "0", fontSize: "14px", color: "#d0d5dd" }}>
+<span style={{ width: "168px", flexShrink: "0", fontSize: "14px", color: "var(--text-strong2)" }}>
 {bk?.label}
 </span>
 {" "}
-<span style={{ flex: "1", height: "18px", background: "rgba(208,213,221,0.06)", borderRadius: "4px", position: "relative" }}>
+<span style={{ flex: "1", height: "18px", background: "rgba(16,24,40,0.04)", borderRadius: "4px", position: "relative" }}>
 <span style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: `${bk?.w}%`, borderRadius: "4px", background: bk?.color }}>
 </span>
 </span>
 {" "}
-<span style={{ width: "64px", textAlign: "right", fontSize: "15px", fontWeight: "600", color: "#fcfcfd", fontVariantNumeric: "tabular-nums" }}>
+<span style={{ width: "64px", textAlign: "right", fontSize: "15px", fontWeight: "600", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {bk?.value}
 </span>
 {" "}
@@ -1245,11 +1236,11 @@ export default function HomeView(props) {
 {" "}
 {v?.md?.hasEvidence ? (<>
 {" "}
-<div style={{ fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {"Evidence"}
 </div>
 {" "}
-<p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "21px", color: "#d0d5dd" }}>
+<p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "21px", color: "var(--text-strong2)" }}>
 {v?.md?.evidence}
 </p>
 {" "}
@@ -1261,7 +1252,7 @@ export default function HomeView(props) {
 {" "}
 <div>
 {" "}
-<div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", color: "var(--text-2)" }}>
 <svg aria-hidden={"true"} width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"#3ec099"}>
 <path d={"M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"}>
 </path>
@@ -1269,7 +1260,7 @@ export default function HomeView(props) {
 {"Why Claude flagged it"}
 </div>
 {" "}
-<p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "22px", color: "#eaecf0" }}>
+<p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "22px", color: "var(--text)" }}>
 {v?.md?.why}
 </p>
 {" "}
@@ -1277,11 +1268,11 @@ export default function HomeView(props) {
 {" "}
 <div>
 {" "}
-<div style={{ fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {"Suggested next step"}
 </div>
 {" "}
-<p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "22px", color: "#eaecf0" }}>
+<p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "22px", color: "var(--text)" }}>
 {v?.md?.next}
 </p>
 {" "}
@@ -1291,15 +1282,15 @@ export default function HomeView(props) {
 {" "}
 </div>
 {" "}
-<div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "24px", paddingTop: "18px", borderTop: "1px solid rgba(208,213,221,0.1)" }}>
+<div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "24px", paddingTop: "18px", borderTop: "1px solid var(--line)" }}>
 {" "}
 <div style={{ flex: "1", minWidth: "0" }}>
 {" "}
-<div style={{ fontSize: "13px", color: "#98a2b3" }}>
+<div style={{ fontSize: "13px", color: "var(--text-2)" }}>
 {"How it is measured"}
 </div>
 {" "}
-<div className={"sos-mono"} style={{ marginTop: "6px", fontSize: "12px", lineHeight: "18px", color: "#d0d5dd" }}>
+<div className={"sos-mono"} style={{ marginTop: "6px", fontSize: "12px", lineHeight: "18px", color: "var(--text-strong2)" }}>
 {v?.md?.how}
 </div>
 {" "}
@@ -1309,7 +1300,7 @@ export default function HomeView(props) {
 {" "}
 {v?.md?.hasRow ? (<>
 {" "}
-<a className={"sos-close"} href={v?.md?.rowUrl} target={"_blank"} rel={"noopener"} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 14px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", color: "#d0d5dd", fontSize: "14px", textDecoration: "none" }}>
+<a className={"sos-close"} href={v?.md?.rowUrl} target={"_blank"} rel={"noopener"} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 14px", borderRadius: "8px", border: "1px solid var(--line)", color: "var(--text-strong2)", fontSize: "14px", textDecoration: "none" }}>
 {"Insight in Notion"}
 <span className={"sos-sr"}>
 {"(opens in a new tab)"}
@@ -1320,7 +1311,7 @@ export default function HomeView(props) {
 {" "}
 {v?.md?.hasTicket ? (<>
 {" "}
-<a className={"sos-close"} href={v?.md?.ticketUrl} target={"_blank"} rel={"noopener"} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 14px", borderRadius: "8px", border: "1px solid rgba(208,213,221,0.16)", color: "#d0d5dd", fontSize: "14px", textDecoration: "none" }}>
+<a className={"sos-close"} href={v?.md?.ticketUrl} target={"_blank"} rel={"noopener"} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 14px", borderRadius: "8px", border: "1px solid var(--line)", color: "var(--text-strong2)", fontSize: "14px", textDecoration: "none" }}>
 {v?.md?.ticketLabel}
 {" "}
 <svg aria-hidden={"true"} width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
@@ -1334,7 +1325,7 @@ export default function HomeView(props) {
 {" "}
 </>) : null}
 {" "}
-<a href={v?.md?.viewHref} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 16px", borderRadius: "8px", border: "1px solid #3ec099", color: "#fcfcfd", fontSize: "14px", fontWeight: "500", textDecoration: "none" }}>
+<a href={v?.md?.viewHref} style={{ height: "44px", display: "flex", alignItems: "center", gap: "8px", padding: "0 16px", borderRadius: "8px", border: "1px solid #3ec099", color: "var(--text)", fontSize: "14px", fontWeight: "500", textDecoration: "none" }}>
 {"Open "}
 {v?.md?.tag}
 {" on the dashboard"}
