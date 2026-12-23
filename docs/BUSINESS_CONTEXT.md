@@ -84,6 +84,8 @@ Newest first. Add a line for every decision.
 
 - 2026-12-23: "Worth a look" flags are computed once on the server, so the wall tabs and the left nav always agree. A flagged tab shows an amber dot, an orange box around the problem step or stage and an orange loss figure; a tab without a flag shows no orange. The To the sale flag now needs 5+ deals waiting 7+ days (was any deal), matching the insight rule. Rules in docs/METRICS.md.
 
+- 2026-12-23: The daily job logs every step to Vercel (search "seller-os"), keeps a run report, and /api/status shows the setup check and the last run, so a source stuck on sample data can be explained without reading code. The Pipedrive job now retries rate limits, survives single failed searches, saves its progress even when a step fails, and stops before using any quota when no Blob store is connected.
+
 - 2026-12-17: Home redesigned for laptops (1440×900): a left nav replaces the top bar, the wordmark intro is gone, and the page shows only the search, the two key metrics and the top 4 insights and priorities. Branch numbers, insight details and priority suggestions open on click. Nav links open the wall pinned on the chosen tab.
 
 - 2026-12-17: Home navigation: a Home button and a clickable logo on the wall display, and a Home tab on the Home page to get back from an answer.
