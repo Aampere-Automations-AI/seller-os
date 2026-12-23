@@ -75,6 +75,13 @@ After that:
 - Every push to `main` deploys to production.
 - Every pull request gets its own preview URL.
 
+### Checking the daily job
+
+- **`/api/status`** shows which settings this deployment sees (yes/no only, plus the Pipedrive domain), whether the Blob store works, which snapshot files exist, how far the Pipedrive matching got, the report of the last run and a plain list of problems. No tokens, listing IDs, deal IDs or personal data.
+- **Vercel → Logs**: search `seller-os`. Every step of `/api/cron/daily` logs one JSON line (`cron.start`, `pipedrive.listings`, `pipedrive.match`, `pipedrive.saved`, `cron.finished`, and `*.failed` or `pipedrive.http_error` when something goes wrong). Vercel keeps runtime logs only briefly (about an hour on Hobby, a day on Pro), so the run report on `/api/status` is the lasting record.
+- **Run it now** instead of waiting for 04:30 UTC: Vercel → Settings → Cron Jobs → Run, or `curl -H "Authorization: Bearer $CRON_SECRET" https://<app>/api/cron/daily`.
+- Environment variables only reach deployments made after they were added: redeploy after changing one.
+
 ### Working from Claude
 
 A Claude session with this repo attached makes the change on a branch, runs `npm run build`, and opens a pull request. Check the Vercel preview link on the PR, then merge to ship. Commit author email for this repo: `alex.bansleben@gmail.com`.
