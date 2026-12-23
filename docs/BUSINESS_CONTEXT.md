@@ -76,6 +76,8 @@ Rates are always shown next to a count (for example, paid-out sellers per week),
 
 Newest first. Add a line for every decision.
 
+- 2026-12-23: Wall header simplified to the logo and the clock. The key metric pills, the live/updated line and the data pill are gone from the top; the key metrics stay in the side panels, and the data status moved to one quiet line in the bottom-right corner.
+
 - 2026-12-17: Home redesigned for laptops (1440×900): a left nav replaces the top bar, the wordmark intro is gone, and the page shows only the search, the two key metrics and the top 4 insights and priorities. Branch numbers, insight details and priority suggestions open on click. Nav links open the wall pinned on the chosen tab.
 
 - 2026-12-17: Home navigation: a Home button and a clickable logo on the wall display, and a Home tab on the Home page to get back from an answer.
