@@ -12,6 +12,7 @@ export default function LiveData({ load, reloadMinutes, children }) {
       .catch(() => null)
       .then((snapshot) => {
         globalThis.__SOS_LIVE = snapshot || null;
+        window.dispatchEvent(new Event('sos:live'));
         return load();
       })
       .then((mod) => { if (alive) setScreen(() => mod.default); });

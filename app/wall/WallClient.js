@@ -8,7 +8,7 @@ const loadWall = () => import('@/components/Wall');
 export default function WallClient() {
   return (
     <Fit width={1920} height={1080}>
-      <LiveData load={loadWall} reloadMinutes={30}>{(WallView) => <WallView />}</LiveData>
+      <LiveData load={loadWall} reloadMinutes={30}>{(WallView) => <WallView embedded />}</LiveData>
     </Fit>
   );
 }

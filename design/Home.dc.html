@@ -33,9 +33,10 @@ html body{margin:0;padding:0;background:#101828}
 @media (prefers-reduced-motion: reduce){.sos-in,.sos-live{animation:none}}
 </style>
 </helmet>
-<div class="{{ rootCls }}" style="width: 1440px; height: 900px; box-sizing: border-box; background: #101828; color: #f2f4f7; font-family: var(--font-sans); display: flex; overflow: hidden; position: relative">
+<div class="{{ rootCls }}" style="width: {{ rootW }}px; height: 900px; box-sizing: border-box; background: #101828; color: #f2f4f7; font-family: var(--font-sans); display: flex; overflow: hidden; position: relative">
 <sc-if value="{{ show }}" hint-placeholder-val="{{ true }}">
 
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
 <aside aria-label="Seller OS navigation" style="width: 248px; flex-shrink: 0; box-sizing: border-box; padding: 28px 16px 24px; background: #0c111d; border-right: 1px solid rgba(208,213,221,0.08); display: flex; flex-direction: column">
 <button onClick="{{ back }}" aria-label="Seller OS, go to Home" style="display: flex; align-items: center; gap: 12px; padding: 4px 10px; border: 0; background: transparent; color: inherit; font-family: var(--font-sans); cursor: pointer; text-align: left">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 60 60" fill="none" stroke-linecap="round"><path d="M5 13 C 27 13, 31 30, 55 30" stroke="#84caff" stroke-width="6"></path><path d="M5 47 C 27 47, 31 30, 55 30" stroke="#a6f4c5" stroke-width="6"></path><path d="M5 30 H 55" stroke="#3ec099" stroke-width="7"></path></svg>
@@ -61,6 +62,7 @@ html body{margin:0;padding:0;background:#101828}
 <span style="font-size: 12px; color: #fec84b">{{ dataChip }}</span>
 </div>
 </aside>
+</sc-if>
 
 <div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 36px 56px 36px; display: flex; flex-direction: column">
 
@@ -388,7 +390,7 @@ html body{margin:0;padding:0;background:#101828}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"playIntro":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"playIntro":{"editor":"boolean","default":true},"embedded":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
 var MINT = '#3ec099', AMBER = '#fec84b', BLUE = '#84caff', GREY = '#98a2b3';
 var VIEWS = ['Overview', '1 · Arrival', '2a · M1', '2b · M2', '3 · Bring back', '4 · To the sale'];
 var VIEW_IDS = ['overview', 'arrival', 'm1', 'm2', 'back', 'sale'];
@@ -670,6 +672,7 @@ class Component extends DCLogic {
     var mk = function (q) { return { q: q, ask: function () { self.ask(q); } }; };
     return {
       rootCls: intro && !s.introDone ? '' : 'sos-noanim',
+      showNav: !this.props.embedded, rootW: this.props.embedded ? 1192 : 1440,
       ansLabel: s.remote ? 'Claude · answer from live Seller OS data' : 'Claude · answer from sample data',
       asideNote: LIVE_ALL ? 'Claude answers from the same numbers as the dashboard (PostHog, the daily Pipedrive join, Notion), read-only. Check important numbers on the dashboard view.' : 'In the live version this runs Claude with read-only access to PostHog, Pipedrive and Notion, and answers any question, not only these.',
       updatedLabel: LIVE ? 'Updated ' + new Date(LIVE.asOf).toLocaleTimeString('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }) : 'Updated 22:06',

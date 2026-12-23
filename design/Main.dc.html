@@ -29,17 +29,18 @@ a{color:#d0d5dd}a:hover{color:#3ec099}
 <div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 40px 56px; position: relative; background: #101828; color: #f2f4f7; font-family: var(--font-sans); display: flex; flex-direction: column; gap: 24px; overflow: hidden">
 
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 60px; flex-shrink: 0">
-<a href="Home.dc.html" aria-label="Seller OS, go to Home" title="Back to Home" style="display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit">
+<sc-if value="{{ showHomeBtn }}" hint-placeholder-val="{{ true }}"><a href="Home.dc.html" aria-label="Seller OS, go to Home" title="Back to Home" style="display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit">
 <h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: #fcfcfd; display: flex; align-items: center; gap: 12px"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 60 60" fill="none" stroke-linecap="round"><path d="M5 13 C 27 13, 31 30, 55 30" stroke="#84caff" stroke-width="6"></path><path d="M5 47 C 27 47, 31 30, 55 30" stroke="#a6f4c5" stroke-width="6"></path><path d="M5 30 H 55" stroke="#3ec099" stroke-width="7"></path></svg>Seller OS</h1>
 <div style="font-size: 16px; color: #98a2b3">Aampere · increase conversion rate, from first visit to payout and back</div>
-</a>
+</a></sc-if>
+<sc-if value="{{ embedded }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: #fcfcfd">{{ headTitle }}</h1><div style="font-size: 16px; color: #98a2b3">Seller journey · increase conversion rate, from first visit to payout and back</div></div></sc-if>
 <div style="font-size: 20px; font-weight: 500; color: #eaecf0; font-variant-numeric: tabular-nums">{{ nowLabel }}</div>
 </header>
 
-<div aria-label="Data status" style="position: absolute; right: 56px; bottom: 12px; font-size: 13px; color: #667085">{{ statusLine }}</div>
+<sc-if value="{{ showHomeBtn }}" hint-placeholder-val="{{ true }}"><div aria-label="Data status" style="position: absolute; right: 56px; bottom: 12px; font-size: 13px; color: #667085">{{ statusLine }}</div></sc-if>
 <nav aria-label="Views" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 48px; flex-shrink: 0">
 <div style="display: flex; gap: 8px; align-items: center">
-<a href="Home.dc.html" style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 18px; margin-right: 8px; border-radius: 8px; border: 1px solid rgba(208,213,221,0.16); color: #d0d5dd; font-size: 17px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Home</a>
+<sc-if value="{{ showHomeBtn }}" hint-placeholder-val="{{ true }}"><a href="Home.dc.html" style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 18px; margin-right: 8px; border-radius: 8px; border: 1px solid rgba(208,213,221,0.16); color: #d0d5dd; font-size: 17px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Home</a></sc-if>
 <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="6">
 <button onClick="{{ tab.pick }}" aria-label="{{ tab.aria }}" style="position: relative; overflow: hidden; height: 48px; padding: 0 22px; display: flex; align-items: center; gap: 10px; border-radius: 8px; border: 1px solid {{ tab.bd }}; background: {{ tab.bg }}; color: {{ tab.fg }}; font-family: var(--font-sans); font-size: 17px; font-weight: {{ tab.fw }}; cursor: pointer; transition: background 250ms, color 250ms">
 <sc-if value="{{ tab.alert }}" hint-placeholder-val="{{ false }}"><span class="sos-live" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{ tab.dot }}; display: inline-block"></span></sc-if>
@@ -399,7 +400,7 @@ a{color:#d0d5dd}a:hover{color:#3ec099}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"rotateSeconds":{"editor":"int","default":15,"min":5,"max":60,"unit":"s"},"overviewSeconds":{"editor":"int","default":30,"min":5,"max":120,"unit":"s"},"pulse":{"editor":"boolean","default":true},"$preview":{"width":1920,"height":1080}}'>
+<script type="text/x-dc" data-dc-script data-props='{"embedded":{"editor":"boolean","default":false},"rotateSeconds":{"editor":"int","default":15,"min":5,"max":60,"unit":"s"},"overviewSeconds":{"editor":"int","default":30,"min":5,"max":120,"unit":"s"},"pulse":{"editor":"boolean","default":true},"$preview":{"width":1920,"height":1080}}'>
 var C = { mint: '#3ec099', lmint: '#a3e1ce', blue: '#2e90fa', lblue: '#84caff', orange: '#ef6820', gray: '#98a2b3', good: '#6ce9a6', bad: '#fda29b', flat: '#d0d5dd', amber: '#fec84b' };
 // Live data: the app fetches /api/data before loading this screen. On the design canvas it is absent and sample data shows.
 var LIVE_ALL = (typeof globalThis !== 'undefined' && globalThis.__SOS_LIVE) || null;
@@ -776,6 +777,9 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { idx: 0, prog: 0, paused: false, split: { arrival: 0, m1: 0, m2: 0 } }; }
   secsFor(i) { return TABS[i].id === 'overview' ? (this.props.overviewSeconds ?? 30) : (this.props.rotateSeconds ?? 15); }
   componentDidMount() {
+    var self = this;
+    this.onGoto = function (e) { var at = TABS.findIndex(function (t) { return t.id === e.detail; }); if (at >= 0) self.setState({ idx: at, prog: 0, paused: true }); };
+    if (typeof window !== 'undefined') window.addEventListener('sos:goto-tab', this.onGoto);
     // Deep link from Home: /wall?tab=m2 opens that tab and pins it (rotation paused).
     try {
       var want = new URLSearchParams(window.location.search).get('tab');
@@ -789,10 +793,15 @@ class Component extends DCLogic {
       else this.setState({ prog: p });
     }, 200);
   }
-  componentWillUnmount() { clearInterval(this.timer); }
+  componentWillUnmount() { clearInterval(this.timer); if (typeof window !== 'undefined') window.removeEventListener('sos:goto-tab', this.onGoto); }
   renderVals() {
     var self = this, idx = this.state.idx, tab = TABS[idx], next = TABS[(idx + 1) % TABS.length], id = tab.id;
     var pulse = this.props.pulse ?? true;
+    if (typeof window !== 'undefined' && this._shownTab !== this.state.idx) {
+      this._shownTab = this.state.idx;
+      var shown = TABS[this.state.idx].id;
+      setTimeout(function () { window.dispatchEvent(new CustomEvent('sos:tab', { detail: shown })); }, 0);
+    }
     var left = Math.max(1, Math.ceil(this.secsFor(idx) * (1 - this.state.prog / 100)));
     var v = Object.assign({}, RIVER, {
       isOverview: id === 'overview', notOverview: id !== 'overview', isArrival: id === 'arrival', isSteps: id === 'm1' || id === 'm2', isBack: id === 'back', isSale: id === 'sale',
@@ -809,6 +818,7 @@ class Component extends DCLogic {
       km1Pill: LIVE || PD ? km1Label() : '4.4%', km2Pill: LIVE ? fmtP(LIVE.retention.back90.rate) + ' · 90d' : '22%',
       updatedLabel: LIVE ? '· updated ' + berlinTime(LIVE.asOf) : '· updated 22:06',
       dataChip: PD ? (PD_READY ? 'Payout: definition pending' : 'Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? 'Pipedrive part: sample' : 'Sample data',
+      showHomeBtn: !this.props.embedded, embedded: !!this.props.embedded, headTitle: TABS[this.state.idx].tab,
       statusLine: (LIVE ? 'Updated ' + berlinTime(LIVE.asOf) : 'Sample data') + (PD ? (PD_READY ? ' · Payout: definition pending' : ' · Pipedrive backfill ' + Math.round(PD_COV * 100) + '%') : LIVE ? ' · Pipedrive part: sample data' : ''),
       nowLabel: LIVE ? berlinTime(new Date().toISOString(), true) : 'Wed 16 Dec · 22:06',
       pool24Label: LIVE ? '24-hour pool · no M2 within a day' : '24-hour pool · Pipedrive',
