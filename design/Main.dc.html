@@ -41,7 +41,8 @@ html body{margin:0;padding:0;background:#fcfcfd}
 a{color:#d0d5dd}a:hover{color:#3ec099}
 @keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes sosSoft{0%,100%{opacity:1}50%{opacity:.55}}
-@keyframes sosRing{0%,100%{box-shadow:0 0 0 0 rgba(254,200,75,0)}50%{box-shadow:0 0 0 6px rgba(254,200,75,.22)}}
+@keyframes sosRing{0%,100%{box-shadow:0 0 0 0 rgba(220,104,3,0)}50%{box-shadow:0 0 0 6px rgba(220,104,3,.22)}}
+.sos-flagbox{background:#fef6ee;box-shadow:inset 0 0 0 1px #f9dbaf}
 @keyframes sosFlow{0%{offset-distance:0%;opacity:0}8%{opacity:.9}92%{opacity:.9}100%{offset-distance:100%;opacity:0}}
 .sos-live{animation:sosPulse 2s ease-in-out infinite}
 .sos-soft{animation:sosSoft 2.6s ease-in-out infinite}
@@ -213,7 +214,7 @@ a{color:#d0d5dd}a:hover{color:#3ec099}
 </div>
 <div style="flex:1; min-height:0; display:flex; flex-direction:column">
 <sc-for list="{{ stepRows }}" as="sr" hint-placeholder-count="8">
-<div style="flex:1; min-height:0; display:flex; align-items:center; gap:16px; border-top:1px solid var(--line)">
+<div class="{{ sr.rowCls }}" style="flex:1; min-height:0; display:flex; align-items:center; gap:16px; border-top:1px solid var(--line); padding:0 10px; margin:0 -10px; border-radius:8px">
 <div style="width:270px; flex-shrink:0; display:flex; flex-direction:column; gap:2px">
 <div style="display:flex; align-items:center; gap:8px"><span style="font-size:16px; font-weight:500; color:{{ sr.nameColor }}">{{ sr.name }}</span><span style="font-size:12px; font-weight:600; color:#3ec099">{{ sr.tag }}</span></div>
 <span class="sos-mono" style="font-size:12px; color:var(--text-2)">{{ sr.event }}</span>
@@ -330,7 +331,7 @@ a{color:#d0d5dd}a:hover{color:#3ec099}
 <div style="width:48px; height:{{ st.connH }}px; background:rgba(62,192,153,0.32)"></div>
 </div>
 </sc-if>
-<div style="flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; opacity:{{ st.op }}">
+<div class="{{ st.boxCls }}" style="flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; padding:12px 44px 12px 12px; margin:-12px -44px -12px -12px; border-radius:10px; opacity:{{ st.op }}">
 <div style="font-size:32px; line-height:1.1; font-weight:600; letter-spacing:-0.02em; color:var(--text); font-variant-numeric:tabular-nums">{{ st.nLabel }}</div>
 <div style="font-size:13px; font-weight:600; color:{{ st.dColor }}">{{ st.d }}</div>
 <div class="{{ st.ring }}" style="height:{{ st.h }}px; display:flex; align-items:flex-end; gap:4px">
@@ -628,7 +629,7 @@ function stepRowsLive(def, split, pulse) {
     var hi = segLoss.length ? Math.max.apply(null, segLoss) : 0;
     rows.push({ name: r[0], event: r[1], nLabel: r[2].toLocaleString('en-US'), w: (r[2] / max * 100).toFixed(1),
       segs: names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, pct: ((seg[j] || 0) / tot * 100).toFixed(1) }; }),
-      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', cls: i === worst && pulse ? 'sos-soft' : '',
+      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', rowCls: i === worst ? 'sos-flagbox' : '', cls: i === worst && pulse ? 'sos-soft' : '',
       nameColor: i < def.window ? '#667085' : '#101828', tag: i === def.window ? def.tag : '',
       segLoss: nx ? names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, name: nm.replace('Samsung Internet', 'Samsung'), v: Math.round(segLoss[j] * 100) + '%', weight: segLoss[j] === hi ? 700 : 400 }; }) : [] });
   });
@@ -648,7 +649,7 @@ function stepRows(def, split, pulse) {
     var segLoss = S.mult.map(function (m) { return Math.min(0.95, loss * m); }), hi = Math.max.apply(null, segLoss);
     rows.push({ name: r[0], event: r[1], nLabel: r[2].toLocaleString('en-US'), w: (r[2] / max * 100).toFixed(1),
       segs: S.segs.map(function (g, j) { return { color: g[2], pct: (sh[j] * 100).toFixed(1) }; }),
-      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', cls: i === worst && pulse ? 'sos-soft' : '',
+      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', rowCls: i === worst ? 'sos-flagbox' : '', cls: i === worst && pulse ? 'sos-soft' : '',
       nameColor: i < def.window ? '#667085' : '#101828', tag: i === def.window ? def.tag : '',
       segLoss: nx ? S.segs.map(function (g, j) { return { color: g[2], name: g[1], v: Math.round(segLoss[j] * 100) + '%', weight: segLoss[j] === hi ? 700 : 400 }; }) : [] });
     if (nx) {
@@ -790,6 +791,7 @@ if (PD) {
   PANELS.sale.alert = PD.sin.some(function (r) { return (r.over7 || 0) > 0; });
   PANELS.sale.data = 'Pipedrive stages, joined daily by Listing ID from full_conversion · ' + (PD.budget ? PD.budget.used + ' records read on the last run (limit ' + PD.budget.limit + ')' : 'under 1,000 records a day');
   TABS[2].alert = !!ALERT;
+  if (LIVE_ALL.flags) TABS.forEach(function (t) { t.alert = !!LIVE_ALL.flags[t.id]; });
   var LRv = LIVE.river, noVal = LRv.sf > 0 ? Math.round((1 - LRv.valued / LRv.sf) * 10) : 0;
   var skipped = LRv.sif + LRv.pool7, sifOf = skipped > 0 ? Math.round(skipped / Math.max(1, LRv.sif)) : 0;
   var worstAll = [w1, w2].filter(Boolean).sort(function (a, b) { return b.loss - a.loss; })[0];
@@ -886,6 +888,7 @@ class Component extends DCLogic {
         v.stepsTitle = def.title; v.stepsCap = def.cap; v.stepsNote = def.note;
         v.barHead = 'Sellers, by ' + S.title; v.lossHead = 'Lost here, by ' + S.title;
         v.stepRows = stepRows(def, sk, pulse);
+        if (!tab.alert) v.stepRows.forEach(function (r) { r.rowCls = ''; r.lossColor = '#475467'; r.cls = ''; });
         if (def.live) v.legend = (def.segs[sk] || []).map(function (n, j) { return { name: n, color: LIVE_COLORS[j] || C.gray }; });
       }
     }
@@ -900,7 +903,7 @@ class Component extends DCLogic {
       v.saleStages = SALE_LIVE.map(function (s) {
         var last = s.series[s.series.length - 2] || 0;
         return { label: s.label, nLabel: s.pend ? '–' : fmtN(last), d: s.pend ? 'definition pending' : 'week of ' + PD.weeks[PD.weeks.length - 2].label + ' · still filling',
-          dColor: '#667085', h: Math.max(64, Math.round(260 * Math.sqrt(Math.max.apply(null, s.series.concat([1])) / smax))), ring: s.alert && pulse ? 'sos-ring' : '',
+          dColor: '#667085', h: Math.max(64, Math.round(260 * Math.sqrt(Math.max.apply(null, s.series.concat([1])) / smax))), ring: s.alert && pulse ? 'sos-ring' : '', boxCls: s.alert ? 'sos-flagbox' : '',
           labelColor: s.alert ? C.amber : '#475467', note: s.pend ? 'definition pending' : s.note || '',
           noteColor: s.pend ? '#667085' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
           hasConn: s.conv != null, conv: s.conv != null ? s.conv + '%' : '', connH: s.conv != null ? Math.round(4 + s.conv * 0.22) : 0,
@@ -917,7 +920,7 @@ class Component extends DCLogic {
         return { label: s.label, nLabel: Math.round(series[8] * PROG).toLocaleString('en-US'),
           d: s.pend ? 'this week so far' : (pace > 0 ? '+' : pace < 0 ? '−' : '±') + Math.abs(pace) + '% pace',
           dColor: s.pend ? '#667085' : pace > 1 ? C.good : pace < -1 ? C.bad : C.flat,
-          h: Math.max(64, Math.round(260 * Math.sqrt(s.base / 640))), ring: s.alert && pulse ? 'sos-ring' : '',
+          h: Math.max(64, Math.round(260 * Math.sqrt(s.base / 640))), ring: s.alert && pulse ? 'sos-ring' : '', boxCls: s.alert ? 'sos-flagbox' : '',
           labelColor: s.alert ? C.amber : '#475467', note: s.pend ? 'definition pending' : s.note || '',
           noteColor: s.pend ? '#667085' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
           hasConn: !!s.conv, conv: s.conv ? s.conv + '%' : '', connH: s.conv ? Math.round(4 + s.conv * 0.22) : 0,

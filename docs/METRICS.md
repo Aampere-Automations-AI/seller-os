@@ -134,6 +134,19 @@ All queries exclude the test-account cohort (106614), the office IP host and dev
 
 Form step order (checked against real data on 17 Dec 2026): M1 = Country → Registration date → VIN → Confirm vehicle → Mileage → Seller type → Contact details → Valuation shown. M2 = Car ownership → Documents → Equipment → Photo instructions → Exterior photos → Interior photos → Registration document photos → Vehicle defects → Confirmation → M2 completed. Some sellers skip steps (for example FIN-less paths), so a step can show 0% lost.
 
+## "Worth a look" flags
+
+One set of rules, computed on the server in `lib/snapshot.js` (`flagsFor`), drives the amber dot on the wall tabs and in the left nav, the orange box around the problem step or stage, and the orange big number in the spotlight panel. A tab without a flag shows no orange at all.
+
+| View | Flagged when |
+| --- | --- |
+| 1 · Arrival | LP → SF rate this week is 2+ points below its average |
+| 2a · M1 | a tracking alert is open, or one M1 step loses 30%+ of the sellers who reach it (30+ sellers) |
+| 2b · M2 | one M2 step loses 30%+ (30+ sellers), or M2 CR this week is 3+ points below its average |
+| 3 · Bring back | not flagged yet (rule to set once returns have a few months of history) |
+| 4 · To the sale | 5+ deals have waited 7+ days in one Seller Info Needed stage |
+| Overview | any of the above |
+
 ## Known data caveats
 
 - `valuation_shown` stopped firing almost completely from 15 Dec 2026 (0 on 16 Dec) while valuations still happened (`valuation_accepted` and `contact_information_complete` were normal). M1 CR, Key Metric 1 and the retention pool read low for that period. The dashboard flags it automatically when M1 CR falls below 60% of its 8-week average.

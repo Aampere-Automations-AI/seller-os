@@ -4,7 +4,7 @@
 import React from 'react';
 import { DCLogic, useDC } from '../lib/dc';
 
-const CSS = "html body{margin:0;padding:0;background:#fcfcfd}\n.sos-light{\n  --green:#3ec099;--green-700:#37a987;--green-900:#236c56;--green-300:#a3e1ce;--green-50:#e0f5ef;--green-25:#f0faf7;\n  --bg:#fcfcfd;--text:#101828;--text-strong2:#344054;--text-2:#475467;--text-3:#667085;--line:#eaecf0;--gray-400:#98a2b3;--gray-300:#d0d5dd;\n  --warn:#b54708;--warn-dot:#f79009;--bad:#d92d20;\n  /* Calm glass (recommended): whiter, less see-through, less blur, softer colour shapes kept to the edges */\n  --glass:rgb(255 255 255 / 0.74);--glass-blur:blur(24px) saturate(140%);--glass-border:#d0d5dd;\n  --glass-shadow:inset 0 1px 0 rgb(255 255 255 / 0.9),0 1px 3px rgb(16 24 40 / 0.04),0 12px 32px rgb(16 24 40 / 0.06);\n  --tile:rgb(255 255 255 / 0.7);--scrim:rgb(16 24 40 / 0.28);\n  --blobs:\n    radial-gradient(calc(1920px*0.34) calc(1920px*0.34) at 0% 0%, rgb(163 225 206 / 0.55), transparent 62%),\n    radial-gradient(calc(1920px*0.30) calc(1920px*0.30) at 100% 8%, rgb(62 192 153 / 0.22), transparent 62%),\n    radial-gradient(calc(1920px*0.30) calc(1920px*0.30) at 85% 105%, rgb(35 108 86 / 0.14), transparent 62%),\n    radial-gradient(calc(1920px*0.28) calc(1920px*0.28) at 5% 100%, rgb(152 162 179 / 0.22), transparent 62%);\n  background:var(--blobs),#fcfcfd !important;color:var(--text);\n}\n.sos-light .sos-mono{color:inherit}\n.sos-light.sos-embedded{background:transparent !important}\n\n/* Dark left nav (Gray 800), so it stands apart from the light page */\n.sos-light .sos-navpanel{\n  --glass:#1d2939;--glass-blur:none;--glass-shadow:none;--glass-border:#1d2939;\n  --text:#fcfcfd;--text-strong2:#d0d5dd;--text-2:#98a2b3;--text-3:#98a2b3;--warn:#fec84b;--line:rgba(208,213,221,0.12);\n}\n.sos-light .sos-navpanel .sos-nav:hover{background:rgba(255,255,255,0.06) !important}\n\na{color:#d0d5dd}a:hover{color:#3ec099}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n@keyframes sosSoft{0%,100%{opacity:1}50%{opacity:.55}}\n@keyframes sosRing{0%,100%{box-shadow:0 0 0 0 rgba(254,200,75,0)}50%{box-shadow:0 0 0 6px rgba(254,200,75,.22)}}\n@keyframes sosFlow{0%{offset-distance:0%;opacity:0}8%{opacity:.9}92%{opacity:.9}100%{offset-distance:100%;opacity:0}}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-soft{animation:sosSoft 2.6s ease-in-out infinite}\n.sos-ring{animation:sosRing 2.6s ease-in-out infinite;border-radius:6px}\n.sos-flow{position:absolute;left:0;top:0;border-radius:50%;opacity:0;offset-rotate:0deg;animation-name:sosFlow;animation-timing-function:linear;animation-iteration-count:infinite}\n.sos-mono{font-family:var(--font-mono)}\n@media (prefers-reduced-motion: reduce){.sos-live,.sos-soft,.sos-ring{animation:none}.sos-flow{display:none}}";
+const CSS = "html body{margin:0;padding:0;background:#fcfcfd}\n.sos-light{\n  --green:#3ec099;--green-700:#37a987;--green-900:#236c56;--green-300:#a3e1ce;--green-50:#e0f5ef;--green-25:#f0faf7;\n  --bg:#fcfcfd;--text:#101828;--text-strong2:#344054;--text-2:#475467;--text-3:#667085;--line:#eaecf0;--gray-400:#98a2b3;--gray-300:#d0d5dd;\n  --warn:#b54708;--warn-dot:#f79009;--bad:#d92d20;\n  /* Calm glass (recommended): whiter, less see-through, less blur, softer colour shapes kept to the edges */\n  --glass:rgb(255 255 255 / 0.74);--glass-blur:blur(24px) saturate(140%);--glass-border:#d0d5dd;\n  --glass-shadow:inset 0 1px 0 rgb(255 255 255 / 0.9),0 1px 3px rgb(16 24 40 / 0.04),0 12px 32px rgb(16 24 40 / 0.06);\n  --tile:rgb(255 255 255 / 0.7);--scrim:rgb(16 24 40 / 0.28);\n  --blobs:\n    radial-gradient(calc(1920px*0.34) calc(1920px*0.34) at 0% 0%, rgb(163 225 206 / 0.55), transparent 62%),\n    radial-gradient(calc(1920px*0.30) calc(1920px*0.30) at 100% 8%, rgb(62 192 153 / 0.22), transparent 62%),\n    radial-gradient(calc(1920px*0.30) calc(1920px*0.30) at 85% 105%, rgb(35 108 86 / 0.14), transparent 62%),\n    radial-gradient(calc(1920px*0.28) calc(1920px*0.28) at 5% 100%, rgb(152 162 179 / 0.22), transparent 62%);\n  background:var(--blobs),#fcfcfd !important;color:var(--text);\n}\n.sos-light .sos-mono{color:inherit}\n.sos-light.sos-embedded{background:transparent !important}\n\n/* Dark left nav (Gray 800), so it stands apart from the light page */\n.sos-light .sos-navpanel{\n  --glass:#1d2939;--glass-blur:none;--glass-shadow:none;--glass-border:#1d2939;\n  --text:#fcfcfd;--text-strong2:#d0d5dd;--text-2:#98a2b3;--text-3:#98a2b3;--warn:#fec84b;--line:rgba(208,213,221,0.12);\n}\n.sos-light .sos-navpanel .sos-nav:hover{background:rgba(255,255,255,0.06) !important}\n\na{color:#d0d5dd}a:hover{color:#3ec099}\n@keyframes sosPulse{0%,100%{opacity:1}50%{opacity:.35}}\n@keyframes sosSoft{0%,100%{opacity:1}50%{opacity:.55}}\n@keyframes sosRing{0%,100%{box-shadow:0 0 0 0 rgba(220,104,3,0)}50%{box-shadow:0 0 0 6px rgba(220,104,3,.22)}}\n.sos-flagbox{background:#fef6ee;box-shadow:inset 0 0 0 1px #f9dbaf}\n@keyframes sosFlow{0%{offset-distance:0%;opacity:0}8%{opacity:.9}92%{opacity:.9}100%{offset-distance:100%;opacity:0}}\n.sos-live{animation:sosPulse 2s ease-in-out infinite}\n.sos-soft{animation:sosSoft 2.6s ease-in-out infinite}\n.sos-ring{animation:sosRing 2.6s ease-in-out infinite;border-radius:6px}\n.sos-flow{position:absolute;left:0;top:0;border-radius:50%;opacity:0;offset-rotate:0deg;animation-name:sosFlow;animation-timing-function:linear;animation-iteration-count:infinite}\n.sos-mono{font-family:var(--font-mono)}\n@media (prefers-reduced-motion: reduce){.sos-live,.sos-soft,.sos-ring{animation:none}.sos-flow{display:none}}";
 const DEFAULTS = {"embedded": false, "rotateSeconds": 15, "overviewSeconds": 30, "pulse": true};
 
 var C = { mint: '#3ec099', lmint: '#a3e1ce', blue: '#236c56', lblue: '#236c56', orange: '#98a2b3', gray: '#98a2b3', good: '#236c56', bad: '#d92d20', flat: '#98a2b3', amber: '#b54708' };
@@ -209,7 +209,7 @@ function stepRowsLive(def, split, pulse) {
     var hi = segLoss.length ? Math.max.apply(null, segLoss) : 0;
     rows.push({ name: r[0], event: r[1], nLabel: r[2].toLocaleString('en-US'), w: (r[2] / max * 100).toFixed(1),
       segs: names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, pct: ((seg[j] || 0) / tot * 100).toFixed(1) }; }),
-      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', cls: i === worst && pulse ? 'sos-soft' : '',
+      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', rowCls: i === worst ? 'sos-flagbox' : '', cls: i === worst && pulse ? 'sos-soft' : '',
       nameColor: i < def.window ? '#667085' : '#101828', tag: i === def.window ? def.tag : '',
       segLoss: nx ? names.map(function (nm, j) { return { color: LIVE_COLORS[j] || C.gray, name: nm.replace('Samsung Internet', 'Samsung'), v: Math.round(segLoss[j] * 100) + '%', weight: segLoss[j] === hi ? 700 : 400 }; }) : [] });
   });
@@ -229,7 +229,7 @@ function stepRows(def, split, pulse) {
     var segLoss = S.mult.map(function (m) { return Math.min(0.95, loss * m); }), hi = Math.max.apply(null, segLoss);
     rows.push({ name: r[0], event: r[1], nLabel: r[2].toLocaleString('en-US'), w: (r[2] / max * 100).toFixed(1),
       segs: S.segs.map(function (g, j) { return { color: g[2], pct: (sh[j] * 100).toFixed(1) }; }),
-      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', cls: i === worst && pulse ? 'sos-soft' : '',
+      loss: nx ? (loss * 100).toFixed(1) + '%' : '', lossColor: i === worst ? C.amber : '#475467', rowCls: i === worst ? 'sos-flagbox' : '', cls: i === worst && pulse ? 'sos-soft' : '',
       nameColor: i < def.window ? '#667085' : '#101828', tag: i === def.window ? def.tag : '',
       segLoss: nx ? S.segs.map(function (g, j) { return { color: g[2], name: g[1], v: Math.round(segLoss[j] * 100) + '%', weight: segLoss[j] === hi ? 700 : 400 }; }) : [] });
     if (nx) {
@@ -371,6 +371,7 @@ if (PD) {
   PANELS.sale.alert = PD.sin.some(function (r) { return (r.over7 || 0) > 0; });
   PANELS.sale.data = 'Pipedrive stages, joined daily by Listing ID from full_conversion · ' + (PD.budget ? PD.budget.used + ' records read on the last run (limit ' + PD.budget.limit + ')' : 'under 1,000 records a day');
   TABS[2].alert = !!ALERT;
+  if (LIVE_ALL.flags) TABS.forEach(function (t) { t.alert = !!LIVE_ALL.flags[t.id]; });
   var LRv = LIVE.river, noVal = LRv.sf > 0 ? Math.round((1 - LRv.valued / LRv.sf) * 10) : 0;
   var skipped = LRv.sif + LRv.pool7, sifOf = skipped > 0 ? Math.round(skipped / Math.max(1, LRv.sif)) : 0;
   var worstAll = [w1, w2].filter(Boolean).sort(function (a, b) { return b.loss - a.loss; })[0];
@@ -467,6 +468,7 @@ class Component extends DCLogic {
         v.stepsTitle = def.title; v.stepsCap = def.cap; v.stepsNote = def.note;
         v.barHead = 'Sellers, by ' + S.title; v.lossHead = 'Lost here, by ' + S.title;
         v.stepRows = stepRows(def, sk, pulse);
+        if (!tab.alert) v.stepRows.forEach(function (r) { r.rowCls = ''; r.lossColor = '#475467'; r.cls = ''; });
         if (def.live) v.legend = (def.segs[sk] || []).map(function (n, j) { return { name: n, color: LIVE_COLORS[j] || C.gray }; });
       }
     }
@@ -481,7 +483,7 @@ class Component extends DCLogic {
       v.saleStages = SALE_LIVE.map(function (s) {
         var last = s.series[s.series.length - 2] || 0;
         return { label: s.label, nLabel: s.pend ? '–' : fmtN(last), d: s.pend ? 'definition pending' : 'week of ' + PD.weeks[PD.weeks.length - 2].label + ' · still filling',
-          dColor: '#667085', h: Math.max(64, Math.round(260 * Math.sqrt(Math.max.apply(null, s.series.concat([1])) / smax))), ring: s.alert && pulse ? 'sos-ring' : '',
+          dColor: '#667085', h: Math.max(64, Math.round(260 * Math.sqrt(Math.max.apply(null, s.series.concat([1])) / smax))), ring: s.alert && pulse ? 'sos-ring' : '', boxCls: s.alert ? 'sos-flagbox' : '',
           labelColor: s.alert ? C.amber : '#475467', note: s.pend ? 'definition pending' : s.note || '',
           noteColor: s.pend ? '#667085' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
           hasConn: s.conv != null, conv: s.conv != null ? s.conv + '%' : '', connH: s.conv != null ? Math.round(4 + s.conv * 0.22) : 0,
@@ -498,7 +500,7 @@ class Component extends DCLogic {
         return { label: s.label, nLabel: Math.round(series[8] * PROG).toLocaleString('en-US'),
           d: s.pend ? 'this week so far' : (pace > 0 ? '+' : pace < 0 ? '−' : '±') + Math.abs(pace) + '% pace',
           dColor: s.pend ? '#667085' : pace > 1 ? C.good : pace < -1 ? C.bad : C.flat,
-          h: Math.max(64, Math.round(260 * Math.sqrt(s.base / 640))), ring: s.alert && pulse ? 'sos-ring' : '',
+          h: Math.max(64, Math.round(260 * Math.sqrt(s.base / 640))), ring: s.alert && pulse ? 'sos-ring' : '', boxCls: s.alert ? 'sos-flagbox' : '',
           labelColor: s.alert ? C.amber : '#475467', note: s.pend ? 'definition pending' : s.note || '',
           noteColor: s.pend ? '#667085' : C.amber, noteStyle: s.pend ? 'italic' : 'normal', op: s.pend ? 0.45 : 1,
           hasConn: !!s.conv, conv: s.conv ? s.conv + '%' : '', connH: s.conv ? Math.round(4 + s.conv * 0.22) : 0,
@@ -996,7 +998,7 @@ export default function WallView(props) {
 {" "}
 {(v?.stepRows || []).map((sr, sr__i) => (<React.Fragment key={sr__i}>
 {" "}
-<div style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "center", gap: "16px", borderTop: "1px solid var(--line)" }}>
+<div className={sr?.rowCls} style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "center", gap: "16px", borderTop: "1px solid var(--line)", padding: "0 10px", margin: "0 -10px", borderRadius: "8px" }}>
 {" "}
 <div style={{ width: "270px", flexShrink: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
 {" "}
@@ -1325,7 +1327,7 @@ export default function WallView(props) {
 {" "}
 </>) : null}
 {" "}
-<div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "8px", opacity: st?.op }}>
+<div className={st?.boxCls} style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "8px", padding: "12px 44px 12px 12px", margin: "-12px -44px -12px -12px", borderRadius: "10px", opacity: st?.op }}>
 {" "}
 <div style={{ fontSize: "32px", lineHeight: "1.1", fontWeight: "600", letterSpacing: "-0.02em", color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
 {st?.nLabel}

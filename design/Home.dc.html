@@ -711,7 +711,7 @@ class Component extends DCLogic {
       show: s.show, q: s.q, asked: s.asked, ans: ans, steps: STEPS,
       isHome: s.mode === 'home', isAsked: s.mode !== 'home', isThinking: s.mode === 'thinking', isAnswer: s.mode === 'answer',
       navViews: VIEWS.map(function (v, i) { var c = v.split(' · '); return { href: wallLink(VIEW_IDS[i]), code: c.length > 1 ? c[0] : '', name: c.length > 1 ? c[1] : v,
-        alert: (VIEW_IDS[i] === 'm1' && LIVE && LIVE.alerts && LIVE.alerts.length > 0) || (VIEW_IDS[i] === 'sale' && PD && PD.sin.some(function (r) { return (r.over7 || 0) > 0; })) }; }),
+        alert: LIVE_ALL && LIVE_ALL.flags ? !!LIVE_ALL.flags[VIEW_IDS[i]] : (VIEW_IDS[i] === 'm1' && LIVE && LIVE.alerts && LIVE.alerts.length > 0) }; }),
       wallHref: wallLink(''),
       dateLabel: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' }),
       insCount: INS ? INS.items.length + ' new or watching' : '4 new or watching',
