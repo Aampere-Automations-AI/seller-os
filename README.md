@@ -65,7 +65,7 @@ Add these in Vercel, never in the repo and never in a chat. Values that are not 
 | `NOTION_*_DATABASE_ID`, `NOTION_*_DATA_SOURCE_ID` | prefilled | Already in `.env.example` |
 | `ANTHROPIC_API_KEY` | `sk-ant-...` | console.anthropic.com → API keys, in Aampere's organization. Set a monthly spend limit on that workspace. |
 | `CRON_SECRET` | random, 32+ characters | Run `openssl rand -hex 32` or use a password generator |
-| `BLOB_READ_WRITE_TOKEN` | set automatically | Vercel → Storage → Create a Blob store (access: **private**) → connect it to this project |
+| `BLOB_STORE_ID` or `BLOB_READ_WRITE_TOKEN` | set automatically, one is enough | Vercel → Storage → Create a Blob store (access: **private**) → connect it to this project for Production, then redeploy. New connections use OIDC and set `BLOB_STORE_ID`; older ones set `BLOB_READ_WRITE_TOKEN` |
 | `ANTHROPIC_MODEL` | optional, default `claude-sonnet-5-5` | Model for the Home search bar |
 | `SOS_ASK_DAILY_LIMIT` | optional, default `200` | Search questions answered per day |
 | `PIPEDRIVE_DAILY_RECORD_BUDGET` | optional, default `900` | Records the daily Pipedrive join may read per run (capped at 950) |

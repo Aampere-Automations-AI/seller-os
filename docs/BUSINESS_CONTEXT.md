@@ -86,6 +86,8 @@ Newest first. Add a line for every decision.
 
 - 2026-12-23: The daily job logs every step to Vercel (search "seller-os"), keeps a run report, and /api/status shows the setup check and the last run, so a source stuck on sample data can be explained without reading code. The Pipedrive job now retries rate limits, survives single failed searches, saves its progress even when a step fails, and stops before using any quota when no Blob store is connected.
 
+- 2026-12-29: The app accepts a Blob store connected either way: through OIDC (`BLOB_STORE_ID`, now Vercel's default for new connections) or a read-write token (`BLOB_READ_WRITE_TOKEN`). Before, it only recognised the token, so a store connected the default way was treated as missing.
+
 - 2026-12-23: Seller Info Needed is 5 Preparation pipeline stages, confirmed by Alex: 358 reg doc missing, 380 individual contacted, 355 carvertical entry > 2500€ (new), 378 serviceheft missing, 379 photos missing. Labels now use the Pipedrive names.
 
 - 2026-12-17: Home redesigned for laptops (1440×900): a left nav replaces the top bar, the wordmark intro is gone, and the page shows only the search, the two key metrics and the top 4 insights and priorities. Branch numbers, insight details and priority suggestions open on click. Nav links open the wall pinned on the chosen tab.
