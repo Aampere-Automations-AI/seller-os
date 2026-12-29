@@ -1,7 +1,7 @@
 // Plain status of the data plumbing, for checking the setup without digging through Vercel logs (which Vercel keeps
 // only for a short time). Booleans, counts and timestamps only: no tokens, no listing or deal IDs, no personal data.
 import { envCheck, errText } from '@/lib/log';
-import { readState, storeConfigured } from '@/lib/store';
+import { probeStore, readState, storeConfigured } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +21,8 @@ export async function GET() {
       out.files[f] = r.ok ? (r.data ? { saved: r.data.generatedAt || true } : { saved: false }) : { error: r.error };
       if (!r.ok) out.problems.push(`Reading ${f} failed: ${r.error}`);
     }
+    // Only when a read fails: is this a public store? Seller OS needs a private one.
+    if (Object.values(out.files).some((f) => f.error)) out.store.probe = await probeStore();
     const st = await safeRead('pipedrive-state.json');
     if (st.ok && st.data) {
       const t = Object.values(st.data.tracked || {});
