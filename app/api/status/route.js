@@ -13,7 +13,7 @@ export async function GET() {
   const env = envCheck();
   const out = { checkedAt: new Date().toISOString(), env, store: { configured: storeConfigured() }, files: {}, lastRun: null, problems: [] };
   if (!env.CRON_SECRET) out.problems.push('CRON_SECRET is not set, so Vercel Cron gets 401 and the daily job never runs.');
-  if (!env.BLOB_READ_WRITE_TOKEN) out.problems.push('No Blob store is connected to this deployment: the daily job cannot save anything, so Pipedrive, Notion and insights stay on sample data. Connect a private Blob store to the project (Storage tab) for Production, then redeploy.');
+  if (!out.store.configured) out.problems.push('No Blob store is connected to this deployment: the daily job cannot save anything, so Pipedrive, Notion and insights stay on sample data. Connect a private Blob store to the project (Storage tab) for Production, then redeploy.');
   if (env.PIPEDRIVE_COMPANY_DOMAIN && env.PIPEDRIVE_COMPANY_DOMAIN !== env.pipedriveDomainUsed.replace(/\.pipedrive\.com$/, '')) out.problems.push(`PIPEDRIVE_COMPANY_DOMAIN is "${env.PIPEDRIVE_COMPANY_DOMAIN}"; the app now uses "${env.pipedriveDomainUsed}". Setting it to just the subdomain is cleaner.`);
   if (out.store.configured) {
     for (const f of ['pipedrive.json', 'notion.json', 'insights.json']) {
