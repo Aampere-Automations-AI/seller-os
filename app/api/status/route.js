@@ -9,7 +9,7 @@ async function safeRead(name) {
   try { return { ok: true, data: await readState(name) }; } catch (e) { return { ok: false, error: errText(e) }; }
 }
 
-export async function GET() {
+export async function GET(request) {
   const env = envCheck();
   const out = { checkedAt: new Date().toISOString(), env, store: { configured: storeConfigured() }, files: {}, lastRun: null, problems: [] };
   if (!env.CRON_SECRET) out.problems.push('CRON_SECRET is not set, so Vercel Cron gets 401 and the daily job never runs.');
@@ -21,8 +21,8 @@ export async function GET() {
       out.files[f] = r.ok ? (r.data ? { saved: r.data.generatedAt || true } : { saved: false }) : { error: r.error };
       if (!r.ok) out.problems.push(`Reading ${f} failed: ${r.error}`);
     }
-    // Only when a read fails: is this a public store? Seller OS needs a private one.
-    if (Object.values(out.files).some((f) => f.error)) out.store.probe = await probeStore();
+    // Only when a read fails: Vercel's own reason.
+    if (Object.values(out.files).some((f) => f.error)) out.store.probe = await probeStore(request.headers.get('x-vercel-oidc-token'));
     const st = await safeRead('pipedrive-state.json');
     if (st.ok && st.data) {
       const t = Object.values(st.data.tracked || {});
